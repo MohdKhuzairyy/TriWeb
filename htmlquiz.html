@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TriWeb | HTML Knowledge Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       ORANGE HTML QUIZ THEME — MATCHES HTML TUTOR
+    ====================================================== */
+    :root {
+      --bg:#fff7ed; --surface:#fff; --surface-alt:#ffedd5;
+      --primary:#ea580c; --primary-hover:#c2410c; --primary-light:#ffedd5;
+      --accent:#f97316; --text:#292524; --muted:#78716c; --border:#fed7aa;
+      --correct-bg:#dcfce7; --correct-border:#16a34a;
+      --wrong-bg:#fee2e2; --wrong-border:#dc2626;
+      --purple:#7c3aed; --blue:#2563eb;
+      --shadow:0 10px 28px rgba(194,65,12,.09); --radius:16px;
+    }
+    * {box-sizing:border-box;margin:0;padding:0}
+    body {font-family:'DM Sans','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding-bottom:60px}
+    .hero {position:relative;isolation:isolate;width:100%;padding:54px 32px;margin:0 0 32px;overflow:hidden;color:#292524;background:radial-gradient(circle at 86% 18%,rgba(251,146,60,.32),transparent 27%),radial-gradient(circle at 12% 100%,rgba(234,88,12,.15),transparent 34%),linear-gradient(125deg,#fffdf8 0%,#fff0df 52%,#fed7aa 100%);border-bottom:1px solid rgba(234,88,12,.18);box-shadow:0 12px 32px rgba(194,65,12,.10)}
+    .hero::before,.hero::after {content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none}
+    .hero::before {width:340px;height:340px;right:-95px;top:-155px;border:1px solid rgba(234,88,12,.18);box-shadow:0 0 0 28px rgba(249,115,22,.045),0 0 0 58px rgba(249,115,22,.035)}
+    .hero::after {width:190px;height:190px;left:-90px;bottom:-125px;background:rgba(251,146,60,.13)}
+    .hero-inner {max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;position:relative;z-index:1}
+    .hero-copy {max-width:760px}
+    .eyebrow {display:inline-flex;align-items:center;gap:8px;padding:6px 12px;margin-bottom:14px;border:1px solid rgba(234,88,12,.22);border-radius:999px;background:rgba(255,255,255,.62);color:#9a3412;font-size:.76rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+    .eyebrow-dot {width:7px;height:7px;border-radius:50%;background:#f97316}
+    .hero h1 {font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(2rem,4vw,2.8rem);line-height:1.15;letter-spacing:-.045em;font-weight:800;margin-bottom:12px;color:#292524}
+    .hero p {color:#57534e;font-size:1rem;max-width:650px}
+    .hero-side {min-width:145px;padding:18px 22px;border:1px solid rgba(234,88,12,.2);border-radius:18px;background:rgba(255,255,255,.58);text-align:center;backdrop-filter:blur(8px)}
+    .hero-side strong {display:block;color:#c2410c;font-size:2rem;line-height:1.1}
+    .hero-side span {color:#78716c;font-size:.82rem;font-weight:700}
+    .container {max-width:1120px;margin:0 auto;padding:0 32px}
+    .btn {display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:10px;font-family:inherit;font-size:.95rem;font-weight:700;text-decoration:none;cursor:pointer;border:0;transition:.2s ease}
+    .btn:hover {transform:translateY(-2px)}
+    .btn-orange {background:#ea580c;color:#fff;box-shadow:0 5px 14px rgba(194,65,12,.18)}
+    .btn-orange:hover {background:#c2410c}
+    .btn-white {background:#fff;color:#c2410c;border:1px solid rgba(234,88,12,.2)}
+    .btn-white:hover {background:#fff7ed}
+    .btn-purple {background:#7c3aed;color:#fff}
+    .btn-purple:hover {background:#6d28d9}
+    .btn-blue {background:#2563eb;color:#fff}
+    .btn-blue:hover {background:#1d4ed8}
+    .progress-bar-wrap {background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:24px;box-shadow:var(--shadow);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+    .progress-track {flex:1 1 260px;height:10px;background:#ffedd5;border-radius:999px;overflow:hidden}
+    .progress-fill {height:100%;width:0;background:linear-gradient(90deg,#fb923c,#ea580c);border-radius:inherit;transition:width .25s ease}
+    .question-card {background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px;margin-bottom:20px;box-shadow:var(--shadow)}
+    .q-header {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:13px}
+    .q-badge {background:#ffedd5;color:#9a3412;font-size:.78rem;font-weight:800;padding:5px 11px;border-radius:999px}
+    .question-card h2 {font-size:1.16rem;margin-bottom:17px;color:#292524;line-height:1.5}
+    .answer-options {display:grid;gap:11px}
+    .answer-option {width:100%;display:flex;align-items:center;gap:13px;text-align:left;padding:14px 16px;border:1.5px solid #e7e5e4;border-radius:12px;background:#fff;color:#44403c;font:600 .95rem 'DM Sans',sans-serif;cursor:pointer;transition:.2s ease}
+    .answer-option:hover {border-color:#fb923c;background:#fffaf5;transform:translateY(-1px)}
+    .answer-option.selected {border-color:#ea580c;background:#fff7ed;color:#9a3412;box-shadow:0 0 0 3px rgba(234,88,12,.08)}
+    .option-letter {flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#f5f5f4;color:#78716c;font-weight:800}
+    .answer-option.selected .option-letter {background:#ea580c;color:#fff}
+    .quiz-navigation,.quiz-actions {display:flex;justify-content:space-between;gap:12px;margin:20px 0 30px}
+    button:disabled {opacity:.45;cursor:not-allowed;transform:none!important}
+    [hidden] {display:none!important}
+    .modal-overlay {position:fixed;inset:0;z-index:3000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(15,23,42,.66);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+    .modal-overlay.show {opacity:1;visibility:visible}
+    .result-modal {position:relative;width:min(100%,560px);padding:38px 34px 30px;border-radius:22px;background:#fff;text-align:center;box-shadow:0 25px 80px rgba(0,0,0,.25);transform:translateY(14px) scale(.98);transition:transform .25s ease}
+    .modal-overlay.show .result-modal {transform:translateY(0) scale(1)}
+    .modal-topline {position:absolute;top:0;left:0;width:100%;height:7px;border-radius:22px 22px 0 0;background:linear-gradient(90deg,#fb923c,#ea580c)}
+    .result-icon {width:76px;height:76px;display:grid;place-items:center;margin:4px auto 18px;border-radius:50%;background:#ffedd5;color:#c2410c;font-size:2rem;font-weight:900}
+    .result-modal h2 {font-family:'Plus Jakarta Sans',sans-serif;color:#292524;font-size:1.55rem;margin-bottom:8px}
+    .result-score {color:#c2410c;font-size:2.5rem;font-weight:900;line-height:1.2;margin:14px 0 8px}
+    .result-description {color:#78716c;font-size:.95rem;margin-bottom:24px}
+    .result-actions {display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .result-actions .btn {width:100%;padding:12px 10px;font-size:.9rem}
+    .modal-close {position:absolute;top:15px;right:17px;border:0;background:transparent;color:#a8a29e;font-size:1.5rem;cursor:pointer;line-height:1}
+    .modal-close:hover {color:#57534e}
+    .answer-review {background:#fff;border:1px solid var(--border);border-radius:18px;padding:28px;box-shadow:var(--shadow);margin:25px 0}
+    .answer-review h2 {font-family:'Plus Jakarta Sans',sans-serif;color:#9a3412;margin-bottom:7px}
+    .review-item {padding:19px 0;border-bottom:1px solid #f1e5d8}
+    .review-item:last-child {border-bottom:0}
+    .review-item h3 {font-size:1rem;color:#292524;margin-bottom:7px}
+    .review-item p {margin:6px 0;color:#78716c;font-size:.92rem}
+    .correct-answer {color:#15803d!important;font-weight:700}
+    .incorrect-answer {color:#dc2626!important;font-weight:700}
+    .explanation {padding:10px 13px;background:#fff7ed;border-left:3px solid #f97316;border-radius:7px}
+    .quiz-footer {text-align:center;color:#78716c;padding:30px 18px 0}
+    @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+    @keyframes fadeInUp {from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:650px) {
+      .hero{padding:40px 22px}.container{padding:0 18px}.hero-side{min-width:120px;padding:15px}
+      .question-card{padding:19px}.q-header{align-items:flex-start;flex-direction:column}
+      .result-modal{padding:32px 22px 24px}.result-actions{grid-template-columns:1fr}
+      .quiz-navigation,.quiz-actions{flex-direction:column}.quiz-navigation .btn,.quiz-actions .btn{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> HTML · Beginner Level</span>
+        <h1>Test Your HTML Knowledge</h1>
+        <p>Put your HTML fundamentals to the test with 19 multiple-choice questions covering document structure, elements, attributes, images, lists and hyperlinks.</p>
+        <a href="hypertext.html" class="btn btn-white" style="margin-top:20px">← Back to HTML Tutor</a>
+      </div>
+      <div class="hero-side"><strong>19</strong><span>QUESTIONS</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="progress-bar-wrap">
+      <strong id="progress-text">Answered: 0 / 19</strong>
+      <div class="progress-track" aria-label="Quiz completion"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <section id="quiz-content">
+      <div class="question-card">
+        <div class="q-header">
+          <span class="q-badge" id="question-category">HTML FUNDAMENTALS</span>
+          <strong id="question-counter">Question 1 of 19</strong>
+        </div>
+        <h2 id="question-text">Question goes here</h2>
+        <div class="answer-options" id="answer-options"></div>
+      </div>
+      <div class="quiz-navigation">
+        <button type="button" class="btn btn-white" id="previous-btn" disabled>← Previous</button>
+        <button type="button" class="btn btn-orange" id="next-btn" disabled>Next →</button>
+      </div>
+    </section>
+
+    <section class="answer-review" id="answer-review" hidden>
+      <h2>Answer Review</h2>
+      <p style="color:#78716c;margin:4px 0 16px">Review each question, your selected answer and the correct explanation.</p>
+      <div id="review-container"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+        <button type="button" class="btn btn-purple" id="review-retake-btn">Try Again ↻</button>
+        <a href="hypertext.html" class="btn btn-orange">Back to HTML Tutor</a>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-modal">
+      <div class="modal-topline"></div>
+      <button class="modal-close" id="close-modal" aria-label="Close result popup">&times;</button>
+      <div class="result-icon" id="result-icon">✓</div>
+      <h2 id="result-title">Quiz Completed!</h2>
+      <div class="result-score" id="result-score">0 / 19</div>
+      <p class="result-description" id="result-description"></p>
+      <div class="result-actions">
+        <button type="button" class="btn btn-white" id="review-btn">Review Answers</button>
+        <a href="hypertext.html" class="btn btn-orange">Back to HTML Tutor</a>
+        <button type="button" class="btn btn-purple" id="retake-btn">Try Again ↻</button>
+        <a href="cssstyle.html" class="btn btn-blue">To CSS →</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="quiz-footer">Keep learning, keep exploring. Every expert was once a beginner!</footer>
+
+  <script>
+    /* =====================================================
+       HTML QUIZ QUESTIONS — ORIGINAL 19 QUESTIONS
+    ====================================================== */
+    const questions = [
+
+    {
+        category: "HTML FUNDAMENTALS",
+        question: "What does HTML stand for?",
+        options: [
+            "HyperText Markup Language",
+            "HighText Machine Language",
+            "Hyperlink Text Management Language",
+            "Hyper Transfer Markup Language"
+        ],
+        answer: 0,
+        explanation: "HTML stands for HyperText Markup Language. It is used to create and structure content on a website."
+    },
+
+    {
+        category: "HTML FUNDAMENTALS",
+        question: "What does the term 'Hypertext' refer to?",
+        options: [
+            "Text displayed in large font sizes",
+            "Text containing clickable links connecting webpages",
+            "Text used only for headings",
+            "Text that automatically changes colour"
+        ],
+        answer: 1,
+        explanation: "Hypertext refers to text containing clickable links or hyperlinks that connect one webpage to another."
+    },
+
+    {
+        category: "HTML FUNDAMENTALS",
+        question: "Why is HTML not considered a programming language?",
+        options: [
+            "It cannot display images or videos",
+            "It only works with JavaScript",
+            "It handles structure and meaning rather than programming logic",
+            "It cannot contain text"
+        ],
+        answer: 2,
+        explanation: "HTML is a markup language that handles structure and meaning. It is declarative rather than an actual programming language."
+    },
+
+    {
+        category: "HTML FUNDAMENTALS",
+        question: "Which technologies commonly work alongside HTML?",
+        options: [
+            "Python and Java only",
+            "C++ and PHP",
+            "SQL and XML",
+            "CSS and JavaScript"
+        ],
+        answer: 3,
+        explanation: "HTML structures webpage content, CSS handles visual styling and layout, while JavaScript adds interactive behaviour."
+    },
+
+    {
+        category: "HTML DOCUMENT STRUCTURE",
+        question: "Which element is the root element of an HTML document?",
+        options: [
+            "<html>",
+            "<head>",
+            "<body>",
+            "<title>"
+        ],
+        answer: 0,
+        explanation: "The <html> element is the root element that contains all other HTML elements on the webpage."
+    },
+
+    {
+        category: "HTML DOCUMENT STRUCTURE",
+        question: "What is the main purpose of the <head> element?",
+        options: [
+            "To display the main heading",
+            "To hold behind-the-scenes information such as metadata, stylesheets and scripts",
+            "To display all visible webpage content",
+            "To create hyperlinks"
+        ],
+        answer: 1,
+        explanation: "The <head> element holds information about the webpage that is generally not displayed as visible page content."
+    },
+
+    {
+        category: "HTML DOCUMENT STRUCTURE",
+        question: "Where does the webpage title appear?",
+        options: [
+            "At the bottom of the webpage",
+            "Inside the main paragraph",
+            "In the browser tab, bookmarks and search engine results",
+            "Only inside the HTML source code"
+        ],
+        answer: 2,
+        explanation: "The <title> element is placed inside <head> and defines the webpage title shown in browser tabs, bookmarks and search engine results."
+    },
+
+    {
+        category: "HTML DOCUMENT STRUCTURE",
+        question: "Which element contains the visible content of a webpage?",
+        options: [
+            "<head>",
+            "<title>",
+            "<html>",
+            "<body>"
+        ],
+        answer: 3,
+        explanation: "The <body> element contains visible webpage content such as headings, paragraphs, images and links."
+    },
+
+    {
+        category: "HTML ELEMENTS",
+        question: "How many heading levels does HTML provide?",
+        options: [
+            "Six levels, from <h1> to <h6>",
+            "Four levels, from <h1> to <h4>",
+            "Five levels, from <h1> to <h5>",
+            "Eight levels, from <h1> to <h8>"
+        ],
+        answer: 0,
+        explanation: "HTML provides six heading levels. <h1> represents the highest-level heading, while <h6> represents the lowest."
+    },
+
+    {
+        category: "HTML ELEMENTS",
+        question: "Which HTML element is used to create a paragraph?",
+        options: [
+            "<h1>",
+            "<p>",
+            "<text>",
+            "<paragraph>"
+        ],
+        answer: 1,
+        explanation: "The <p> element creates paragraphs of text and helps organize written content into readable blocks."
+    },
+
+    {
+        category: "HTML ELEMENTS & ATTRIBUTES",
+        question: "In <p class=\"intro\">Welcome to HTML!</p>, which part is the attribute?",
+        options: [
+            "<p>",
+            "Welcome to HTML!",
+            "class",
+            "intro"
+        ],
+        answer: 2,
+        explanation: "The word class is the attribute name, while intro is its value. The <p> tag defines the paragraph element."
+    },
+
+    {
+        category: "HTML IMAGES",
+        question: "Which attribute specifies the location or file path of an image?",
+        options: [
+            "alt",
+            "href",
+            "class",
+            "src"
+        ],
+        answer: 3,
+        explanation: "The src attribute specifies the location or file path of the image that the browser should display."
+    },
+
+    {
+        category: "HTML IMAGES",
+        question: "What is the purpose of the alt attribute in an image?",
+        options: [
+            "To provide alternative text describing the image",
+            "To change the image size",
+            "To specify the image file path",
+            "To add a hyperlink to the image"
+        ],
+        answer: 0,
+        explanation: "The alt attribute provides alternative text for screen readers and displays a text alternative when an image cannot load."
+    },
+
+    {
+        category: "HTML IMAGES",
+        question: "Why does the <img> element not require a closing tag?",
+        options: [
+            "It is a heading element",
+            "It is a void element",
+            "It is an attribute",
+            "It is a paragraph element"
+        ],
+        answer: 1,
+        explanation: "The <img> element is a void element, meaning it does not need a closing tag."
+    },
+
+    {
+        category: "HTML LISTS",
+        question: "Which element creates an unordered list with bullet points?",
+        options: [
+            "<ol>",
+            "<li>",
+            "<ul>",
+            "<dl>"
+        ],
+        answer: 2,
+        explanation: "The <ul> element creates an unordered list. It is useful when the order of the items does not matter."
+    },
+
+    {
+        category: "HTML LISTS",
+        question: "When is an ordered list most appropriate?",
+        options: [
+            "When displaying unrelated information",
+            "When creating image galleries",
+            "When listing terms and definitions",
+            "When presenting instructions or step-by-step processes"
+        ],
+        answer: 3,
+        explanation: "The <ol> element creates an ordered list, which is useful for instructions, rankings and sequential processes."
+    },
+
+    {
+        category: "HTML LISTS",
+        question: "Which set correctly describes the three elements of a description list?",
+        options: [
+            "<dl> defines the list, <dt> defines the term, and <dd> provides its description",
+            "<dl> defines the term, <dt> creates bullets, and <dd> numbers the list",
+            "<dl> creates a heading, <dt> creates a paragraph, and <dd> creates a link",
+            "<dl> creates an ordered list, <dt> defines an item, and <dd> creates a hyperlink"
+        ],
+        answer: 0,
+        explanation: "<dl> defines the description list, <dt> defines the term being described, and <dd> provides its description or explanation."
+    },
+
+    {
+        category: "HTML HYPERLINKS",
+        question: "Which HTML element creates a clickable hyperlink?",
+        options: [
+            "<link>",
+            "<a>",
+            "<href>",
+            "<url>"
+        ],
+        answer: 1,
+        explanation: "The <a> element, also known as the anchor element, creates clickable hyperlinks."
+    },
+
+    {
+        category: "HTML HYPERLINKS",
+        question: "In <a href=\"index.html\">Home</a>, what does the href attribute specify?",
+        options: [
+            "The colour of the hyperlink",
+            "The text displayed on the webpage",
+            "The destination URL of the hyperlink",
+            "The font size of the link"
+        ],
+        answer: 2,
+        explanation: "The href attribute specifies the destination URL. The text between the opening and closing <a> tags becomes the clickable link."
+    }
+
+];
+
+    /* =====================================================
+       QUIZ STATE AND DOM REFERENCES
+    ====================================================== */
+    const quizSection = document.getElementById("quiz-content");
+    const reviewSection = document.getElementById("answer-review");
+    const previousButton = document.getElementById("previous-btn");
+    const nextButton = document.getElementById("next-btn");
+    const questionCounter = document.getElementById("question-counter");
+    const progressText = document.getElementById("progress-text");
+    const progressFill = document.getElementById("progress-fill");
+    const questionCategory = document.getElementById("question-category");
+    const questionText = document.getElementById("question-text");
+    const answerOptions = document.getElementById("answer-options");
+    const resultModal = document.getElementById("result-modal");
+    const resultIcon = document.getElementById("result-icon");
+    const resultTitle = document.getElementById("result-title");
+    const resultScore = document.getElementById("result-score");
+    const resultDescription = document.getElementById("result-description");
+    const reviewContainer = document.getElementById("review-container");
+
+    let currentQuestion = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    const TOTAL_QUESTIONS = questions.length;
+
+    let quizResultSaved = false;
+
+    // Save quiz history separately for each logged-in TriWeb account.
+    function saveTriWebQuizResult(category, score, total) {
+      let currentUser = null;
+      try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+      } catch (error) {
+        currentUser = null;
+      }
+
+      const email = currentUser && typeof currentUser.email === "string"
+        ? currentUser.email.trim().toLowerCase()
+        : "";
+
+      // Guests can still complete the quiz, but their result is not attached to an account.
+      if (!email) return;
+
+      const storageKey = "triweb_quiz_results_by_user";
+      let allResults = {};
+
+      try {
+        allResults = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        if (!allResults || typeof allResults !== "object" || Array.isArray(allResults)) {
+          allResults = {};
+        }
+      } catch (error) {
+        allResults = {};
+      }
+
+      if (!allResults[email] || typeof allResults[email] !== "object") {
+        allResults[email] = {};
+      }
+
+      const previous = allResults[email][category] || {};
+      const answered = Number(previous.answered) || 0;
+      const correct = Number(previous.correct) || 0;
+      const attempts = Number(previous.attempts) || 0;
+      const history = Array.isArray(previous.history) ? previous.history : [];
+      const percentage = Math.round((score / total) * 100);
+
+      history.push({
+        score: score,
+        total: total,
+        percentage: percentage,
+        completedAt: new Date().toISOString()
+      });
+
+      allResults[email][category] = {
+        answered: answered + total,
+        correct: correct + score,
+        attempts: attempts + 1,
+        latestScore: score,
+        latestTotal: total,
+        latestPercentage: percentage,
+        lastCompletedAt: new Date().toISOString(),
+        history: history
+      };
+
+      localStorage.setItem(storageKey, JSON.stringify(allResults));
+    }
+
+    function updateProgress() {
+      const answeredCount = userAnswers.filter(answer => answer !== null).length;
+      const progress = Math.round((answeredCount / TOTAL_QUESTIONS) * 100);
+      progressText.textContent = `Answered: ${answeredCount} / ${TOTAL_QUESTIONS}`;
+      progressFill.style.width = `${progress}%`;
+    }
+
+    function displayQuestion() {
+      const question = questions[currentQuestion];
+      questionCategory.textContent = question.category;
+      questionText.textContent = question.question;
+      questionCounter.textContent = `Question ${currentQuestion + 1} of ${TOTAL_QUESTIONS}`;
+      answerOptions.innerHTML = "";
+
+      question.options.forEach((option, index) => {
+        const optionButton = document.createElement("button");
+        optionButton.type = "button";
+        optionButton.className = "answer-option";
+        optionButton.setAttribute("aria-pressed", "false");
+
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = String.fromCharCode(65 + index);
+        const optionText = document.createElement("span");
+        optionText.textContent = option;
+        optionButton.append(letter, optionText);
+
+        if (userAnswers[currentQuestion] === index) {
+          optionButton.classList.add("selected");
+          optionButton.setAttribute("aria-pressed", "true");
+        }
+
+        optionButton.addEventListener("click", () => {
+          userAnswers[currentQuestion] = index;
+          displayQuestion();
+          updateProgress();
+        });
+        answerOptions.appendChild(optionButton);
+      });
+
+      previousButton.disabled = currentQuestion === 0;
+      nextButton.disabled = userAnswers[currentQuestion] === null;
+      nextButton.textContent = currentQuestion === TOTAL_QUESTIONS - 1 ? "Submit Quiz ✓" : "Next →";
+    }
+
+    function submitQuiz() {
+      const unanswered = userAnswers.filter(answer => answer === null).length;
+      if (unanswered > 0) {
+        alert(`Please answer all ${TOTAL_QUESTIONS} questions before submitting. ${unanswered} question(s) remaining.`);
+        return;
+      }
+      const score = userAnswers.reduce((total, answer, index) =>
+        total + (answer === questions[index].answer ? 1 : 0), 0);
+      const percentage = Math.round((score / TOTAL_QUESTIONS) * 100);
+      if (!quizResultSaved) {
+        saveTriWebQuizResult("html", score, TOTAL_QUESTIONS);
+        quizResultSaved = true;
+      }
+      resultScore.textContent = `${score} / ${TOTAL_QUESTIONS}`;
+      if (percentage >= 90) {
+        resultIcon.textContent = "🏆";
+        resultTitle.textContent = "Outstanding!";
+        resultDescription.textContent = "Amazing work! You've demonstrated an excellent understanding of HTML.";
+      } else if (percentage >= 75) {
+        resultIcon.textContent = "🎉";
+        resultTitle.textContent = "Great Job!";
+        resultDescription.textContent = "Well done! You have a strong understanding of HTML fundamentals.";
+      } else if (percentage >= 50) {
+        resultIcon.textContent = "👏";
+        resultTitle.textContent = "Good Effort!";
+        resultDescription.textContent = "You're getting there! Review the explanations to strengthen your knowledge.";
+      } else {
+        resultIcon.textContent = "📚";
+        resultTitle.textContent = "Keep Learning!";
+        resultDescription.textContent = "Don't give up! Revisit the HTML lesson and try the quiz again.";
+      }
+      resultModal.classList.add("show");
+      document.getElementById("close-modal").focus();
+    }
+
+    function displayReview() {
+      reviewContainer.innerHTML = "";
+      questions.forEach((question, index) => {
+        const userAnswer = userAnswers[index];
+        const isCorrect = userAnswer === question.answer;
+        const item = document.createElement("article");
+        item.className = "review-item";
+        const heading = document.createElement("h3");
+        heading.textContent = `${index + 1}. ${question.question}`;
+        const category = document.createElement("p");
+        category.textContent = question.category;
+        const selected = document.createElement("p");
+        selected.className = isCorrect ? "correct-answer" : "incorrect-answer";
+        selected.textContent = `Your Answer: ${userAnswer === null ? "Not answered" : question.options[userAnswer]}`;
+        const correct = document.createElement("p");
+        correct.className = "correct-answer";
+        correct.textContent = `Correct Answer: ${question.options[question.answer]}`;
+        const explanation = document.createElement("p");
+        explanation.className = "explanation";
+        explanation.textContent = `Explanation: ${question.explanation}`;
+        item.append(heading, category, selected);
+        if (!isCorrect) item.appendChild(correct);
+        item.appendChild(explanation);
+        reviewContainer.appendChild(item);
+      });
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      userAnswers = new Array(TOTAL_QUESTIONS).fill(null);
+      quizResultSaved = false;
+      resultModal.classList.remove("show");
+      reviewSection.hidden = true;
+      quizSection.hidden = false;
+      updateProgress();
+      displayQuestion();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+
+    nextButton.addEventListener("click", () => {
+      if (userAnswers[currentQuestion] === null) return;
+      if (currentQuestion === TOTAL_QUESTIONS - 1) { submitQuiz(); return; }
+      currentQuestion++;
+      displayQuestion();
+    });
+    previousButton.addEventListener("click", () => {
+      if (currentQuestion > 0) { currentQuestion--; displayQuestion(); }
+    });
+    document.getElementById("review-btn").addEventListener("click", () => {
+      resultModal.classList.remove("show");
+      quizSection.hidden = true;
+      reviewSection.hidden = false;
+      displayReview();
+      reviewSection.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    document.getElementById("retake-btn").addEventListener("click", restartQuiz);
+    document.getElementById("review-retake-btn").addEventListener("click", restartQuiz);
+    document.getElementById("close-modal").addEventListener("click", () => resultModal.classList.remove("show"));
+    resultModal.addEventListener("click", event => {
+      if (event.target === resultModal) resultModal.classList.remove("show");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") resultModal.classList.remove("show");
+    });
+
+    updateProgress();
+    displayQuestion();
+  </script>
+</body>
+</html>

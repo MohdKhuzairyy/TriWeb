@@ -1,0 +1,1555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | TriWeb</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #dce8f6;
+    --bg2: #d2e1f2;
+    --card: #171f40;
+    --card2: #1c2850;
+    --blue: #527cff;
+    --purple: #9365f5;
+    --cyan: #55c8f5;
+    --white: #f5f7ff;
+    --muted: #9aa7ca;
+    --border: rgba(160,175,230,.13);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #dce8f6;
+    color: #172554;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+/* NAVIGATION — MATCHES THE HOMEPAGE */
+
+.topbar {
+    width: 100%;
+    height: 78px;
+    padding: 0;
+    background: rgba(11, 16, 38, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(147, 101, 245, 0.18);
+    box-shadow: 0 8px 30px rgba(11, 16, 38, 0.15);
+}
+
+.nav-container {
+    width: min(1200px, 92%);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #527cff;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #9365f5;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 0;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #ffffff;
+}
+
+.auth-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 19px !important;
+    border: 1px solid rgba(147, 101, 245, 0.45);
+    border-radius: 9px;
+    color: #ffffff !important;
+    background: linear-gradient(110deg, #527cff, #9365f5);
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+}
+
+.auth-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(82, 124, 255, 0.25);
+}
+
+.nav-links .auth-nav-btn::after { display: none; }
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #527cff, #9365f5);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
+}
+
+.menu-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.menu-btn:hover {
+    color: #9365f5;
+}
+
+/* MAIN */
+
+.container {
+    width: 86%;
+    max-width: 1250px;
+    margin: auto;
+    padding: 45px 0 65px;
+}
+
+.eyebrow {
+    color: #a995ff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.welcome h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 10px 0;
+    letter-spacing: -1.5px;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, #6592ff, #b28aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.date-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 15px 20px;
+    min-width: 155px;
+    text-align: center;
+}
+
+.date-box small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.date-box strong {
+    font-size: 14px;
+}
+
+/* SUMMARY CARDS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 17px;
+    margin-bottom: 38px;
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #1a2750, #171e3d);
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(143,119,255,.5);
+}
+
+.stat-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    background: var(--glow);
+    opacity: .12;
+    border-radius: 50%;
+    right: -35px;
+    top: -40px;
+    filter: blur(5px);
+}
+
+.stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: var(--icon-bg);
+    color: var(--icon-color);
+    font-size: 20px;
+    margin-bottom: 19px;
+}
+
+.stat-card h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* SECTION */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 19px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* QUIZ PROGRESS */
+
+.progress-section {
+    margin-bottom: 40px;
+}
+
+.progress-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.progress-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    transition: .3s;
+}
+
+.progress-card:hover {
+    background: #1b274c;
+    transform: translateY(-4px);
+}
+
+.language-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.language-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.html-icon {
+    background: rgba(239,105,65,.15);
+    color: #ff906d;
+}
+
+.css-icon {
+    background: rgba(69,139,255,.15);
+    color: #72a8ff;
+}
+
+.js-icon {
+    background: rgba(238,196,64,.15);
+    color: #f6d66a;
+}
+
+.language-top h3 {
+    font-size: 16px;
+}
+
+.language-top p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.score-number {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.score-number strong {
+    font-size: 25px;
+}
+
+.score-number span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #29345a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    animation: progressLoad 1.3s ease forwards;
+}
+
+.html-fill {
+    background: linear-gradient(90deg, #ed784c, #ffb17e);
+}
+
+.css-fill {
+    background: linear-gradient(90deg, #397cff, #68c8ff);
+}
+
+.js-fill {
+    background: linear-gradient(90deg, #d8aa35, #ffe17d);
+}
+
+@keyframes progressLoad {
+    from { width: 0; }
+    to { width: var(--progress); }
+}
+
+.quiz-details {
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* MIX AND MATCH */
+
+.mix-card {
+    background:
+        radial-gradient(circle at 90% 10%, rgba(151,101,255,.22), transparent 35%),
+        linear-gradient(120deg, #202d61, #25204e);
+    border: 1px solid rgba(153,126,255,.25);
+    border-radius: 20px;
+    padding: 27px;
+    margin-bottom: 40px;
+}
+
+.mix-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.mix-title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.mix-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: rgba(180,150,255,.16);
+    color: #c2aaff;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.mix-title h3 {
+    font-size: 19px;
+}
+
+.mix-description {
+    color: #bac4e6;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+.mix-button {
+    display: inline-block;
+    background: linear-gradient(100deg, #637fff, #9869ed);
+    padding: 12px 21px;
+    border-radius: 11px;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.mix-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(121,101,255,.3);
+}
+
+.mix-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.mix-stat {
+    background: rgba(9,14,40,.3);
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 12px;
+    padding: 15px;
+}
+
+.mix-stat strong {
+    display: block;
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.mix-stat span {
+    color: #b5bee0;
+    font-size: 11px;
+}
+
+/* QUICK ACCESS */
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.quick-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    transition: .3s;
+}
+
+.quick-card:hover {
+    transform: translateY(-5px);
+    border-color: #806aff;
+    background: var(--card2);
+}
+
+.quick-card .quick-icon {
+    font-size: 23px;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.quick-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.quick-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.quick-card .arrow {
+    color: #a994ff;
+    display: block;
+    margin-top: 17px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* REVEAL ANIMATION */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: .7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .container {
+        width: 90%;
+    }
+
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .topbar {
+        height: 70px;
+    }
+
+    .nav-container {
+        width: 90%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 15px 5% 25px;
+        background: linear-gradient(135deg, #0b1026, #111936);
+        border-bottom: 1px solid rgba(147, 101, 245, 0.2);
+        box-shadow: 0 15px 30px rgba(11, 16, 38, 0.25);
+    }
+
+    .nav-links.open {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 13px 0;
+        width: 100%;
+        color: #cbd5e1;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: #ffffff;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .nav-links a:hover {
+        padding-left: 8px;
+    }
+
+    .container {
+        padding-top: 32px;
+    }
+
+    .welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .date-box {
+        text-align: left;
+    }
+
+    .progress-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mix-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mix-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .stats-grid,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 29px;
+    }
+
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .stat-card {
+        padding: 19px;
+    }
+
+    .mix-card {
+        padding: 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* =====================================================
+   CLEAN LIGHT-BLUE DASHBOARD THEME
+   Topbar styles and navigation behaviour are untouched.
+   ===================================================== */
+:root {
+    --bg: #f2f6ff;
+    --bg2: #eaf1ff;
+    --card: #ffffff;
+    --card2: #f7f9ff;
+    --blue: #527cff;
+    --purple: #9365f5;
+    --cyan: #55c8f5;
+    --white: #172554;
+    --muted: #64748b;
+    --border: #e3eaf7;
+}
+
+body {
+    background: #f3f6fd;
+    color: #172554;
+}
+
+.container {
+    width: min(1200px, 90%);
+    padding-top: 42px;
+    padding-bottom: 64px;
+}
+
+.eyebrow {
+    color: #527cff;
+    letter-spacing: 1.5px;
+}
+
+.welcome {
+    background: linear-gradient(115deg, #e7f0ff 0%, #f1efff 100%);
+    border: 1px solid #e0e8fa;
+    border-radius: 22px;
+    padding: 34px 38px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 26px rgba(48, 82, 150, 0.045);
+}
+
+.welcome h1 {
+    color: #172554;
+    font-size: clamp(28px, 4vw, 39px);
+    line-height: 1.25;
+    letter-spacing: -1.2px;
+    overflow-wrap: anywhere;
+}
+
+.welcome h1 span {
+    background: linear-gradient(90deg, #527cff, #8966e9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.welcome p {
+    color: #64748b;
+    max-width: 650px;
+}
+
+.date-box {
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid #dfe7f6;
+    box-shadow: 0 5px 18px rgba(48, 82, 150, 0.045);
+}
+
+.date-box small { color: #71809a; }
+.date-box strong { color: #24365f; }
+
+.stat-card,
+.progress-card,
+.quick-card {
+    background: #ffffff;
+    border: 1px solid #e3eaf7;
+    box-shadow: 0 5px 18px rgba(40, 72, 130, 0.045);
+}
+
+.stat-card {
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.stat-card:hover,
+.progress-card:hover,
+.quick-card:hover {
+    transform: translateY(-3px);
+    border-color: #c6d5fb;
+    box-shadow: 0 10px 24px rgba(40, 72, 130, 0.085);
+}
+
+.stat-card::after { opacity: 0.07; }
+.stat-icon { color: var(--icon-color); }
+.stat-card h2 { color: #172554; }
+.stat-card p { color: #64748b; }
+
+.section-heading h2 {
+    color: #172554;
+    letter-spacing: -0.45px;
+}
+
+.section-heading p { color: #71809a; }
+
+.progress-card {
+    border-radius: 17px;
+    padding: 22px;
+}
+
+.language-top h3,
+.score-number strong { color: #172554; }
+.language-top p,
+.score-number span,
+.quiz-details { color: #71809a; }
+
+.html-icon { background: #fff0e9; color: #df704c; }
+.css-icon { background: #eaf1ff; color: #4778e8; }
+.js-icon { background: #fff8df; color: #b58a1d; }
+
+.progress-track { background: #e9eef8; }
+
+.mix-card {
+    background: linear-gradient(115deg, #e8f0ff 0%, #f0edff 100%);
+    border: 1px solid #dfe7f8;
+    border-radius: 19px;
+    box-shadow: 0 6px 20px rgba(40, 72, 130, 0.045);
+}
+
+.mix-title h3 { color: #172554; }
+.mix-icon {
+    background: #ffffff;
+    color: #795ee0;
+    border: 1px solid #e5e4f8;
+}
+.mix-description { color: #64748b; }
+
+.mix-button {
+    color: #ffffff;
+    background: linear-gradient(100deg, #527cff, #8966e9);
+    box-shadow: 0 5px 14px rgba(82, 124, 255, 0.14);
+}
+
+.mix-button:hover { box-shadow: 0 8px 19px rgba(82, 124, 255, 0.22); }
+
+.mix-stat {
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid #e1e8f5;
+}
+.mix-stat strong { color: #172554; }
+.mix-stat span { color: #71809a; }
+
+.quick-card { border-radius: 16px; }
+.quick-card:hover { background: #f9fbff; }
+.quick-card h3 { color: #172554; }
+.quick-card p { color: #71809a; }
+.quick-card .arrow { color: #527cff; }
+
+footer {
+    background: #ffffff;
+    border-top: 1px solid #e3eaf7;
+    color: #71809a;
+}
+
+@media (max-width: 760px) {
+    .container { width: 90%; padding-top: 30px; }
+    .welcome { padding: 26px; }
+}
+
+@media (max-width: 480px) {
+    .welcome { padding: 22px; }
+    .welcome h1 { font-size: 28px; }
+}
+
+
+
+/* =====================================================
+   DASHBOARD VISUAL REFINEMENT — CONTENT ONLY
+   Topbar, navigation and all JavaScript remain untouched.
+===================================================== */
+
+/* Overall statistics: four distinct colour identities */
+.stats-grid .stat-card {
+    border: 1px solid var(--tile-border);
+    background: var(--tile-bg);
+    box-shadow: 0 7px 22px rgba(34, 57, 100, .055);
+    border-radius: 18px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.stats-grid .stat-card:nth-child(1) { --tile-bg: #f2efff; --tile-border: #e3dcff; --tile-ink: #7657c8; --tile-icon: #e4dcff; }
+.stats-grid .stat-card:nth-child(2) { --tile-bg: #edf5ff; --tile-border: #d9e8ff; --tile-ink: #3d72c9; --tile-icon: #dceaff; }
+.stats-grid .stat-card:nth-child(3) { --tile-bg: #eaf8f0; --tile-border: #cfeedd; --tile-ink: #238452; --tile-icon: #d5f0df; }
+.stats-grid .stat-card:nth-child(4) { --tile-bg: #fff5e8; --tile-border: #f6e3c6; --tile-ink: #b77924; --tile-icon: #ffebce; }
+.stats-grid .stat-card .stat-icon {
+    background: var(--tile-icon) !important;
+    color: var(--tile-ink) !important;
+    border: 1px solid rgba(255,255,255,.8);
+}
+.stats-grid .stat-card h2 { color: #1d2d50; }
+.stats-grid .stat-card p { color: #65738b; }
+.stats-grid .stat-card::after { background: var(--tile-ink); opacity: .08; }
+.stats-grid .stat-card:hover {
+    transform: translateY(-4px);
+    background: var(--tile-bg);
+    border-color: var(--tile-ink);
+    box-shadow: 0 13px 27px rgba(34, 57, 100, .10);
+}
+
+/* Learning progress: language-specific accents and coordinated hover states */
+.progress-grid .progress-card {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--progress-border);
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(34, 57, 100, .045);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.progress-grid .progress-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 4px;
+    background: var(--progress-accent);
+}
+.progress-grid .progress-card:nth-child(1) { --progress-accent: #e87950; --progress-soft: #fff2ec; --progress-border: #f3ded5; }
+.progress-grid .progress-card:nth-child(2) { --progress-accent: #4b83e6; --progress-soft: #eff5ff; --progress-border: #dce7fa; }
+.progress-grid .progress-card:nth-child(3) { --progress-accent: #d3a62f; --progress-soft: #fff9e8; --progress-border: #f1e7c9; }
+.progress-grid .progress-card:hover {
+    transform: translateY(-4px);
+    background: var(--progress-soft);
+    border-color: var(--progress-accent);
+    box-shadow: 0 13px 27px rgba(34, 57, 100, .085);
+}
+.progress-grid .language-icon {
+    background: var(--progress-soft);
+    color: var(--progress-accent);
+    border: 1px solid var(--progress-border);
+}
+.progress-grid .score-number strong { color: #1d2d50; }
+.progress-grid .progress-track { background: #edf1f7; }
+.progress-grid .progress-fill { box-shadow: 0 1px 4px rgba(30, 50, 90, .12); }
+.progress-grid .quiz-details { color: #77849a; }
+
+/* MixNMatch: calm, editorial style instead of arcade gradients */
+.mix-card {
+    background: linear-gradient(115deg, #f3f7f5 0%, #edf5f8 100%);
+    border: 1px solid #dce9e6;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(42, 86, 78, .055);
+}
+.mix-title h3 { color: #203b43; }
+.mix-icon {
+    background: #e1efeb;
+    color: #438a79;
+    border: 1px solid #d2e6df;
+}
+.mix-description { color: #657a7d; }
+.mix-button {
+    color: #fff;
+    background: #438a79;
+    border: 1px solid #438a79;
+    box-shadow: 0 5px 13px rgba(67, 138, 121, .15);
+}
+.mix-button:hover {
+    background: #347765;
+    box-shadow: 0 8px 18px rgba(67, 138, 121, .2);
+}
+.mix-stats { gap: 12px; }
+.mix-stat {
+    background: rgba(255,255,255,.88);
+    border: 1px solid #dfeae7;
+    border-radius: 13px;
+}
+.mix-stat strong { color: #244b43; }
+.mix-stat span { color: #728681; }
+
+/* Continue Learning cards with embedded illustrations */
+.quick-grid { align-items: stretch; }
+.quick-card {
+    --quick-accent: #527cff;
+    --quick-tint: #f3f7ff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 0 0 20px;
+    background: #fff;
+    border: 1px solid #e2e9f4;
+    border-radius: 17px;
+    box-shadow: 0 7px 22px rgba(34, 57, 100, .05);
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease, background .25s ease;
+}
+.quick-card.html-quick { --quick-accent: #df704c; --quick-tint: #fff5f0; }
+.quick-card.css-quick { --quick-accent: #4778d5; --quick-tint: #f1f6ff; }
+.quick-card.js-quick { --quick-accent: #b58a1d; --quick-tint: #fff9e9; }
+.quick-card.mix-quick { --quick-accent: #438a79; --quick-tint: #f0f8f5; }
+.quick-card .quick-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: var(--quick-tint);
+    margin-bottom: 18px;
+}
+.quick-card h3,
+.quick-card p,
+.quick-card .arrow { margin-left: 19px; margin-right: 19px; }
+.quick-card h3 { color: #20304f; font-size: 15px; margin-bottom: 8px; }
+.quick-card p { color: #718096; font-size: 12px; line-height: 1.65; }
+.quick-card .arrow { color: var(--quick-accent); margin-top: auto; padding-top: 17px; font-size: 12px; }
+.quick-card:hover {
+    transform: translateY(-4px);
+    background: var(--quick-tint);
+    border-color: var(--quick-accent);
+    box-shadow: 0 13px 27px rgba(34, 57, 100, .09);
+}
+.quick-card:hover .arrow { color: var(--quick-accent); }
+
+@media (max-width: 760px) {
+    .quick-card { padding-bottom: 18px; }
+    .quick-card .quick-image { margin-bottom: 15px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="topbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">TriWeb<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="hypertext.html">HTML</a>
+            <a href="cssstyle.html">CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="mixandmatch.html">MixNMatch</a>
+            <a href="comment.html">Contact Us</a>
+            <a href="#" class="auth-nav-btn" id="logoutButton" style="display:none;">Log Out</a>
+            <a href="login.html" class="auth-nav-btn" id="loginButton">Log In</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- WELCOME -->
+    <section class="welcome reveal">
+        <div>
+            <div class="eyebrow">Your learning space</div>
+            <h1><span id="welcomeGreeting">Welcome to your</span> <span id="welcomeName">Dashboard.</span></h1>
+            <p>
+                Keep track of your progress, challenge yourself and
+                continue building your web development skills.
+            </p>
+        </div>
+
+        <div class="date-box">
+            <small>YOUR LEARNING HUB</small>
+            <strong>TriWeb Dashboard</strong>
+        </div>
+    </section>
+
+    <!-- OVERALL STATISTICS -->
+    <section class="stats-grid reveal">
+
+        <div class="stat-card" style="--glow:#568cff;--icon-bg:rgba(82,124,255,.16);--icon-color:#81a4ff">
+            <div class="stat-icon">📚</div>
+            <h2>3</h2>
+            <p>Learning Modules</p>
+        </div>
+
+        <div class="stat-card" style="--glow:#9c6bff;--icon-bg:rgba(147,101,245,.16);--icon-color:#bd9aff">
+            <div class="stat-icon">✍</div>
+            <h2 id="totalAnswered">0</h2>
+            <p>Total Questions Answered</p>
+        </div>
+
+        <div class="stat-card" style="--glow:#42d8bc;--icon-bg:rgba(66,216,188,.14);--icon-color:#70e5ce">
+            <div class="stat-icon">✓</div>
+            <h2 id="totalCorrect">0</h2>
+            <p>Total Correct Answers</p>
+        </div>
+
+        <div class="stat-card" style="--glow:#f4bd55;--icon-bg:rgba(244,189,85,.14);--icon-color:#f6d17e">
+            <div class="stat-icon">◎</div>
+            <h2 id="overallAccuracy">0%</h2>
+            <p>Overall Quiz Accuracy</p>
+        </div>
+
+    </section>
+
+    <!-- LEARNING PROGRESS -->
+    <section class="progress-section reveal">
+
+        <div class="section-heading">
+            <div>
+                <h2>Learning Progress</h2>
+                <p>Track your quiz performance in each category.</p>
+            </div>
+            <span class="eyebrow">01 / QUIZ RESULTS</span>
+        </div>
+
+        <div class="progress-grid">
+
+            <!-- HTML -->
+            <article class="progress-card">
+                <div class="language-top">
+                    <div class="language-icon html-icon">5</div>
+                    <div>
+                        <h3>HTML Quiz</h3>
+                        <p>Hypertext Markup Language</p>
+                    </div>
+                </div>
+
+                <div class="score-number">
+                    <strong id="htmlCorrect">0</strong>
+                    <span id="htmlAccuracy">0% accuracy</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill html-fill"
+                         id="htmlProgress" style="--progress:0%"></div>
+                </div>
+
+                <div class="quiz-details">
+                    <span id="htmlAnswered">0 questions answered</span>
+                    <span id="htmlWrong">0 incorrect</span>
+                </div>
+            </article>
+
+            <!-- CSS -->
+            <article class="progress-card">
+                <div class="language-top">
+                    <div class="language-icon css-icon">3</div>
+                    <div>
+                        <h3>CSS Quiz</h3>
+                        <p>Cascading Style Sheets</p>
+                    </div>
+                </div>
+
+                <div class="score-number">
+                    <strong id="cssCorrect">0</strong>
+                    <span id="cssAccuracy">0% accuracy</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill css-fill"
+                         id="cssProgress" style="--progress:0%"></div>
+                </div>
+
+                <div class="quiz-details">
+                    <span id="cssAnswered">0 questions answered</span>
+                    <span id="cssWrong">0 incorrect</span>
+                </div>
+            </article>
+
+            <!-- JAVASCRIPT -->
+            <article class="progress-card">
+                <div class="language-top">
+                    <div class="language-icon js-icon">JS</div>
+                    <div>
+                        <h3>JavaScript Quiz</h3>
+                        <p>JavaScript Programming</p>
+                    </div>
+                </div>
+
+                <div class="score-number">
+                    <strong id="jsCorrect">0</strong>
+                    <span id="jsAccuracy">0% accuracy</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill js-fill"
+                         id="jsProgress" style="--progress:0%"></div>
+                </div>
+
+                <div class="quiz-details">
+                    <span id="jsAnswered">0 questions answered</span>
+                    <span id="jsWrong">0 incorrect</span>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- MIX AND MATCH -->
+    <section class="reveal">
+
+        <div class="section-heading">
+            <div>
+                <h2>MixNMatch Challenge</h2>
+                <p>Put your HTML, CSS and JavaScript knowledge together.</p>
+            </div>
+            <span class="eyebrow">02 / CHALLENGE</span>
+        </div>
+
+        <div class="mix-card">
+
+            <div class="mix-content">
+                <div>
+                    <div class="mix-title">
+                        <div class="mix-icon">✧</div>
+                        <h3>Ready for a challenge?</h3>
+                    </div>
+
+                    <p class="mix-description">
+                        Test your understanding of all three web
+                        development languages in one combined challenge.
+                        Complete activities and improve your skills.
+                    </p>
+                </div>
+
+                <a href="mixandmatch.html" class="mix-button">
+                    Start Challenge →
+                </a>
+            </div>
+
+            <div class="mix-stats">
+                <div class="mix-stat">
+                    <strong id="mixCompleted">0</strong>
+                    <span>Challenges Completed</span>
+                </div>
+
+                <div class="mix-stat">
+                    <strong id="mixAnswered">0</strong>
+                    <span>Questions Answered</span>
+                </div>
+
+                <div class="mix-stat">
+                    <strong id="mixCorrect">0</strong>
+                    <span>Correct Answers</span>
+                </div>
+
+                <div class="mix-stat">
+                    <strong id="mixAccuracy">0%</strong>
+                    <span>Accuracy</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- QUICK ACCESS -->
+    <section class="reveal">
+
+        <div class="section-heading">
+            <div>
+                <h2>Continue Learning</h2>
+                <p>Choose a topic and continue your journey.</p>
+            </div>
+            <span class="eyebrow">03 / QUICK ACCESS</span>
+        </div>
+
+        <div class="quick-grid">
+
+            <a href="hypertext.html" class="quick-card html-quick">
+                <img class="quick-image" src="assets/images/dashboard/html-fundamentals.jpg" alt="HTML coding illustration">
+                <h3>HTML Fundamentals</h3>
+                <p>Learn how to structure web pages using HTML.</p>
+                <span class="arrow">Explore HTML →</span>
+            </a>
+
+            <a href="cssstyle.html" class="quick-card css-quick">
+                <img class="quick-image" src="assets/images/dashboard/css-styling.jpg" alt="CSS styling illustration">
+                <h3>CSS Styling</h3>
+                <p>Discover how to style and design your website.</p>
+                <span class="arrow">Explore CSS →</span>
+            </a>
+
+            <a href="javascript.html" class="quick-card js-quick">
+                <img class="quick-image" src="assets/images/dashboard/javascript.jpg" alt="JavaScript illustration">
+                <h3>JavaScript Basics</h3>
+                <p>Make your website dynamic and interactive.</p>
+                <span class="arrow">Explore JavaScript →</span>
+            </a>
+
+            <a href="mixandmatch.html" class="quick-card mix-quick">
+                <img class="quick-image" src="assets/images/dashboard/mix-and-match.jpg" alt="Mix and match web development illustration">
+                <h3>MixNMatch</h3>
+                <p>Combine your knowledge and test your skills.</p>
+                <span class="arrow">Try Challenge →</span>
+            </a>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 TriWeb. Learn. Create. Innovate.
+</footer>
+
+<script>
+
+/* LOGIN / LOGOUT NAVIGATION */
+function updateAuthNavigation() {
+    let currentUser = null;
+    try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+    } catch (error) {
+        currentUser = null;
+    }
+
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+    const welcomeGreeting = document.getElementById("welcomeGreeting");
+    const welcomeName = document.getElementById("welcomeName");
+
+    if (welcomeGreeting && welcomeName) {
+        const displayName = currentUser && typeof currentUser.name === "string"
+            ? currentUser.name.trim()
+            : "";
+
+        if (displayName) {
+            welcomeGreeting.textContent = "Welcome back,";
+            welcomeName.textContent = displayName;
+        } else {
+            welcomeGreeting.textContent = "Welcome to your";
+            welcomeName.textContent = "Dashboard.";
+        }
+    }
+
+    if (loginButton) loginButton.style.display = currentUser ? "none" : "";
+    if (logoutButton) logoutButton.style.display = currentUser ? "" : "none";
+}
+
+updateAuthNavigation();
+window.addEventListener("storage", updateAuthNavigation);
+
+document.getElementById("logoutButton")?.addEventListener("click", function(event) {
+    event.preventDefault();
+    localStorage.removeItem("triweb_current_user");
+    window.location.href = "index.html";
+});
+
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+
+
+/* SCROLL REVEAL */
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/*
+    DASHBOARD STATISTICS
+
+    Temporary values are set to zero.
+
+    Once the quiz pages are completed, connect their
+    localStorage results to this section.
+
+    Expected data format:
+
+    {
+        answered: 10,
+        correct: 8
+    }
+
+    This is a proposed shared format, not yet connected
+    to your teammates' quiz code.
+*/
+
+function getQuizData(key) {
+    try {
+        const data = JSON.parse(localStorage.getItem(key));
+
+        if (!data || typeof data !== "object") {
+            return { answered: 0, correct: 0 };
+        }
+
+        const answered = Number(data.answered);
+        const correct = Number(data.correct);
+
+        if (!Number.isFinite(answered) ||
+            !Number.isFinite(correct) ||
+            answered < 0 ||
+            correct < 0 ||
+            correct > answered) {
+            return { answered: 0, correct: 0 };
+        }
+
+        return {
+            answered: answered,
+            correct: correct
+        };
+    } catch {
+        return { answered: 0, correct: 0 };
+    }
+}
+
+function updateCategory(prefix, data) {
+    const accuracy = data.answered > 0
+        ? Math.round((data.correct / data.answered) * 100)
+        : 0;
+
+    const wrong = data.answered - data.correct;
+
+    document.getElementById(prefix + "Correct").textContent = data.correct;
+    document.getElementById(prefix + "Accuracy").textContent = accuracy + "% accuracy";
+    document.getElementById(prefix + "Answered").textContent =
+        data.answered + " questions answered";
+    document.getElementById(prefix + "Wrong").textContent =
+        wrong + " incorrect";
+
+    document.getElementById(prefix + "Progress")
+        .style.setProperty("--progress", accuracy + "%");
+}
+
+
+function getAccountQuizData(category) {
+    let currentUser = null;
+    try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+    } catch (error) {
+        currentUser = null;
+    }
+
+    const email = currentUser && typeof currentUser.email === "string"
+        ? currentUser.email.trim().toLowerCase()
+        : "";
+
+    if (!email) return { answered: 0, correct: 0 };
+
+    try {
+        const allResults = JSON.parse(
+            localStorage.getItem("triweb_quiz_results_by_user") || "{}"
+        );
+        const accountResults = allResults && allResults[email];
+        const result = accountResults && accountResults[category];
+
+        if (!result || typeof result !== "object") {
+            return { answered: 0, correct: 0 };
+        }
+
+        const answered = Number(result.answered);
+        const correct = Number(result.correct);
+
+        if (!Number.isFinite(answered) ||
+            !Number.isFinite(correct) ||
+            answered < 0 ||
+            correct < 0 ||
+            correct > answered) {
+            return { answered: 0, correct: 0 };
+        }
+
+        return { answered: answered, correct: correct };
+    } catch (error) {
+        return { answered: 0, correct: 0 };
+    }
+}
+
+function updateDashboard() {
+
+    // Individual quiz data for the currently logged-in account
+    const html = getAccountQuizData("html");
+    const css = getAccountQuizData("css");
+    const js = getAccountQuizData("javascript");
+
+    updateCategory("html", html);
+    updateCategory("css", css);
+    updateCategory("js", js);
+
+    // Overall statistics
+    const totalAnswered =
+        html.answered + css.answered + js.answered;
+
+    const totalCorrect =
+        html.correct + css.correct + js.correct;
+
+    const overallAccuracy = totalAnswered > 0
+        ? Math.round((totalCorrect / totalAnswered) * 100)
+        : 0;
+
+    document.getElementById("totalAnswered").textContent = totalAnswered;
+    document.getElementById("totalCorrect").textContent = totalCorrect;
+    document.getElementById("overallAccuracy").textContent =
+        overallAccuracy + "%";
+
+
+    // MixNMatch statistics
+    const mix = getQuizData("triweb_mixandmatch");
+
+    const mixCompleted = Number(
+        localStorage.getItem("triweb_mix_completed")
+    ) || 0;
+
+    const mixAccuracy = mix.answered > 0
+        ? Math.round((mix.correct / mix.answered) * 100)
+        : 0;
+
+    document.getElementById("mixCompleted").textContent =
+        Math.max(0, mixCompleted);
+
+    document.getElementById("mixAnswered").textContent = mix.answered;
+    document.getElementById("mixCorrect").textContent = mix.correct;
+    document.getElementById("mixAccuracy").textContent =
+        mixAccuracy + "%";
+}
+
+// Run when dashboard opens
+updateDashboard();
+
+// Refresh if another page updates the quiz data
+window.addEventListener("storage", updateDashboard);
+
+</script>
+
+</body>
+</html>

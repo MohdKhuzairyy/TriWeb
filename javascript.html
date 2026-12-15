@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triweb — Beginner JavaScript Interactive Tutor</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f0f6ff;
+      --surface: #ffffff;
+      --surface-alt: #e6f0ff;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-light: #dbeafe;
+      --accent: #0284c7;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #bfdbfe;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --success: #059669;
+      --error: #dc2626;
+      --radius: 14px;
+      --shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    /* Full-Bleed Laptop Header */
+    .hero {
+      width: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+      color: #ffffff;
+      padding: 48px 32px;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 28px rgba(29, 78, 216, 0.18);
+    }
+
+    .hero-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .hero-content {
+      flex: 1 1 680px;
+    }
+
+    /* Main Laptop Container */
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 3vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #dbeafe;
+      max-width: 680px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    }
+
+    .btn-white:hover {
+      background: #eff6ff;
+    }
+
+    .btn-outline-white {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .btn-outline-white:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .btn-soft:hover {
+      background: #bfdbfe;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      flex: 0 1 400px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 18px 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-box span {
+      font-size: 0.84rem;
+      color: #dbeafe;
+    }
+
+    /* Introduction Section */
+    .intro-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 10px;
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 0;
+    }
+
+    /* Quick Jump Pills */
+    .lesson-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      background: var(--surface);
+      padding: 14px 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      align-items: center;
+    }
+
+    .lesson-nav-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary);
+      margin-right: 6px;
+    }
+
+    .lesson-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary-hover);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .lesson-pill:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Section Heading */
+    .section-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Lessons Grid (2-Column Laptop Layout) */
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .lesson-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-tag {
+      background: var(--primary-light);
+      color: var(--primary-hover);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .lesson-card h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .lesson-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .code-snippet {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.88rem;
+      overflow-x: auto;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    .demo-box {
+      background: var(--surface-alt);
+      border: 1px dashed #93c5fd;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .demo-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .demo-input {
+      padding: 8px 12px;
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 160px;
+      flex: 1;
+    }
+
+    .demo-output {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: #ffffff;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Video Reference Section */
+    .video-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 24px;
+      align-items: start;
+      margin-top: 16px;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .video-wrapper iframe,
+    .video-wrapper video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+    }
+
+    .video-notes {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .video-notes h3 {
+      font-size: 1.12rem;
+      color: #1e3a8a;
+      margin-bottom: 8px;
+    }
+
+    .video-notes p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .chapter-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .chapter-list li {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chapter-list li:hover {
+      background: #eff6ff;
+      border-color: var(--primary);
+    }
+
+    .chapter-time {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+
+    /* Sandbox Section */
+    .sandbox-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      margin-bottom: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .sandbox-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .sandbox-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+
+    .sandbox-editor {
+      width: 100%;
+      min-height: 270px;
+      background: var(--code-bg);
+      color: #f8fafc;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.92rem;
+      padding: 16px;
+      border-radius: 12px;
+      border: 2px solid #1e3a8a;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .sandbox-console {
+      background: #0b1120;
+      color: #38bdf8;
+      font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+      font-size: 0.9rem;
+      padding: 16px;
+      border-radius: 12px;
+      min-height: 270px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      border: 1px solid #1e293b;
+    }
+
+    .console-error {
+      color: #f87171;
+      font-weight: 600;
+    }
+
+    .console-hint {
+      display: block;
+      margin-top: 8px;
+      padding: 8px 10px;
+      background: rgba(248, 113, 113, 0.14);
+      border-left: 3px solid #f87171;
+      color: #fecaca;
+      border-radius: 4px;
+    }
+
+    /* Bottom Quiz Banner */
+    .quiz-cta {
+      background: linear-gradient(135deg, #1d4ed8, #0369a1);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-cta h2 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .quiz-cta p {
+      color: #dbeafe;
+      max-width: 680px;
+    }
+
+    /* Fallback Breakpoint for Narrow Windows */
+    @media (max-width: 900px) {
+      .hero {
+        padding: 32px 20px;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+
+      .lessons-grid,
+      .video-grid,
+      .sandbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stats {
+        flex: 1 1 100%;
+      }
+    }
+  
+
+    /* =====================================================
+       TRIWEB SHARED NAVIGATION — SAME AS DASHBOARD
+    ====================================================== */
+    .topbar {
+        width: 100%;
+        height: 78px;
+        background: rgba(11, 16, 38, 0.97);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 1px solid rgba(147, 101, 245, 0.18);
+        box-shadow: 0 8px 30px rgba(11, 16, 38, 0.15);
+    }
+    .nav-container {
+        width: min(1200px, 92%);
+        height: 100%;
+        margin: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+    .logo {
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        color: #527cff;
+        letter-spacing: -1px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .logo span { color: #9365f5; }
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .nav-links a {
+        font-family: 'DM Sans', sans-serif;
+        color: #cbd5e1;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        position: relative;
+        padding: 10px 0;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: #ffffff; }
+    .nav-links a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 3px;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #527cff, #9365f5);
+        transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 100%; }
+    .menu-toggle {
+        display: none;
+        border: none;
+        background: transparent;
+        color: #ffffff;
+        font-size: 28px;
+        line-height: 1;
+        transition: 0.3s ease;
+        padding: 5px;
+    }
+    .menu-toggle:hover { color: #9365f5; }
+    .login-nav-btn {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 19px !important;
+        border: 1px solid rgba(147, 101, 245, 0.45);
+        border-radius: 9px;
+        color: #ffffff !important;
+        background: linear-gradient(110deg, #527cff, #9365f5);
+        font-weight: 700 !important;
+        transition: all 0.3s ease !important;
+    }
+    .login-nav-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(82, 124, 255, 0.25);
+    }
+    .nav-links .login-nav-btn::after { display: none; }
+
+    /* =====================================================
+       WARM YELLOW JAVASCRIPT THEME + REFINED HERO
+    ====================================================== */
+    :root {
+        --bg: #fffbeb;
+        --surface: #ffffff;
+        --surface-alt: #fef3c7;
+        --primary: #ca8a04;
+        --primary-hover: #a16207;
+        --primary-light: #fef3c7;
+        --accent: #eab308;
+        --text: #1f2937;
+        --muted: #57534e;
+        --border: #fde68a;
+        --shadow: 0 10px 28px rgba(161, 98, 7, 0.09);
+    }
+    body {
+        background: #fffbeb;
+        color: #1f2937;
+    }
+    .hero {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        padding: 54px 32px;
+        margin: 0 0 32px;
+        overflow: hidden;
+        color: #292524;
+        background:
+            radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.32), transparent 27%),
+            radial-gradient(circle at 12% 100%, rgba(234, 179, 8, 0.15), transparent 34%),
+            linear-gradient(125deg, #fffdf5 0%, #fff7d6 52%, #ffefad 100%);
+        border-bottom: 1px solid rgba(202, 138, 4, 0.18);
+        box-shadow: 0 12px 32px rgba(161, 98, 7, 0.10);
+    }
+    .hero::before,
+    .hero::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        border-radius: 50%;
+        pointer-events: none;
+    }
+    .hero::before {
+        width: 340px;
+        height: 340px;
+        right: -95px;
+        top: -155px;
+        border: 1px solid rgba(202, 138, 4, 0.18);
+        box-shadow: 0 0 0 28px rgba(234, 179, 8, 0.045),
+                    0 0 0 58px rgba(234, 179, 8, 0.035);
+    }
+    .hero::after {
+        width: 190px;
+        height: 190px;
+        left: -90px;
+        bottom: -125px;
+        background: rgba(250, 204, 21, 0.13);
+        filter: blur(3px);
+    }
+    .hero-inner {
+        max-width: 1360px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+        position: relative;
+        z-index: 1;
+    }
+    .hero-content { flex: 1 1 620px; }
+    .badge {
+        display: inline-block;
+        background: #fef3c7;
+        border: 1px solid #f3d36b;
+        color: #854d0e;
+        padding: 6px 15px;
+        border-radius: 999px;
+        font-size: 0.82rem;
+        font-weight: 800;
+        letter-spacing: 0.055em;
+        margin-bottom: 17px;
+    }
+    .hero h1 {
+        color: #292524;
+        font-size: clamp(2rem, 3.2vw, 2.95rem);
+        font-weight: 800;
+        line-height: 1.16;
+        letter-spacing: -0.035em;
+        margin-bottom: 14px;
+        max-width: 760px;
+    }
+    .hero p {
+        color: #57534e;
+        font-size: 1.06rem;
+        line-height: 1.8;
+        max-width: 700px;
+        margin-bottom: 25px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .btn-white {
+        background: #eab308;
+        color: #292524;
+        border: 1px solid #d6a000;
+        box-shadow: 0 7px 18px rgba(202, 138, 4, 0.20);
+    }
+    .hero .btn-white:hover {
+        background: #facc15;
+        transform: translateY(-2px);
+    }
+    .hero .btn-outline-white {
+        background: rgba(255, 255, 255, 0.72);
+        color: #713f12;
+        border: 1px solid rgba(161, 98, 7, 0.32);
+    }
+    .hero .btn-outline-white:hover {
+        background: #ffffff;
+        border-color: #ca8a04;
+        transform: translateY(-2px);
+    }
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(95px, 1fr));
+        gap: 12px;
+        flex: 0 1 390px;
+    }
+    .stat-box {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(202, 138, 4, 0.22);
+        border-radius: 15px;
+        padding: 19px 13px;
+        text-align: center;
+        box-shadow: 0 8px 22px rgba(120, 83, 10, 0.06);
+        backdrop-filter: blur(8px);
+    }
+    .stat-box strong {
+        display: block;
+        color: #854d0e;
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1.1;
+        margin-bottom: 5px;
+    }
+    .stat-box span { color: #78716c; font-size: 0.82rem; }
+    .intro-card h2,
+    .section-title,
+    .video-notes h3 { color: #854d0e; }
+    .lesson-nav-label { color: #a16207; }
+    .lesson-pill {
+        background: #fef3c7;
+        color: #854d0e;
+    }
+    .lesson-pill:hover { background: #ca8a04; color: #ffffff; }
+    .lesson-tag {
+        background: #fef3c7;
+        color: #854d0e;
+    }
+    .demo-box {
+        background: #fffbeb;
+        border-color: #eab308;
+    }
+    .demo-input { border-color: #e7c96b; }
+    .demo-output {
+        color: #713f12;
+        border-color: #fde68a;
+    }
+    .chapter-list li:hover {
+        background: #fffbeb;
+        border-color: #ca8a04;
+    }
+    .chapter-time {
+        color: #854d0e;
+        background: #fef3c7;
+    }
+    .sandbox-editor { border-color: #ca8a04; }
+    .quiz-cta {
+        background: linear-gradient(120deg, #a16207, #ca8a04 58%, #eab308);
+        box-shadow: 0 12px 28px rgba(161, 98, 7, 0.16);
+    }
+    .quiz-cta p { color: #fef3c7; }
+
+    @media (max-width: 1050px) {
+        .nav-links { gap: 18px; }
+    }
+    @media (max-width: 768px) {
+        .topbar { height: 70px; }
+        .menu-toggle { display: block; }
+        .nav-links {
+            position: absolute;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+            padding: 15px 5% 25px;
+            background: linear-gradient(135deg, #0b1026, #111936);
+            border-bottom: 1px solid rgba(147, 101, 245, 0.2);
+            box-shadow: 0 15px 30px rgba(11, 16, 38, 0.25);
+        }
+        .nav-links.show { display: flex; }
+        .nav-links li { width: 100%; }
+        .nav-links a {
+            display: block;
+            padding: 13px 0;
+            width: 100%;
+            color: #cbd5e1;
+        }
+        .nav-links a:hover,
+        .nav-links a.active { color: #ffffff; }
+        .nav-links a::after { display: none; }
+        .nav-links a:hover { padding-left: 8px; }
+        .nav-links .login-nav-btn {
+            display: inline-flex !important;
+            width: fit-content;
+            padding: 11px 20px !important;
+            margin-top: 8px;
+        }
+        .hero { padding: 38px 20px; }
+        .hero-stats { flex: 1 1 100%; }
+    }
+    @media (max-width: 520px) {
+        .logo { font-size: 24px; }
+        .hero { padding: 34px 18px; }
+        .hero-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .stat-box { padding: 14px 7px; }
+        .stat-box strong { font-size: 1.35rem; }
+        .stat-box span { font-size: 0.72rem; }
+    }
+
+</style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- TriWeb shared navigation — same design and authentication as dashboard.html -->
+  <header class="topbar">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="index.html" class="logo">TriWeb<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button"
+        aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="hypertext.html">HTML</a></li>
+        <li><a href="cssstyle.html">CSS</a></li>
+        <li><a href="javascript.html" class="active" aria-current="page">JavaScript</a></li>
+        <li><a href="mixandmatch.html">MixNMatch</a></li>
+        <li><a href="comment.html">Contact Us</a></li>
+        <li id="loginNavItem"><a href="login.html" class="login-nav-btn">Log In</a></li>
+        <li id="logoutNavItem" style="display: none;"><a href="#" class="login-nav-btn" id="logoutButton">Log Out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Full-Width Edge-to-Edge Header -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="badge">TRIWEB · JAVASCRIPT FUNDAMENTALS</span>
+        <h1>Learn JavaScript Step by Step with Interactive Demos</h1>
+        <p>
+          Master the essential building blocks of modern web interactivity from variables and loops to arrays, objects, string templates, and DOM manipulation.
+        </p>
+        <div class="hero-actions">
+          <a href="#intro" class="btn btn-white">Start Lessons ↓</a>
+          <a href="#video-course" class="btn btn-outline-white">Watch Full Video Course</a>
+          <a href="javascriptquiz.html" class="btn btn-outline-white">Take JS Quiz →</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box">
+          <strong>08</strong>
+          <span>Core Lessons</span>
+        </div>
+        <div class="stat-box">
+          <strong>Live</strong>
+          <span>Code Sandbox</span>
+        </div>
+        <div class="stat-box">
+          <strong>08</strong>
+          <span>Quiz Questions</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Quick Jump Navigation -->
+    <nav class="lesson-nav" aria-label="Lesson quick jump">
+      <span class="lesson-nav-label">Jump to:</span>
+      <a class="lesson-pill" href="#intro">Intro</a>
+      <a class="lesson-pill" href="#lesson-1">1. Variables</a>
+      <a class="lesson-pill" href="#lesson-2">2. Functions &amp; Events</a>
+      <a class="lesson-pill" href="#lesson-3">3. Conditionals</a>
+      <a class="lesson-pill" href="#lesson-4">4. For Loops</a>
+      <a class="lesson-pill" href="#lesson-5">5. DOM Manipulation</a>
+      <a class="lesson-pill" href="#lesson-6">6. Arrays &amp; Methods</a>
+      <a class="lesson-pill" href="#lesson-7">7. Objects</a>
+      <a class="lesson-pill" href="#lesson-8">8. Strings &amp; Templates</a>
+      <a class="lesson-pill" href="#video-course">Video Course</a>
+      <a class="lesson-pill" href="#sandbox">Sandbox</a>
+    </nav>
+
+    <!-- Introduction: What is JavaScript? -->
+    <section class="intro-card" id="intro">
+      <div class="lesson-header">
+        <span class="lesson-tag">Introduction</span>
+      </div>
+      <h2>What is JavaScript?</h2>
+      <p>
+        <strong>JavaScript (JS)</strong> is the programming language of the web. While HTML builds the structure of a webpage and CSS designs its look, JavaScript makes the page <strong>interactive and dynamic</strong>—responding to button clicks, validating forms, updating text live, and running directly inside your browser without needing to reload the page.
+      </p>
+    </section>
+
+    <!-- Lessons Grid -->
+    <h2 id="lessons" class="section-title">Core Beginner JavaScript Lessons</h2>
+    <section class="lessons-grid">
+
+      <!-- Lesson 1 -->
+      <article class="lesson-card" id="lesson-1">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 01</span>
+          </div>
+          <h2>Variables &amp; Data Types</h2>
+          <p>
+            Store data using <code>const</code> (for values that stay constant) and <code>let</code> (for values that change). Common types include strings, numbers, and booleans.
+          </p>
+          <pre class="code-snippet">const course = "Triweb JS";
+let score = 10;
+score += 5;
+console.log(course, score); // "Triweb JS", 15</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <input type="text" id="l1-name" class="demo-input" value="Aiman" placeholder="Enter a name" />
+              <button type="button" class="btn btn-primary" onclick="runLesson1()">Store &amp; Greet</button>
+            </div>
+            <div class="demo-output" id="l1-out">Output: Click "Store &amp; Greet" to test variables.</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('variables')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 2 -->
+      <article class="lesson-card" id="lesson-2">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 02</span>
+          </div>
+          <h2>Functions &amp; Click Events</h2>
+          <p>
+            Functions group reusable logic that runs whenever called—such as when a user clicks a button or submits a form.
+          </p>
+          <pre class="code-snippet">function calculateTotal(price, qty) {
+  return price * qty;
+}
+console.log(calculateTotal(12, 3)); // 36</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button type="button" class="btn btn-primary" onclick="runLesson2(1)">+1 Click</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson2(5)">+5 Boost</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson2(0)">Reset</button>
+            </div>
+            <div class="demo-output" id="l2-out">Button clicks: 0</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('functions')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 3 -->
+      <article class="lesson-card" id="lesson-3">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 03</span>
+          </div>
+          <h2>Conditionals (<code>if / else</code>)</h2>
+          <p>
+            Make decisions in your code by comparing values with <code>===</code>, <code>&gt;=</code>, and logical operators like <code>&amp;&amp;</code> and <code>||</code>.
+          </p>
+          <pre class="code-snippet">const mark = 78;
+if (mark >= 80) {
+  console.log("Grade A");
+} else if (mark >= 50) {
+  console.log("Pass");
+} else {
+  console.log("Try Again");
+}</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <input type="number" id="l3-score" class="demo-input" value="75" min="0" max="100" />
+              <button type="button" class="btn btn-primary" onclick="runLesson3()">Check Grade</button>
+            </div>
+            <div class="demo-output" id="l3-out">Result: Enter a score (0–100) and click Check Grade.</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('conditionals')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 4 -->
+      <article class="lesson-card" id="lesson-4">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 04</span>
+          </div>
+          <h2>For Loops</h2>
+          <p>
+            Repeat an action a specific number of times without copying and pasting code using a <code>for</code> loop.
+          </p>
+          <pre class="code-snippet">let sum = 0;
+for (let i = 1; i <= 5; i++) {
+  sum += i;
+}
+console.log("Total:", sum); // 15</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <input type="number" id="l4-count" class="demo-input" value="5" min="1" max="12" />
+              <button type="button" class="btn btn-primary" onclick="runLesson4()">Generate Multiples</button>
+            </div>
+            <div class="demo-output" id="l4-out">Loop output: [2, 4, 6, 8, 10]</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('loops')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 5 -->
+      <article class="lesson-card" id="lesson-5">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 05</span>
+          </div>
+          <h2>DOM Manipulation</h2>
+          <p>
+            The Document Object Model (DOM) lets JavaScript read and update HTML elements, text, and CSS styles live on the page.
+          </p>
+          <pre class="code-snippet">const box = document.querySelector("#banner");
+box.textContent = "Updated by JavaScript!";
+box.style.backgroundColor = "#dbeafe";</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button type="button" class="btn btn-primary" onclick="runLesson5('#dbeafe', 'Theme: Sky Blue')">Sky Blue</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson5('#dcfce7', 'Theme: Mint Green')">Mint Green</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson5('#fef3c7', 'Theme: Warm Amber')">Warm Amber</button>
+            </div>
+            <div class="demo-output" id="l5-out">Watch this box change text and color!</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('dom')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 6 -->
+      <article class="lesson-card" id="lesson-6">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 06</span>
+          </div>
+          <h2>Arrays &amp; Common Methods</h2>
+          <p>
+            Arrays hold ordered lists of items. Use <code>.push()</code> to add items, <code>.length</code> to count them, and <code>.filter()</code> or <code>.map()</code> to transform lists.
+          </p>
+          <pre class="code-snippet">const topics = ["HTML", "CSS"];
+topics.push("JavaScript");
+console.log(topics.length); // 3
+console.log(topics.join(" → "));</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <input type="text" id="l6-item" class="demo-input" placeholder="Add a skill (e.g. React)" />
+              <button type="button" class="btn btn-primary" onclick="runLesson6Add()">Push Item</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson6Pop()">Pop Last</button>
+            </div>
+            <div class="demo-output" id="l6-out">Skills (3): ["HTML", "CSS", "JavaScript"]</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('arrays')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 7 -->
+      <article class="lesson-card" id="lesson-7">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 07</span>
+          </div>
+          <h2>Objects &amp; Key-Value Pairs</h2>
+          <p>
+            Objects group related properties together using <code>key: value</code> pairs. Access or update values cleanly with dot notation (<code>student.name</code>).
+          </p>
+          <pre class="code-snippet">const student = {
+  name: "Sarah",
+  module: "Web Programming",
+  completed: true
+};
+console.log(student.name); // "Sarah"</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <button type="button" class="btn btn-primary" onclick="runLesson7Toggle()">Toggle Status</button>
+              <button type="button" class="btn btn-soft" onclick="runLesson7Level()">Level Up</button>
+            </div>
+            <div class="demo-output" id="l7-out">Object: { user: "Sarah", level: 1, active: true }</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('objects')">Try in Sandbox</button>
+        </div>
+      </article>
+
+      <!-- Lesson 8 -->
+      <article class="lesson-card" id="lesson-8">
+        <div>
+          <div class="lesson-header">
+            <span class="lesson-tag">Lesson 08</span>
+          </div>
+          <h2>Template Literals &amp; String Methods</h2>
+          <p>
+            Use backticks (<code>` `</code>) with <code>${expression}</code> to embed variables directly inside strings, and format text using <code>.trim()</code>, <code>.toUpperCase()</code>, and <code>.includes()</code>.
+          </p>
+          <pre class="code-snippet">const lang = "javascript";
+const msg = `Welcome to ${lang.toUpperCase()}!`;
+console.log(msg); // "Welcome to JAVASCRIPT!"</pre>
+          <div class="demo-box">
+            <div class="demo-row">
+              <input type="text" id="l8-text" class="demo-input" value="  triweb studio  " />
+              <button type="button" class="btn btn-primary" onclick="runLesson8()">Format String</button>
+            </div>
+            <div class="demo-output" id="l8-out">Formatted: "TRIWEB STUDIO" (Length: 13)</div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('strings')">Try in Sandbox</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Dedicated Video Reference Space -->
+    <section class="video-section" id="video-course">
+      <div class="lesson-header">
+        <span class="lesson-tag">Video Companion</span>
+      </div>
+      <h2 class="section-title" style="margin-bottom: 6px;">Learn JavaScript in 60 Minutes: Beginner Course</h2>
+      <p style="color: var(--muted);">
+        Want a focused 1-hour walkthrough alongside these interactive lessons? Watch Coding2GO's beginner course right here or click any chapter timestamp to jump directly to that topic.
+      </p>
+
+      <div class="video-grid">
+        <div class="video-wrapper">
+          <video id="course-video" controls preload="metadata">
+            <source src="assets/tutorjs.mp4" type="video/mp4" />
+            Your browser does not support the HTML5 video tag.
+          </video>
+        </div>
+
+        <div class="video-notes">
+          <h3>Recommended Beginner Chapters</h3>
+          <p>Click a timestamp below to jump directly to that chapter in the video:</p>
+          <ul class="chapter-list">
+            <li onclick="seekVideo(0)"><span>1. What is JavaScript?</span> <span class="chapter-time">00:00:00</span></li>
+            <li onclick="seekVideo(163)"><span>2. Installation / Tools / Basic Setup</span> <span class="chapter-time">00:02:43</span></li>
+            <li onclick="seekVideo(398)"><span>3. First Steps in JavaScript</span> <span class="chapter-time">00:06:38</span></li>
+            <li onclick="seekVideo(1002)"><span>4. JavaScript Basics (Variables, Data Types &amp; Operators)</span> <span class="chapter-time">00:16:42</span></li>
+            <li onclick="seekVideo(2540)"><span>5. If Statements</span> <span class="chapter-time">00:42:20</span></li>
+            <li onclick="seekVideo(3040)"><span>6. Loops (<code>while</code> &amp; <code>for</code>)</span> <span class="chapter-time">00:50:40</span></li>
+            <li onclick="seekVideo(3387)"><span>7. Functions</span> <span class="chapter-time">00:56:27</span></li>
+            <li onclick="seekVideo(3948)"><span>8. Document Object Model (DOM)</span> <span class="chapter-time">01:05:48</span></li>
+          </ul>
+          <a
+            href="https://youtu.be/voLJ3CmaM1s?si=sRXs_jPPRMY9wIEf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            style="width: 100%;">
+            Open Original on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Code Sandbox -->
+    <section class="sandbox-section" id="sandbox">
+      <div class="sandbox-toolbar">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 2px;">Live JavaScript Sandbox</h2>
+          <p style="color: var(--muted); font-size: 0.92rem;">
+            Write JavaScript below and press <strong>Run Code</strong> (or <strong>Ctrl + Enter</strong>). Errors include beginner-friendly hints!
+          </p>
+        </div>
+        <div class="preset-group">
+          <button type="button" class="btn btn-soft" onclick="loadPreset('variables')">Variables</button>
+          <button type="button" class="btn btn-soft" onclick="loadPreset('conditionals')">Conditionals</button>
+          <button type="button" class="btn btn-soft" onclick="loadPreset('loops')">Loops</button>
+          <button type="button" class="btn btn-soft" onclick="loadPreset('arrays')">Arrays</button>
+          <button type="button" class="btn btn-soft" onclick="loadPreset('objects')">Objects</button>
+          <button type="button" class="btn btn-soft" onclick="loadPreset('strings')">Templates</button>
+        </div>
+      </div>
+
+      <div class="sandbox-grid">
+        <div>
+          <textarea id="sandbox-code" class="sandbox-editor" spellcheck="false">// Try editing this code and click "Run Code"!
+const student = {
+  name: "Datu",
+  skills: ["HTML", "CSS", "JavaScript"]
+};
+
+student.skills.push("DOM");
+console.log(`Student: ${student.name}`);
+console.log("Skills learned:", student.skills.join(", "));</textarea>
+          <div style="display: flex; gap: 10px; margin-top: 12px;">
+            <button type="button" class="btn btn-primary" onclick="runSandbox()">▶ Run Code</button>
+            <button type="button" class="btn btn-soft" onclick="clearConsole()">Clear Console</button>
+          </div>
+        </div>
+        <div id="sandbox-output" class="sandbox-console">// Console output will appear here...</div>
+      </div>
+    </section>
+
+    <!-- Quiz CTA -->
+    <section class="quiz-cta">
+      <div>
+        <h2>Ready to Test Your JavaScript Skills?</h2>
+        <p>
+          Take the 8-question Triweb JavaScript Quiz covering variables, conditionals, loops, DOM manipulation, arrays, objects, and template literals.
+        </p>
+      </div>
+      <a href="javascriptquiz.html" class="btn btn-white">Start the JS Quiz →</a>
+    </section>
+  </div>
+
+  <script>
+
+    // Shared TriWeb navigation: mobile menu and authentication visibility.
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const loginNavItem = document.getElementById("loginNavItem");
+    const logoutNavItem = document.getElementById("logoutNavItem");
+    const logoutButton = document.getElementById("logoutButton");
+
+    function updateLoginNav() {
+      let currentUser = null;
+      try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+      } catch (error) {
+        currentUser = null;
+      }
+      if (loginNavItem) loginNavItem.style.display = currentUser ? "none" : "";
+      if (logoutNavItem) logoutNavItem.style.display = currentUser ? "" : "none";
+    }
+
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("show");
+        const isOpen = navLinks.classList.contains("show");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+      });
+
+      document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          navLinks.classList.remove("show");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.innerHTML = "☰";
+        });
+      });
+    }
+
+    if (logoutButton) {
+      logoutButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        localStorage.removeItem("triweb_current_user");
+        window.location.href = "index.html";
+      });
+    }
+
+    updateLoginNav();
+    window.addEventListener("storage", updateLoginNav);
+
+    // Video Chapter Jump
+    function seekVideo(seconds) {
+      const video = document.getElementById("course-video");
+      if (video) {
+        video.currentTime = seconds;
+        video.play();
+      }
+    }
+
+    // Lesson 1 Demo
+    function runLesson1() {
+      const input = document.getElementById("l1-name").value.trim() || "Coder";
+      document.getElementById("l1-out").textContent = `Output: const userName = "${input}"; → Welcome, ${input}!`;
+    }
+
+    // Lesson 2 Demo
+    let clickCount = 0;
+    function runLesson2(step) {
+      clickCount = step === 0 ? 0 : clickCount + step;
+      document.getElementById("l2-out").textContent = `Button clicks: ${clickCount}`;
+    }
+
+    // Lesson 3 Demo
+    function runLesson3() {
+      const score = Number(document.getElementById("l3-score").value);
+      let result = "Try Again";
+      if (score >= 80) result = "Grade A (Excellent!)";
+      else if (score >= 50) result = "Pass (Good job!)";
+      document.getElementById("l3-out").textContent = `Result for ${score}: ${result}`;
+    }
+
+    // Lesson 4 Demo
+    function runLesson4() {
+      const count = Math.min(12, Math.max(1, Number(document.getElementById("l4-count").value) || 5));
+      const multiples = [];
+      for (let i = 1; i <= count; i++) {
+        multiples.push(i * 2);
+      }
+      document.getElementById("l4-out").textContent = `Loop output: [${multiples.join(", ")}]`;
+    }
+
+    // Lesson 5 Demo
+    function runLesson5(bgColor, label) {
+      const out = document.getElementById("l5-out");
+      out.style.backgroundColor = bgColor;
+      out.textContent = `${label} — Updated via DOM!`;
+    }
+
+    // Lesson 6 Demo (Arrays)
+    const demoSkills = ["HTML", "CSS", "JavaScript"];
+    function updateLesson6Display() {
+      document.getElementById("l6-out").textContent =
+        `Skills (${demoSkills.length}): ${JSON.stringify(demoSkills)}`;
+    }
+    function runLesson6Add() {
+      const input = document.getElementById("l6-item");
+      const val = input.value.trim();
+      if (val) {
+        demoSkills.push(val);
+        input.value = "";
+        updateLesson6Display();
+      }
+    }
+    function runLesson6Pop() {
+      if (demoSkills.length > 0) {
+        demoSkills.pop();
+        updateLesson6Display();
+      }
+    }
+
+    // Lesson 7 Demo (Objects)
+    const demoUser = { user: "Sarah", level: 1, active: true };
+    function updateLesson7Display() {
+      document.getElementById("l7-out").textContent =
+        `Object: { user: "${demoUser.user}", level: ${demoUser.level}, active: ${demoUser.active} }`;
+    }
+    function runLesson7Toggle() {
+      demoUser.active = !demoUser.active;
+      updateLesson7Display();
+    }
+    function runLesson7Level() {
+      demoUser.level += 1;
+      updateLesson7Display();
+    }
+
+    // Lesson 8 Demo (Strings & Templates)
+    function runLesson8() {
+      const raw = document.getElementById("l8-text").value;
+      const clean = raw.trim().toUpperCase();
+      document.getElementById("l8-out").textContent =
+        `Formatted: "${clean}" (Length: ${clean.length})`;
+    }
+
+    // Sandbox Presets
+    const presets = {
+      variables: `const site = "Triweb";
+let lessonsCompleted = 5;
+lessonsCompleted += 3;
+console.log(site + " lessons completed:", lessonsCompleted);`,
+      functions: `function greetStudent(name, topic) {
+  return "Hi " + name + ", ready to learn " + topic + "?";
+}
+console.log(greetStudent("Lea", "JavaScript"));`,
+      conditionals: `const temperature = 31;
+if (temperature > 30) {
+  console.log("It is a warm day in Labuan!");
+} else {
+  console.log("Nice and cool weather.");
+}`,
+      loops: `for (let i = 1; i <= 5; i++) {
+  console.log("Step #" + i);
+}`,
+      dom: `// Inspect page title using document
+console.log("Page Title:", document.title);
+console.log("Total Lesson Cards:", document.querySelectorAll(".lesson-card").length);`,
+      arrays: `const scores = [65, 82, 90, 48, 77];
+const passed = scores.filter(score => score >= 50);
+console.log("All scores:", scores);
+console.log("Passing scores:", passed);`,
+      objects: `const laptop = {
+  brand: "ASUS",
+  ramGB: 16,
+  readyForCoding: true
+};
+console.log(\`\${laptop.brand} with \${laptop.ramGB}GB RAM\`);`,
+      strings: `const rawCourse = "  javascript fundamentals  ";
+const formatted = rawCourse.trim().toUpperCase();
+console.log(\`Course: \${formatted} (\${formatted.length} chars)\`);`
+    };
+
+    function loadPreset(key) {
+      const editor = document.getElementById("sandbox-code");
+      editor.value = presets[key] || presets.variables;
+      document.getElementById("sandbox").scrollIntoView({ behavior: "smooth" });
+      runSandbox();
+    }
+
+    function getErrorHint(err) {
+      if (err instanceof ReferenceError) {
+        return "Hint: Check your variable or function spelling, or make sure it is declared with let/const before use.";
+      }
+      if (err instanceof SyntaxError) {
+        return "Hint: Look for a missing closing bracket ), }, quote, or semicolon.";
+      }
+      if (err instanceof TypeError) {
+        return "Hint: You may be trying to reassign a const variable or call a method on the wrong data type.";
+      }
+      return "Hint: Double-check your syntax and console.log() statements.";
+    }
+
+    function runSandbox() {
+      const code = document.getElementById("sandbox-code").value;
+      const outputEl = document.getElementById("sandbox-output");
+      const logs = [];
+
+      const customConsole = {
+        log: (...args) => {
+          logs.push(args.map(item =>
+            typeof item === "object" ? JSON.stringify(item) : String(item)
+          ).join(" "));
+        }
+      };
+
+      try {
+        const fn = new Function("console", code);
+        fn(customConsole);
+        outputEl.textContent = logs.length
+          ? logs.join("\n")
+          : "Code ran successfully (no console.log output).";
+      } catch (err) {
+        outputEl.innerHTML = `<span class="console-error">Error: ${err.name} — ${err.message}</span><span class="console-hint">${getErrorHint(err)}</span>`;
+      }
+    }
+
+    function clearConsole() {
+      document.getElementById("sandbox-output").textContent = "// Console cleared.";
+    }
+
+    document.getElementById("sandbox-code").addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+        e.preventDefault();
+        runSandbox();
+      }
+    });
+  </script>
+</body>
+</html>

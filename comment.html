@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us | TriWeb</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --page-bg: #dce8f6;
+    --page-bg-soft: #eaf1fa;
+    --blue: #527cff;
+    --purple: #9365f5;
+    --dark: #172554;
+    --text: #475569;
+    --muted: #718096;
+    --border: #e3eaf4;
+    --white: #ffffff;
+    --shadow: 0 18px 50px rgba(35, 65, 115, .11);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: linear-gradient(135deg, #dce8f6 0%, #e7eff9 52%, #d7e5f4 100%);
+    color: var(--dark);
+}
+a { text-decoration: none; color: inherit; }
+button, input, textarea { font: inherit; }
+
+/* NAVIGATION — MATCHES DASHBOARD.HTML */
+.topbar {
+    width: 100%;
+    height: 78px;
+    padding: 0;
+    background: rgba(11, 16, 38, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(147, 101, 245, 0.18);
+    box-shadow: 0 8px 30px rgba(11, 16, 38, 0.15);
+}
+.nav-container {
+    width: min(1200px, 92%);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: #527cff;
+    letter-spacing: -1px;
+}
+.logo span { color: #9365f5; }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+}
+.nav-links a {
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    position: relative;
+    padding: 10px 0;
+}
+.nav-links a:hover,
+.nav-links a.active { color: #ffffff; }
+.auth-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 19px !important;
+    border: 1px solid rgba(147, 101, 245, 0.45);
+    border-radius: 9px;
+    color: #ffffff !important;
+    background: linear-gradient(110deg, #527cff, #9365f5);
+    font-weight: 700 !important;
+    transition: all 0.3s ease !important;
+}
+.auth-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(82, 124, 255, 0.25);
+}
+.nav-links .auth-nav-btn::after { display: none; }
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #527cff, #9365f5);
+    transition: width 0.3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.menu-btn {
+    display: none;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 28px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+.menu-btn:hover { color: #9365f5; }
+
+/* CONTACT PAGE */
+main {
+    width: min(1120px, 90%);
+    margin: auto;
+    padding: 66px 0 78px;
+    flex: 1;
+}
+.contact-intro {
+    text-align: center;
+    max-width: 690px;
+    margin: 0 auto 34px;
+    animation: fadeUp .65s ease both;
+}
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #526fbd;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+.eyebrow::before, .eyebrow::after {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: #8da8d8;
+}
+.contact-intro h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: clamp(32px, 5vw, 46px);
+    line-height: 1.16;
+    letter-spacing: -1.8px;
+    color: #172554;
+    margin-bottom: 13px;
+}
+.contact-intro h1 span {
+    background: linear-gradient(90deg, #527cff, #9365f5);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.contact-intro p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: .82fr 1.45fr;
+    gap: 22px;
+    align-items: stretch;
+    animation: fadeUp .75s ease both;
+}
+.contact-info {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    padding: 34px 30px;
+    color: #fff;
+    background: linear-gradient(150deg, #172554 0%, #253b79 58%, #4b55a3 100%);
+    box-shadow: 0 18px 40px rgba(31, 52, 105, .18);
+}
+.contact-info::before,
+.contact-info::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+.contact-info::before {
+    width: 230px; height: 230px;
+    right: -105px; top: -95px;
+    background: rgba(147, 101, 245, .22);
+}
+.contact-info::after {
+    width: 170px; height: 170px;
+    left: -95px; bottom: -90px;
+    background: rgba(82, 124, 255, .2);
+}
+.info-content { position: relative; z-index: 1; }
+.info-mark {
+    width: 48px; height: 48px;
+    display: grid; place-items: center;
+    border-radius: 14px;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.16);
+    font-size: 22px;
+    margin-bottom: 27px;
+}
+.contact-info h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 23px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+.contact-info > .info-content > p {
+    color: #d3dcf5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 34px;
+}
+.info-note {
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.17);
+    color: #dbe5ff;
+    font-size: 12px;
+    line-height: 1.8;
+}
+.info-note strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.form-card {
+    background: rgba(255,255,255,.96);
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 22px;
+    padding: 34px 36px 32px;
+    box-shadow: var(--shadow);
+}
+.form-heading { margin-bottom: 25px; }
+.form-heading h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 21px;
+    color: #1e2e53;
+    margin-bottom: 7px;
+}
+.form-heading p { color: #8491a7; font-size: 12px; }
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 19px 16px;
+}
+.form-group { display: flex; flex-direction: column; gap: 8px; }
+.form-group.full { grid-column: 1 / -1; }
+.form-group label {
+    color: #344563;
+    font-size: 12px;
+    font-weight: 700;
+}
+.form-group label span { color: #e36b79; }
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    background: #f9fbfe;
+    color: #243451;
+    outline: none;
+    padding: 13px 14px;
+    font-size: 13px;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.form-group input { height: 46px; }
+.form-group textarea {
+    min-height: 145px;
+    resize: vertical;
+    line-height: 1.65;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: #a7b1c1; }
+.form-group input:focus,
+.form-group textarea:focus {
+    background: #fff;
+    border-color: #7897f5;
+    box-shadow: 0 0 0 4px rgba(82,124,255,.11);
+}
+.form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 22px;
+}
+.form-hint { color: #8b97aa; font-size: 11px; line-height: 1.5; }
+.submit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 150px;
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    color: #fff;
+    background: linear-gradient(110deg, #527cff, #8069ed);
+    box-shadow: 0 8px 18px rgba(82,124,255,.22);
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 23px rgba(82,124,255,.3);
+}
+.submit-btn:active { transform: translateY(0); }
+
+footer {
+    padding: 22px 15px;
+    text-align: center;
+    border-top: 1px solid rgba(91, 119, 166, .15);
+    color: #718096;
+    font-size: 11px;
+}
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE NAVIGATION — MATCHES DASHBOARD.HTML */
+@media (max-width: 760px) {
+    .topbar { height: 70px; }
+    .nav-container { width: 90%; }
+    .menu-btn { display: block; }
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 15px 5% 25px;
+        background: linear-gradient(135deg, #0b1026, #111936);
+        border-bottom: 1px solid rgba(147, 101, 245, 0.2);
+        box-shadow: 0 15px 30px rgba(11, 16, 38, 0.25);
+    }
+    .nav-links.open { display: flex; animation: fadeIn .3s ease; }
+    .nav-links a {
+        display: block;
+        padding: 13px 0;
+        width: 100%;
+        color: #cbd5e1;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: #ffffff; }
+    .nav-links a::after { display: none; }
+    .nav-links a:hover { padding-left: 8px; }
+    main { padding: 45px 0 55px; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .contact-info { padding: 27px 26px; }
+    .contact-info > .info-content > p { margin-bottom: 23px; }
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (max-width: 520px) {
+    main { width: 92%; padding-top: 36px; }
+    .contact-intro { margin-bottom: 25px; }
+    .contact-intro h1 { letter-spacing: -1.2px; }
+    .form-card { padding: 26px 20px 23px; }
+    .form-grid { grid-template-columns: 1fr; gap: 16px; }
+    .form-group.full { grid-column: auto; }
+    .form-actions { align-items: stretch; flex-direction: column; }
+    .submit-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<header class="topbar">
+    <div class="nav-container">
+        <a href="index.html" class="logo">TriWeb<span>.</span></a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation"
+            aria-expanded="false">☰</button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="hypertext.html">HTML</a>
+            <a href="cssstyle.html">CSS</a>
+            <a href="javascript.html">JavaScript</a>
+            <a href="mixandmatch.html">MixNMatch</a>
+            <a href="contact.html" class="active">Contact Us</a>
+            <a href="#" class="auth-nav-btn" id="logoutButton" style="display:none;">Log Out</a>
+            <a href="login.html" class="auth-nav-btn" id="loginButton">Log In</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section class="contact-intro">
+        <div class="eyebrow">We'd love to hear from you</div>
+        <h1>Let's start a <span>conversation.</span></h1>
+        <p>Have a question, suggestion or feedback about TriWeb? Send us a message using the form below. We'll be happy to hear from you.</p>
+    </section>
+
+    <section class="contact-layout">
+        <aside class="contact-info">
+            <div class="info-content">
+                <div class="info-mark" aria-hidden="true">✉</div>
+                <h2>Get in touch<br>with our team.</h2>
+                <p>Whether you're exploring HTML, CSS and JavaScript or have thoughts about our learning platform, your message matters to us.</p>
+                <div class="info-note">
+                    <strong>Before you send</strong>
+                    Please provide a clear subject and include as much detail as you can in your message. This helps us understand how we can assist you.
+                </div>
+            </div>
+        </aside>
+
+        <div class="form-card">
+            <div class="form-heading">
+                <h2>Send us a message</h2>
+                <p>Fields marked with <span style="color:#e36b79;">*</span> are required.</p>
+            </div>
+
+            <form action="https://formspree.io/f/mdezgdgj" method="POST">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">First Name <span>*</span></label>
+                        <input type="text" id="firstName" name="first_name" placeholder="Enter your first name" autocomplete="given-name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last Name <span>*</span></label>
+                        <input type="text" id="lastName" name="last_name" placeholder="Enter your last name" autocomplete="family-name" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="email">Email Address <span>*</span></label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="subject">Subject <span>*</span></label>
+                        <input type="text" id="subject" name="subject" placeholder="What is your message about?" required>
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="message">Message <span>*</span></label>
+                        <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <p class="form-hint">Your message will be sent securely through Formspree.</p>
+                    <button class="submit-btn" type="submit">Send Message <span aria-hidden="true">→</span></button>
+                </div>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 TriWeb. Learn. Create. Innovate.</footer>
+
+<script>
+/* LOGIN / LOGOUT NAVIGATION — MATCHES DASHBOARD.HTML */
+function updateAuthNavigation() {
+    let currentUser = null;
+    try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+    } catch (error) {
+        currentUser = null;
+    }
+
+    const loginButton = document.getElementById("loginButton");
+    const logoutButton = document.getElementById("logoutButton");
+
+    if (loginButton) loginButton.style.display = currentUser ? "none" : "";
+    if (logoutButton) logoutButton.style.display = currentUser ? "" : "none";
+}
+
+updateAuthNavigation();
+window.addEventListener("storage", updateAuthNavigation);
+
+document.getElementById("logoutButton")?.addEventListener("click", function(event) {
+    event.preventDefault();
+    localStorage.removeItem("triweb_current_user");
+    window.location.href = "index.html";
+});
+
+/* MOBILE NAVIGATION — MATCHES DASHBOARD.HTML */
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", isOpen);
+    menuBtn.textContent = isOpen ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        menuBtn.textContent = "☰";
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+
+/* 
+   1. HERO ENTRANCE
+   Fade In + Slide Up
+*/
+
+.html-lesson > header {
+    animation: heroEntrance 0.9s ease both;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   2. SCROLL REVEAL
+   Content Section Animation
+ */
+
+@supports (animation-timeline: view()) {
+    .html-lesson > section {
+        animation: sectionReveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 35%;
+    }
+}
+
+@keyframes sectionReveal {
+    from {
+        opacity: 0.3;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 
+   3. CODE BLOCK HOVER
+ */
+
+.html-lesson pre:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 25px rgba(35, 75, 140, 0.16);
+}
+
+/* 
+   4. IMAGE HOVER
+*/
+
+.html-lesson section img:hover {
+    transform: scale(1.025);
+    box-shadow: 0 12px 28px rgba(35, 60, 100, 0.14);
+}
+
+/* 
+   5. NAVIGATION BUTTON HOVER
+*/
+
+/* Already includes hover styling in style.css */
+
+
+/* 6. Image Lightbox Animation */
+
+.image-lightbox {
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease;
+}
+
+.image-lightbox img {
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+}
+
+.image-lightbox.active img {
+    transform: scale(1);
+}
+
+/*7. Back to Top Animation */
+
+.html-lesson .back-to-top {
+    transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease,
+        background 0.25s ease;
+}
+
+/* 8. Copy Button Animation */
+
+.html-lesson .copy-code {
+    transition: background 0.25s ease;
+}
+
+/* 
+   9. ACCESSIBILITY
+   Reduced Motion Preference
+ */
+
+@media (prefers-reduced-motion: reduce) {
+    .html-lesson *,
+    .html-lesson *::before,
+    .html-lesson *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/*HTML Quiz*/
+/* 1. KEYFRAMES */
+
+/* Soft fade */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Fade upward */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Gentle pop */
+@keyframes selectPop {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.02);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* 2. QUIZ ANIMATIONS */
+
+.quiz-header {
+    animation: fadeIn 0.7s ease both;
+}
+
+#quiz-intro {
+    animation: fadeInUp 0.7s ease both;
+}
+
+#quiz-content {
+    animation: fadeIn 0.4s ease both;
+}
+
+#quiz-results {
+    animation: fadeInUp 0.6s ease both;
+}
+
+
+/* 3. INTERACTIONS */
+
+.answer-option.selected {
+    animation: selectPop 0.25s ease;
+}
+
+.quiz-btn,
+.back-link {
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.quiz-btn:hover,
+.back-link:hover {
+    transform: translateY(-2px);
+}
+
+/* 4. PROGRESS BAR */
+
+.progress-fill {
+    transition: width 0.4s ease;
+}
+
+/* 5. ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

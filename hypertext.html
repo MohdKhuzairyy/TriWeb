@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TriWeb | HTML Fundamentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* =====================================================
+       TRIWEB SHARED TOPBAR — MATCHES JAVASCRIPT.HTML
+    ====================================================== */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 95px; }
+    body { margin: 0; background: #fffaf5; color: #292524; font-family: 'DM Sans', sans-serif; line-height: 1.7; }
+    .topbar { width: 100%; height: 78px; padding: 0; background: rgba(11,16,38,.97); backdrop-filter: blur(18px); position: sticky; top: 0; z-index: 1000; border-bottom: 1px solid rgba(147,101,245,.16); box-shadow: 0 8px 25px rgba(0,0,0,.12); }
+    .nav-container { width: min(1200px,92%); height: 100%; margin: auto; display: flex; justify-content: space-between; align-items: center; position: relative; }
+    .logo { font-family: 'Plus Jakarta Sans',sans-serif; font-size: 27px; font-weight: 800; color: #527cff; letter-spacing: -1px; text-decoration: none; white-space: nowrap; }
+    .logo span { color: #9365f5; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { font-family: 'DM Sans',sans-serif; color: #cbd5e1; font-size: 14px; font-weight: 600; transition: all .3s ease; position: relative; padding: 10px 0; text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover,.nav-links a.active { color: #fff; }
+    .nav-links a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 3px; border-radius: 10px; background: linear-gradient(90deg,#527cff,#9365f5); transition: width .3s ease; }
+    .nav-links a:hover::after,.nav-links a.active::after { width: 100%; }
+    .menu-toggle { display: none; border: 0; background: transparent; color: #fff; font-size: 28px; line-height: 1; padding: 5px; cursor: pointer; }
+    .login-nav-btn { display: inline-flex !important; align-items: center; justify-content: center; padding: 10px 19px !important; border: 1px solid rgba(147,101,245,.45); border-radius: 9px; color: #fff !important; background: linear-gradient(110deg,#527cff,#9365f5); font-weight: 700 !important; transition: all .3s ease !important; }
+    .login-nav-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(82,124,255,.25); }
+    .nav-links .login-nav-btn::after { display:none; }
+
+    /* =====================================================
+       ORANGE HTML THEME + HERO
+    ====================================================== */
+    :root { --primary:#ea580c; --primary-dark:#c2410c; --accent:#f97316; --bg:#fff7ed; --surface:#fff; --surface-alt:#ffedd5; --text:#292524; --muted:#78716c; --border:#fed7aa; --shadow:0 10px 28px rgba(194,65,12,.08); }
+    .hero { position:relative; isolation:isolate; width:100%; padding:54px 32px; margin:0 0 32px; overflow:hidden; color:#292524; background: radial-gradient(circle at 86% 18%,rgba(251,146,60,.30),transparent 27%),radial-gradient(circle at 12% 100%,rgba(234,88,12,.13),transparent 34%),linear-gradient(125deg,#fffdf8 0%,#fff0df 52%,#fed7aa 100%); border-bottom:1px solid rgba(234,88,12,.18); box-shadow:0 12px 32px rgba(194,65,12,.10); }
+    .hero::before,.hero::after { content:""; position:absolute; z-index:-1; border-radius:50%; pointer-events:none; }
+    .hero::before { width:340px; height:340px; right:-95px; top:-155px; border:1px solid rgba(234,88,12,.18); box-shadow:0 0 0 28px rgba(249,115,22,.045),0 0 0 58px rgba(249,115,22,.035); }
+    .hero::after { width:190px; height:190px; left:-90px; bottom:-125px; background:rgba(251,146,60,.14); filter:blur(3px); }
+    .hero-inner { max-width:1360px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:32px; position:relative; z-index:1; }
+    .hero-content { flex:1 1 620px; }
+    .badge { display:inline-block; background:#ffedd5; border:1px solid #fdba74; color:#9a3412; padding:6px 15px; border-radius:999px; font-size:.82rem; font-weight:800; letter-spacing:.055em; margin-bottom:17px; }
+    .hero h1 { color:#292524; font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(2rem,3.2vw,2.95rem); font-weight:800; line-height:1.16; letter-spacing:-.035em; margin:0 0 14px; max-width:760px; }
+    .hero p { color:#57534e; font-size:1.06rem; max-width:760px; margin:0 0 24px; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:10px; font-family:inherit; font-size:.96rem; font-weight:700; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .2s ease,background .2s ease,box-shadow .2s ease; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-white { background:#fff; color:#c2410c; box-shadow:0 4px 12px rgba(0,0,0,.10); }
+    .btn-white:hover { background:#fff7ed; }
+    .btn-outline-white { background:rgba(255,255,255,.48); color:#9a3412; border-color:rgba(194,65,12,.28); }
+    .btn-outline-white:hover { background:rgba(255,255,255,.78); }
+    .hero-stats { display:grid; grid-template-columns:repeat(2,minmax(125px,1fr)); gap:14px; flex:0 1 300px; }
+    .stat-box { background:rgba(255,255,255,.55); border:1px solid rgba(234,88,12,.18); border-radius:14px; padding:20px 14px; text-align:center; backdrop-filter:blur(8px); }
+    .stat-box strong { display:block; color:#c2410c; font-size:1.8rem; font-weight:800; line-height:1.1; margin-bottom:5px; }
+    .stat-box span { color:#78716c; font-size:.84rem; font-weight:700; }
+    .container { max-width:1120px; margin:0 auto; padding:0 32px; }
+    .lesson-nav { display:flex; flex-wrap:wrap; align-items:center; gap:9px; padding:14px 18px; margin-bottom:26px; background:#fff; border:1px solid var(--border); border-radius:14px; box-shadow:var(--shadow); }
+    .lesson-nav-label { color:#9a3412; font-weight:800; font-size:.9rem; margin-right:4px; }
+    .lesson-pill { padding:6px 13px; border-radius:999px; background:#fff7ed; color:#c2410c; text-decoration:none; font-size:.85rem; font-weight:700; transition:.2s ease; }
+    .lesson-pill:hover { background:#ffedd5; transform:translateY(-1px); }
+    .lesson-card { background:#fff; border:1px solid var(--border); border-radius:18px; padding:32px 36px; margin:0 0 26px; box-shadow:var(--shadow); animation:fadeUp .65s ease both; }
+    .lesson-card h2 { color:#292524; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.65rem; line-height:1.3; margin:8px 0 18px; padding-bottom:13px; border-bottom:1px solid #f1e5d8; }
+    .lesson-card h3 { color:#9a3412; font-size:1.28rem; margin:30px 0 10px; }
+    .lesson-card h4 { color:#c2410c; font-size:1.08rem; margin:24px 0 8px; }
+    .lesson-card p,.lesson-card li,.lesson-card dd { color:#57534e; }
+    .lesson-card strong { color:#9a3412; }
+    .lesson-card ul { padding-left:26px; }
+    .lesson-card li { margin:9px 0; }
+    .lesson-card dl { padding:12px 22px; margin:22px 0; background:#fff7ed; border-left:4px solid #f97316; border-radius:10px; }
+    .lesson-card dt { color:#c2410c; font-weight:800; margin-top:12px; }
+    .lesson-card dd { margin:4px 0 12px 16px; }
+    .lesson-card pre { position:relative; overflow-x:auto; padding:22px 24px; margin:20px 0; background:#17243a; border:1px solid #293b59; border-radius:12px; box-shadow:0 5px 15px rgba(20,35,60,.08); transition:.3s ease; }
+    .lesson-card pre:hover { transform:translateY(-3px); border-color:#f97316; box-shadow:0 12px 25px rgba(194,65,12,.13); }
+    .lesson-card pre code { color:#ffedd5; font: .9rem/1.8 Consolas,'Courier New',monospace; white-space:pre; }
+    .lesson-card iframe { display:block; width:min(100%,800px); aspect-ratio:16/9; height:auto; margin:24px auto 0; border:0; border-radius:14px; box-shadow:0 8px 24px rgba(20,40,80,.12); }
+    .lesson-card img { display:block; width:100%; max-width:750px; height:auto; margin:25px auto; border-radius:14px; border:1px solid var(--border); cursor:zoom-in; transition:.35s ease; }
+    .lesson-card img:hover { transform:scale(1.02); box-shadow:0 12px 28px rgba(194,65,12,.13); }
+    .lesson-tag { display:inline-block; padding:5px 12px; border-radius:999px; background:#ffedd5; color:#9a3412; font-size:.75rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; }
+    .course-cta { margin:38px 0 55px; padding:36px; border-radius:18px; border:1px solid #fed7aa; background:linear-gradient(125deg,#fff 0%,#fff7ed 100%); box-shadow:var(--shadow); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px; }
+    .course-cta h2 { margin:0 0 7px; color:#9a3412; font:800 1.55rem 'Plus Jakarta Sans',sans-serif; }
+    .course-cta p { margin:0; color:#78716c; }
+    .cta-btn { background:linear-gradient(110deg,#ea580c,#f97316); color:#fff; box-shadow:0 6px 16px rgba(234,88,12,.2); }
+    .cta-btn:hover { background:#c2410c; }
+    .site-footer { text-align:center; padding:25px 20px; color:#78716c; border-top:1px solid #fed7aa; background:#fff; }
+    .image-lightbox { position:fixed; inset:0; z-index:2000; display:flex; align-items:center; justify-content:center; padding:30px; background:rgba(8,13,28,.92); opacity:0; visibility:hidden; transition:.3s ease; }
+    .image-lightbox.active { opacity:1; visibility:visible; }
+    .image-lightbox img { max-width:min(100%,1100px); max-height:88vh; object-fit:contain; border-radius:12px; }
+    .lightbox-close { position:absolute; top:24px; right:30px; border:0; background:transparent; color:#fff; font-size:42px; cursor:pointer; }
+    .back-to-top { position:fixed; right:25px; bottom:25px; width:46px; height:46px; border:0; border-radius:50%; background:#ea580c; color:#fff; font-size:24px; cursor:pointer; box-shadow:0 5px 15px rgba(234,88,12,.25); opacity:0; visibility:hidden; transition:.25s; z-index:900; }
+    .back-to-top.visible { opacity:1; visibility:visible; }
+    @keyframes fadeUp { from {opacity:0;transform:translateY(22px)} to {opacity:1;transform:translateY(0)} }
+    @media(max-width:900px) { .nav-links {gap:16px} .nav-links a {font-size:13px} .hero-stats {flex-basis:100%;max-width:360px} }
+    @media(max-width:760px) {
+      .topbar {height:70px} .nav-container {width:92%} .menu-toggle {display:block}
+      .nav-links {display:none; position:absolute; top:70px; left:-4.35%; width:108.7%; padding:18px 5%; background:rgba(11,16,38,.99); flex-direction:column; align-items:stretch; gap:8px; border-top:1px solid rgba(147,101,245,.2); box-shadow:0 14px 25px rgba(0,0,0,.18)}
+      .nav-links.show {display:flex} .nav-links li {width:100%} .nav-links a {display:block; padding:10px 0; font-size:14px}
+      .nav-links .login-nav-btn {display:inline-flex!important; width:100%; justify-content:center; margin-top:5px}
+      .hero {padding:42px 22px} .hero-inner {gap:24px} .hero-content {flex-basis:100%} .hero-stats {max-width:none}
+      .container {padding:0 18px} .lesson-card {padding:24px 21px} .course-cta {padding:27px 22px}
+    }
+    @media(max-width:480px) { .hero h1 {font-size:2rem} .hero-actions .btn {width:100%} .hero-stats {grid-template-columns:1fr 1fr} .stat-box {padding:16px 9px} .lesson-card h2 {font-size:1.4rem} .course-cta .btn {width:100%} }
+    @media(prefers-reduced-motion:reduce) { *,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important} }
+  </style>
+</head>
+<body class="html-lesson">
+  <header class="topbar">
+    <nav class="nav-container" aria-label="Main navigation">
+      <a href="index.html" class="logo">TriWeb<span>.</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="hypertext.html" class="active" aria-current="page">HTML</a></li>
+        <li><a href="cssstyle.html">CSS</a></li>
+        <li><a href="javascript.html">JavaScript</a></li>
+        <li><a href="mixandmatch.html">MixNMatch</a></li>
+        <li><a href="comment.html">Contact Us</a></li>
+        <li id="loginNavItem"><a href="login.html" class="login-nav-btn">Log In</a></li>
+        <li id="logoutNavItem" style="display:none"><a href="#" class="login-nav-btn" id="logoutButton">Log Out</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Full-width HTML hero -->
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="badge">TRIWEB · HTML FUNDAMENTALS</span>
+        <h1>Learn HTML Step by Step and Build the Structure of the Web</h1>
+        <p>Explore the fundamentals of HyperText Markup Language, from document structure and elements to images, lists and hyperlinks.</p>
+        <div class="hero-actions">
+          <a href="#intro" class="btn btn-white">Start Lessons ↓</a>
+          <a href="#video-course" class="btn btn-outline-white">Watch Full Video Course</a>
+          <a href="htmlquiz.html" class="btn btn-outline-white">Take HTML Quiz →</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><strong>06</strong><span>Core Lessons</span></div>
+        <div class="stat-box"><strong>19</strong><span>Quiz Questions</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="lesson-nav" aria-label="HTML lesson navigation">
+      <span class="lesson-nav-label">Jump to:</span>
+      <a class="lesson-pill" href="#intro">Introduction</a>
+      <a class="lesson-pill" href="#structure">Structure &amp; Elements</a>
+      <a class="lesson-pill" href="#images">Images</a>
+      <a class="lesson-pill" href="#lists">Lists</a>
+      <a class="lesson-pill" href="#hyperlinks">Hyperlinks</a>
+      <a class="lesson-pill" href="#video-course">Video Course</a>
+    </nav>
+    <section class="lesson-card video-card" id="video-course">
+        <span class="lesson-tag">Video Tutorial</span>
+        <h2> Video Tutorial </h2>
+        <iframe width="480" height="270"
+        src="https://www.youtube.com/embed/HD13eq_Pmp8"
+        title="YouTube video tutorial of HTML in an hour">
+        </iframe>
+    </section>
+
+    <section class="lesson-card" id="intro">
+        <span class="lesson-tag">Lesson 01</span>
+        <h2> What is HTML? </h2>
+        <p> HTML stands for HyperText Markup Language that is used to 
+            create and structure content on a website. 
+            Let's break it down more. </p>
+        <dl>
+        <dt> Hypertext </dt>
+        <dd> Text that contains clickable links or hyperlinks connecting
+            from one webpage to another. </dd>
+
+        <dt> Markup </dt>
+        <dd> A system of tags and attributes wrapped in ﹤angle brackets﹥
+             to tell a web browser what each piece of content contains
+             such as a heading (h1), paragraph (p), image (img) or link.
+        </dd>
+
+        <dt> Language </dt>
+        <dd> A standardized set of rules and syntax that browsers like
+            Chrome, Safari and Firefox can read and produce the output visually.
+        </dd>
+        </dl>
+
+        <p> However, <strong> HTML itself is not considered a programming language </strong>
+            because it is a markup language that handles structure
+            and meaning. And that makes it declarative rather than an actual coding
+            language. 
+        </p>
+
+        <p> HTML is often works alongside Cascading Style Sheets (CSS) for visual styling
+            and layout, as well as JavaScript (js) for interactive behavior. These will
+            be covered in the next section.
+        </p>
+    </section>
+
+    <section class="lesson-card">
+        <h2 id="structure"> Understanding HTML Structure, Elements & Attributes </h2>
+        <img src="assets/images/html/html-structure.png" 
+        alt="HTML basic structure">
+
+        <h3 >Basic HTML Structure </h3>
+
+        <ul>
+        <li>
+        <strong>&lt;html&gt;:</strong>
+        The root element of an HTML document. It contains
+        all other HTML elements on the webpage.
+        </li>
+
+        <li>
+        <strong>&lt;head&gt;:</strong>
+        Holds behind-the-scene information regarding the website.
+        This includes metadata like stylesheets, scripts, and character sets.
+        Its contents are generally not displayed on the page.
+        </li>
+
+        <li>
+        <strong>&lt;title&gt;:</strong>
+        Placed inside &lt;head&gt; that defines the title of the webpage.
+        It appears in the browser tab, bookmarks and search engine results.
+        </li>
+
+        <li>
+        <strong>&lt;body&gt;:</strong>
+        Contains the visible content of the webpage
+        such as headings, paragraphs, images and links.
+        </li>
+        </ul>
+        
+        <h4>HTML Heading Elements</h4>
+        <p>
+            HTML provides six levels of headings ranging 
+            from &lt;h1&gt; to &lt;h6&gt; to create titles and subtitles 
+            inside the &lt;body&gt;. They are used to organize
+            content into sections and establish a clear hierarchy.
+        </p>
+        
+        <pre><code>
+            &lt;h1&gt;Main Heading&lt;/h1&gt;
+            &lt;h2&gt;Subheading&lt;/h2&gt;
+            &lt;h3&gt;Section Heading&lt;/h3&gt;
+            &lt;h4&gt;Smaller Heading&lt;/h4&gt;
+            &lt;h5&gt;Minor Heading&lt;/h5&gt;
+            &lt;h6&gt;Smallest Heading&lt;/h6&gt;</code></pre>
+        
+        <p>
+            The &lt;h1&gt; element represents the highest-level
+            heading, while &lt;h6&gt; represents the lowest-level
+            heading. By default, browsers display them in different
+            sizes to show their hierarchy.
+        </p>
+    
+    <h4>HTML Paragraph Element</h4>
+    
+    <p>
+    The &lt;p&gt; element is used to create paragraphs
+    of text on a webpage. It helps organize written content
+    into readable blocks.
+    </p>
+
+   <pre><code>
+    &lt;p&gt;HTML is used to structure webpage content.&lt;/p&gt;
+   </code></pre>
+   
+   <p>
+    Browsers automatically add spacing before and after
+    paragraphs to separate them from other content.
+   </p>
+
+        <img src="assets/images/html/html-e&a.png"
+        alt="HTML elements and attributes">
+
+        <h3>HTML Elements & Attributes</h3>
+        <p>
+            HTML elements are the building blocks of a webpage.
+            They define the content and structure of a document
+            while attributes provide additional information about
+            an element. Attributes are usually written inside the
+            opening tag and consist of a name and a value.
+        </p>
+
+        <pre><code>&lt;p class="intro"&gt;Welcome to HTML!&lt;/p&gt;</code></pre>
+
+        <p>
+        In this example, &lt;p&gt; is the HTML element,
+        while <strong>class</strong> is an attribute with
+        the value "intro". It identifies the paragraph
+        and can be used to style it with CSS.
+        </p>
+
+
+
+        <h3 id="images">HTML Images</h3>
+        
+        <p>
+        Images make webpages more visually engaging and help
+        communicate information. HTML uses the &lt;img&gt;
+        element to display images on a webpage.
+        </p>
+
+       <pre><code>&lt;img src="photo.jpg" alt="A mountain"&gt;</code></pre>
+
+       <p>
+        The &lt;img&gt; element commonly uses two important attributes:
+       </p>
+
+       <ul>
+        <li>
+        <strong>src:</strong>
+        Specifies the location or file path of the image
+        that the browser should display.
+        </li>
+
+        <li>
+        <strong>alt:</strong>
+        Provides alternative text describing the image.
+        It helps screen readers understand the image and
+        displays a text alternative when the image cannot load.
+        </li>
+        </ul>
+
+        <p>
+        Unlike most HTML elements, &lt;img&gt; does not need
+        a closing tag because it is a void element.
+        </p>
+
+
+
+        <h3 id="lists">HTML Lists</h3>
+        
+        <p>
+        HTML lists are used to organize related information
+        into groups, making content easier to read and understand.
+        There are three common types of HTML lists:
+        </p>
+        
+        <h4>1. Unordered List</h4>
+        <p>
+        An unordered list displays items using bullet points.
+        It is useful when the order of the items does not matter.
+        The &lt;ul&gt; element creates the list while
+        &lt;li&gt; defines each individual item.
+        </p>
+
+        <pre><code>&lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;/ul&gt;</code></pre>
+
+        <h4>2. Ordered List</h4>
+        <p>
+        An ordered list displays items in a numbered or
+        sequential order. It is useful for instructions,
+        rankings and step-by-step processes.
+        The &lt;ol&gt; element creates the list.
+        </p>
+
+      <pre><code>&lt;ol&gt;
+        &lt;li&gt;Learn HTML&lt;/li&gt;
+        &lt;li&gt;Learn CSS&lt;/li&gt;
+        &lt;li&gt;Learn JavaScript&lt;/li&gt;
+        &lt;/ol&gt;</code></pre>
+        
+        <p>
+        Remember: &lt;ul&gt; creates an unordered list,
+        &lt;ol&gt; creates an ordered list, and
+        &lt;li&gt; represents an individual list item.
+        </p>
+        
+        <h4>3. Description List</h4>
+        <p>
+            A description list is used to display terms alongside
+            their descriptions or definitions. It is commonly used
+            for glossaries, explanations and other lists of related
+            information.
+        </p>
+        
+        <p>
+            A description list uses three main elements:
+        </p>
+
+        <ul>
+        <li>
+        <strong>&lt;dl&gt;:</strong>
+        Defines the description list.
+        </li>
+
+        <li>
+        <strong>&lt;dt&gt;:</strong>
+        Defines the term or name being described.
+        </li>
+
+        <li>
+        <strong>&lt;dd&gt;:</strong>
+        Provides the description or explanation of the term.
+        </li>
+        </ul>
+
+        <pre><code>
+        &lt;dl&gt;
+        &lt;dt&gt;HTML&lt;/dt&gt;
+        &lt;dd&gt;Structures webpage content.&lt;/dd&gt;
+        
+        &lt;dt&gt;CSS&lt;/dt&gt;
+        &lt;dd&gt;Styles webpage appearance.&lt;/dd&gt;
+        
+        &lt;dt&gt;JavaScript&lt;/dt&gt;
+        &lt;dd&gt;Adds interactivity to webpages.&lt;/dd&gt;
+        &lt;/dl&gt;</code></pre>
+        
+        <p>
+            Unlike ordered and unordered lists, description lists
+            do not use numbered or bullet-point markers. Instead,
+            they pair each term with its corresponding description.
+        </p>
+        
+    <h3 id="hyperlinks">HTML Hyperlinks</h3>
+    <p>
+    Hyperlinks allow users to navigate between webpages,
+    websites or different sections of the same page.
+    HTML uses the &lt;a&gt; element, also known as the
+    anchor element, to create clickable links.
+    </p>
+
+    <pre><code>&lt;a href="https://www.google.com"&gt;
+    Visit Google
+    &lt;/a&gt;</code></pre>
+
+    <p>
+    The &lt;a&gt; element creates the hyperlink while
+    the <strong>href</strong> attribute specifies the
+    destination URL. The text between the opening and
+    closing tags becomes the clickable link.
+    </p>
+
+    <p>
+    You can also use hyperlinks to navigate between
+    pages within your own website.
+    </p>
+
+    <pre><code>&lt;a href="index.html"&gt;Home&lt;/a&gt;</code></pre>
+    </section>
+
+
+    <section class="course-cta" aria-labelledby="html-quiz-cta-title">
+      <div>
+        <h2 id="html-quiz-cta-title">Ready to Test Your HTML Skills?</h2>
+        <p>Put your HTML knowledge to the test with 19 beginner-friendly questions.</p>
+      </div>
+      <a class="btn cta-btn" href="htmlquiz.html">Start the HTML Quiz →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">Keep learning, keep building. Every great website starts with HTML.</footer>
+
+  <script>
+    /* =====================================================
+       TOPBAR AUTHENTICATION + MOBILE NAVIGATION
+    ====================================================== */
+    (function() {
+      const loginNavItem = document.getElementById("loginNavItem");
+      const logoutNavItem = document.getElementById("logoutNavItem");
+      const logoutButton = document.getElementById("logoutButton");
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      function updateLoginNav() {
+        let currentUser = null;
+        try { currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null"); }
+        catch (error) { currentUser = null; }
+        if (loginNavItem) loginNavItem.style.display = currentUser ? "none" : "";
+        if (logoutNavItem) logoutNavItem.style.display = currentUser ? "" : "none";
+      }
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", function() {
+          navLinks.classList.toggle("show");
+          const isOpen = navLinks.classList.contains("show");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+          menuToggle.innerHTML = isOpen ? "&times;" : "☰";
+        });
+        navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", function() {
+          navLinks.classList.remove("show");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuToggle.innerHTML = "☰";
+        }));
+      }
+      if (logoutButton) logoutButton.addEventListener("click", function(event) {
+        event.preventDefault();
+        localStorage.removeItem("triweb_current_user");
+        window.location.href = "index.html";
+      });
+      updateLoginNav();
+      window.addEventListener("storage", updateLoginNav);
+    })();
+
+    /* =====================================================
+       ORIGINAL HTML TUTOR FUNCTIONS: IMAGE LIGHTBOX,
+       BACK TO TOP AND COPY CODE BUTTONS
+    ====================================================== */
+    (function() {
+      const lessonImages = document.querySelectorAll(".html-lesson .lesson-card img");
+      const lightbox = document.createElement("div");
+      lightbox.className = "image-lightbox";
+      lightbox.innerHTML = '<button class="lightbox-close" aria-label="Close image viewer">&times;</button><img src="" alt="">';
+      document.body.appendChild(lightbox);
+      const lightboxImage = lightbox.querySelector("img");
+      const closeButton = lightbox.querySelector(".lightbox-close");
+
+      lessonImages.forEach(image => {
+        image.addEventListener("click", () => {
+          lightboxImage.src = image.src;
+          lightboxImage.alt = image.alt;
+          lightbox.classList.add("active");
+          document.body.style.overflow = "hidden";
+          closeButton.focus();
+        });
+      });
+      function closeLightbox() {
+        lightbox.classList.remove("active");
+        document.body.style.overflow = "";
+        lightboxImage.src = "";
+      }
+      closeButton.addEventListener("click", closeLightbox);
+      lightbox.addEventListener("click", event => { if (event.target === lightbox) closeLightbox(); });
+      document.addEventListener("keydown", event => { if (event.key === "Escape" && lightbox.classList.contains("active")) closeLightbox(); });
+
+      const backToTop = document.createElement("button");
+      backToTop.className = "back-to-top";
+      backToTop.innerHTML = "&uarr;";
+      backToTop.setAttribute("aria-label", "Back to top");
+      document.body.appendChild(backToTop);
+      window.addEventListener("scroll", () => backToTop.classList.toggle("visible", window.scrollY > 300));
+      backToTop.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+
+      document.querySelectorAll(".html-lesson .lesson-card pre").forEach(block => {
+        const copyButton = document.createElement("button");
+        copyButton.className = "copy-code";
+        copyButton.type = "button";
+        copyButton.textContent = "Copy";
+        copyButton.style.cssText = "position:absolute;top:12px;right:12px;padding:7px 14px;border:1px solid rgba(255,255,255,.2);border-radius:7px;background:rgba(255,255,255,.12);color:#fff;font-size:.8rem;font-weight:700;cursor:pointer";
+        block.appendChild(copyButton);
+        copyButton.addEventListener("click", async () => {
+          const code = block.querySelector("code");
+          if (!code) return;
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            copyButton.textContent = "Copied!";
+            setTimeout(() => copyButton.textContent = "Copy", 2000);
+          } catch (error) {
+            copyButton.textContent = "Failed";
+            console.error("Unable to copy code:", error);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

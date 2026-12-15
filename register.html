@@ -1,0 +1,501 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | TriWeb</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0b1026;
+            --navy-light: #111936;
+            --blue: #527cff;
+            --purple: #9365f5;
+            --white: #ffffff;
+            --muted: #aab5ce;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--white);
+            background:
+                radial-gradient(circle at 15% 20%, rgba(82, 124, 255, 0.18), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(147, 101, 245, 0.18), transparent 35%),
+                var(--navy);
+            display: flex;
+            flex-direction: column;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* NAVIGATION */
+        .topbar {
+            width: 100%;
+            height: 78px;
+            background: rgba(11, 16, 38, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(147, 101, 245, 0.18);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: min(1200px, 92%);
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--blue);
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--purple);
+        }
+
+        .back-home {
+            color: #cbd5e1;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .back-home:hover {
+            color: white;
+        }
+
+        /* REGISTER SECTION */
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 20px;
+        }
+
+        .register-wrapper {
+            width: 100%;
+            max-width: 460px;
+            animation: slideUp 0.7s ease;
+        }
+
+        .register-card {
+            padding: 40px;
+            background: rgba(17, 25, 54, 0.88);
+            border: 1px solid rgba(147, 101, 245, 0.22);
+            border-radius: 22px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.28);
+        }
+
+        .register-icon {
+            width: 58px;
+            height: 58px;
+            margin: 0 auto 20px;
+            border-radius: 17px;
+            background: linear-gradient(135deg, var(--blue), var(--purple));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            box-shadow: 0 10px 30px rgba(82, 124, 255, 0.25);
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 9px;
+        }
+
+        .heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-bottom: 9px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            outline: none;
+            background: rgba(11, 16, 38, 0.75);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            transition: 0.3s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #71809e;
+        }
+
+        .form-group input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(82, 124, 255, 0.13);
+        }
+
+        .password-input {
+            padding-right: 65px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            color: #9ba9c4;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .toggle-password:hover {
+            color: white;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 5px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(100deg, var(--blue), var(--purple));
+            color: white;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+            box-shadow: 0 9px 25px rgba(82, 124, 255, 0.2);
+        }
+
+        .register-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 13px 30px rgba(147, 101, 245, 0.3);
+        }
+
+        .message {
+            display: none;
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            color: #fecaca;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        .message.success {
+            display: block;
+            color: #bbf7d0;
+            background: rgba(34, 197, 94, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+
+        .login-link {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 23px;
+        }
+
+        .login-link a {
+            color: #9b8aff;
+            font-weight: 700;
+            transition: 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: white;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #77839e;
+            font-size: 12px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .topbar {
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .register-card {
+                padding: 30px 23px;
+            }
+
+            .heading h1 {
+                font-size: 25px;
+            }
+
+            .main-content {
+                padding: 30px 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">TriWeb<span>.</span></a>
+            <a href="index.html" class="back-home">← Back to Home</a>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="register-wrapper">
+
+            <div class="register-card">
+
+                <div class="register-icon">✦</div>
+
+                <div class="heading">
+                    <h1>Create Account</h1>
+                    <p>Join TriWeb and start your web development journey.</p>
+                </div>
+
+                <div id="message" class="message" role="alert"></div>
+
+                <form id="registerForm">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            maxlength="60"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                class="password-input"
+                                placeholder="Create a password"
+                                autocomplete="new-password"
+                                minlength="6"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                            >Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="input-wrapper">
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                class="password-input"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="toggleConfirmPassword"
+                            >Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="register-btn">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <div class="login-link">
+                    Already have an account?
+                    <a href="login.html">Log in</a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        © 2026 TriWeb. Learn. Create. Innovate.
+    </footer>
+
+    <script>
+        const registerForm = document.getElementById("registerForm");
+        const message = document.getElementById("message");
+
+        // Show or hide password
+        function setupPasswordToggle(inputId, buttonId) {
+            const input = document.getElementById(inputId);
+            const button = document.getElementById(buttonId);
+
+            button.addEventListener("click", function () {
+                const isPassword = input.type === "password";
+
+                input.type = isPassword ? "text" : "password";
+                button.textContent = isPassword ? "Hide" : "Show";
+            });
+        }
+
+        setupPasswordToggle("password", "togglePassword");
+        setupPasswordToggle("confirmPassword", "toggleConfirmPassword");
+
+        // Registration form
+        registerForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const name = document.getElementById("name").value.trim();
+            const email = document.getElementById("email").value.trim().toLowerCase();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (name.length < 2) {
+                message.textContent = "Please enter a valid name.";
+                message.className = "message error";
+                return;
+            }
+
+            if (password.length < 6) {
+                message.textContent = "Your password must contain at least 6 characters.";
+                message.className = "message error";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                message.textContent = "Your passwords do not match. Please try again.";
+                message.className = "message error";
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem("triweb_users")) || [];
+
+            const existingUser = users.find(function (user) {
+                return user.email === email;
+            });
+
+            if (existingUser) {
+                message.textContent = "This email is already registered. Please log in instead.";
+                message.className = "message error";
+                return;
+            }
+
+            const newUser = {
+                name: name,
+                email: email,
+                password: password,
+                registeredAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+
+            localStorage.setItem("triweb_users", JSON.stringify(users));
+
+            message.textContent = "Account created successfully! Redirecting you to the login page...";
+            message.className = "message success";
+
+            registerForm.reset();
+
+            setTimeout(function () {
+                window.location.href = "login.html";
+            }, 1500);
+        });
+    </script>
+
+</body>
+</html>

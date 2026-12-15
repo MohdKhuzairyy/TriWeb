@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Quiz | TriWeb</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+  --blue: #7897F5;
+  --blue-dark: #627FC9;
+  --blue-deep: #5267AA;
+
+  --blue-soft: #EAF1FF;
+  --blue-pale: #F2F7FF;
+
+  --purple: #8B78E8;
+
+  --ink: #263248;
+  --muted: #64748b;
+  --line: #DCE6FF;
+
+  --green: #16834A;
+  --green-bg: #E0F6E9;
+  --green-line: #70C891;
+
+  --red: #B4233C;
+  --red-bg: #FFE7EB;
+  --red-line: #EA8A9A;
+}
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+
+  background:
+    radial-gradient(circle at 10% 8%, rgba(169,201,255,.30), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgba(166,168,247,.20), transparent 25%),
+    linear-gradient(180deg, #F8FAFF 0%, #F2F6FF 100%);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+
+/* =========================================
+   3. PAGE CONTAINER
+========================================= */
+
+.page {
+  width: 100%;
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 0 76px;
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+
+/* =========================================
+   4. HERO SECTION
+   Blue gradient matched to cssstyle.html
+========================================= */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 54px 32px;
+  margin: 0 0 32px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0284c7 100%);
+  border-bottom: 0;
+  box-shadow: 0 10px 28px rgba(29, 78, 216, 0.18);
+}
+
+.hero::before,
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero::before {
+  width: 340px;
+  height: 340px;
+  right: -95px;
+  top: -155px;
+  border: 1px solid rgba(255,255,255,.20);
+  box-shadow:
+    0 0 0 28px rgba(255,255,255,.045),
+    0 0 0 58px rgba(255,255,255,.035);
+}
+
+.hero::after {
+  width: 190px;
+  height: 190px;
+  left: -90px;
+  bottom: -125px;
+  background: rgba(255,255,255,.10);
+}
+
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hero-copy {
+  max-width: 720px;
+}
+
+/* Hero Eyebrow */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255,255,255,.30);
+  border-radius: 999px;
+  background: rgba(255,255,255,.18);
+  color: #fff;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* Hero Heading */
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  line-height: 1.15;
+  letter-spacing: -.045em;
+  font-weight: 800;
+  margin: 0 0 12px;
+  color: #fff;
+}
+
+.hero p {
+  color: #dbeafe;
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 650px;
+  margin: 0;
+}
+
+/* Hero Question Counter */
+.hero-side {
+  min-width: 145px;
+  padding: 18px 22px;
+  border: 1px solid rgba(255,255,255,.30);
+  border-radius: 18px;
+  background: rgba(255,255,255,.14);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.hero-side strong {
+  display: block;
+  color: #fff;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.hero-side span {
+  color: #dbeafe;
+  font-size: .82rem;
+  font-weight: 700;
+}
+
+/* Back to CSS Tutor Button */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 19px;
+  padding: 10px 17px;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 10px;
+  color: #1d4ed8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 800;
+  background: #fff;
+  transition: .2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.back-link:hover {
+  background: #eff6ff;
+  transform: translateY(-2px);
+}
+
+
+/* =========================================
+   5. QUIZ CARD
+========================================= */
+
+.quiz-card {
+  width: min(760px, 100%);
+  margin: 28px auto 0;
+  padding: clamp(22px, 4vw, 38px);
+
+  border: 1px solid var(--line);
+  border-radius: 24px;
+
+  background: rgba(255,255,255,.94);
+
+  box-shadow: 0 12px 35px rgba(67,91,153,.09);
+
+  animation: rise .65s ease both;
+}
+
+
+/* Quiz Card Animation */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   6. QUIZ START SCREEN
+========================================= */
+
+.start-screen,
+.result-screen {
+  text-align: center;
+  padding: 12px 4px;
+}
+
+.start-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 22px;
+
+  background: linear-gradient(135deg, #E5EEFF, #D9E2FF);
+  color: var(--blue-dark);
+
+  font-size: 30px;
+
+  box-shadow: inset 0 0 0 1px #D1DEFF;
+}
+
+h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--blue-deep);
+  font-size: clamp(23px, 4vw, 30px);
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.start-screen p,
+.result-screen p {
+  max-width: 490px;
+  margin: 0 auto 12px;
+
+  color: #64748b;
+  line-height: 1.75;
+  font-size: 14px;
+}
+
+
+/* =========================================
+   7. BUTTON STYLES
+========================================= */
+
+.primary-btn,
+.secondary-btn,
+.yellow-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  padding: 13px 22px;
+
+  border: 0;
+  border-radius: 13px;
+
+  text-decoration: none;
+
+  font-size: 14px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform .2s,
+    box-shadow .2s,
+    background .2s;
+}
+
+
+/* Primary Blue Button */
+
+.primary-btn {
+  color: #fff;
+
+  background: linear-gradient(110deg, #7897F5, #627FC9);
+
+  box-shadow: 0 8px 18px rgba(98,127,201,.22);
+}
+
+.primary-btn:hover {
+  background: linear-gradient(110deg, #6E8CEB, #526FBC);
+  transform: translateY(-2px);
+}
+
+
+/* Secondary Purple Button */
+
+.secondary-btn {
+  color: #fff;
+
+  background: linear-gradient(110deg, #8B78E8, #7562D1);
+
+  box-shadow: 0 8px 18px rgba(117,98,209,.18);
+}
+
+.secondary-btn:hover {
+  transform: translateY(-2px);
+  background: #705BCB;
+}
+
+
+/* Yellow Button */
+
+.yellow-btn {
+  color: #59420A;
+
+  background: linear-gradient(110deg, #FDE68A, #FACC15);
+
+  box-shadow: 0 8px 18px rgba(202,138,4,.18);
+}
+
+.yellow-btn:hover {
+  transform: translateY(-2px);
+  background: #FACC15;
+}
+
+.start-screen .primary-btn {
+  margin-top: 12px;
+  min-width: 155px;
+}
+
+
+/* =========================================
+   8. QUIZ PROGRESS AND SCORE
+========================================= */
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 17px;
+}
+
+.question-count {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--blue-deep);
+}
+
+.score-pill {
+  padding: 8px 13px;
+
+  border-radius: 999px;
+
+  background: #F0EDFF;
+  border: 1px solid #E0D9FF;
+
+  color: #7562D1;
+
+  font-family: monospace;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.progress-track {
+  height: 10px;
+
+  background: #EAF0FF;
+  border: 1px solid #DCE6FF;
+  border-radius: 99px;
+
+  overflow: hidden;
+  margin-bottom: 27px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0;
+
+  background: linear-gradient(90deg, #78A9F5, #627FC9, #8B78E8);
+
+  border-radius: 99px;
+  transition: width .35s ease;
+}
+
+
+/* =========================================
+   9. QUIZ QUESTIONS
+========================================= */
+
+.question {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(19px, 3vw, 23px);
+  line-height: 1.45;
+  font-weight: 800;
+  color: #34466F;
+  margin: 0 0 22px;
+}
+
+
+/* Answer Grid */
+
+.answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+
+/* Answer Buttons */
+
+.answer-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-height: 64px;
+  padding: 14px;
+
+  text-align: left;
+
+  border: 2px solid #DCE6FF;
+  border-radius: 15px;
+
+  background: #F7F9FF;
+  color: #40516F;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background .18s,
+    border-color .18s,
+    transform .18s;
+}
+
+.answer-btn:hover:not(:disabled) {
+  background: #EAF1FF;
+  border-color: #91AEF5;
+  transform: translateY(-2px);
+}
+
+
+/* Answer Letter */
+
+.answer-letter {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: #E5EDFF;
+  color: #627FC9;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+
+/* Correct Answer */
+
+.answer-btn.correct {
+  background: var(--green-bg);
+  border-color: var(--green-line);
+  color: #176B3D;
+}
+
+.answer-btn.correct .answer-letter {
+  background: #BDEBCB;
+  color: #176B3D;
+}
+
+
+/* Incorrect Answer */
+
+.answer-btn.incorrect {
+  background: var(--red-bg);
+  border-color: var(--red-line);
+  color: #9D263B;
+}
+
+.answer-btn.incorrect .answer-letter {
+  background: #FFC9D2;
+  color: #9D263B;
+}
+
+.answer-btn:disabled {
+  cursor: default;
+}
+
+
+/* Answer Feedback */
+
+.feedback {
+  margin: 17px 0 0;
+  padding: 13px 15px;
+
+  border-radius: 13px;
+
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.feedback.correct {
+  color: #176B3D;
+  background: #EFFBF3;
+  border: 1px solid #BDEBCB;
+}
+
+.feedback.incorrect {
+  color: #9D263B;
+  background: #FFF2F4;
+  border: 1px solid #FFC9D2;
+}
+
+
+/* =========================================
+   10. RESULT POPUP
+========================================= */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+
+  background: rgba(28,38,62,.62);
+  backdrop-filter: blur(7px);
+
+  animation: fade .22s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none !important;
+}
+
+.modal-wrap {
+  position: relative;
+  width: min(490px, 100%);
+}
+
+
+/* Result Modal */
+
+.modal.result-modal {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+
+  padding: 34px;
+
+  border-radius: 24px;
+
+  background: #fff;
+  border: 1px solid #DCE6FF;
+
+  box-shadow: 0 24px 80px rgba(0,0,0,.25);
+
+  text-align: center;
+
+  animation: rise .28s ease;
+}
+
+
+/* Result Modal Top Border */
+
+.modal.result-modal::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+
+  height: 7px;
+
+  background: linear-gradient(90deg, #91AEF5, #627FC9);
+}
+
+
+/* Close Button */
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 17px;
+
+  border: 0;
+  background: transparent;
+
+  color: #94A3B8;
+  font-size: 1.5rem;
+
+  cursor: pointer;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #5267AA;
+}
+
+
+/* Result Icon */
+
+.result-icon {
+  width: 76px;
+  height: 76px;
+
+  display: grid;
+  place-items: center;
+
+  margin: 4px auto 18px;
+
+  border-radius: 50%;
+
+  background: #EAF1FF;
+  color: #5267AA;
+
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+
+/* Result Heading */
+
+.modal.result-modal h2 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #263248;
+  font-size: 1.55rem;
+  margin: 0 0 8px;
+}
+
+
+/* Final Score */
+
+.result-score {
+  display: inline-block;
+
+  margin: 14px 0 8px;
+  padding: 0;
+
+  border: 0;
+  background: transparent;
+
+  color: #5267AA;
+
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+
+/* Result Description */
+
+.result-description {
+  color: #64748b;
+  font-size: .95rem;
+  margin: 0 0 24px;
+  line-height: 1.65;
+}
+
+
+/* Result Action Buttons */
+
+.result-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.result-actions .primary-btn,
+.result-actions .secondary-btn,
+.result-actions .yellow-btn {
+  width: 100%;
+  padding: 12px 10px;
+  font-size: .9rem;
+}
+
+
+/* Modal Fade Animation */
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer-note {
+  text-align: center;
+  margin: 22px 0 0;
+  color: #94A3B8;
+  font-size: 11px;
+}
+
+
+/* =========================================
+   12. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 650px) {
+
+  .hero {
+    padding: 38px 22px;
+  }
+
+  .container {
+    padding: 0 18px;
+  }
+
+  .hero-side {
+    display: none;
+  }
+
+  .modal.result-modal {
+    padding: 30px 22px 24px;
+  }
+}
+
+@media (max-width: 620px) {
+
+  .page {
+    width: 100%;
+    padding: 0 0 45px;
+  }
+
+  .hero {
+    padding: 29px 18px 30px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .quiz-card {
+    margin-top: 18px;
+    padding: 22px 17px;
+    border-radius: 20px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .answer-btn {
+    min-height: 58px;
+  }
+
+  .result-actions {
+    flex-direction: column;
+  }
+
+  .result-actions a,
+  .result-actions button {
+    width: 100%;
+  }
+}
+
+
+/* =========================================
+   13. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+  <!-- =====================================
+       HERO SECTION
+  ====================================== -->
+
+  <header class="hero">
+
+    <div class="hero-inner">
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          CSS · Beginner Level
+        </span>
+
+        <h1>Test Your CSS Knowledge</h1>
+
+        <p>
+          Put your beginner skills to the test with 10 multiple-choice
+          questions covering CSS fundamentals, selectors, colours,
+          typography, spacing, borders, and box shadows.
+        </p>
+
+        <a class="back-link" href="cssstyle.html">
+          ← Back to CSS Tutor
+        </a>
+
+      </div>
+
+      <div class="hero-side">
+        <strong>10</strong>
+        <span>QUESTIONS</span>
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================
+       QUIZ CONTENT
+  ====================================== -->
+
+  <div class="container">
+
+    <section class="quiz-card" aria-label="CSS Knowledge Quiz">
+
+
+      <!-- START SCREEN -->
+
+      <div class="start-screen" id="startScreen">
+
+        <div class="start-icon" aria-hidden="true">✦</div>
+
+        <h2>Are You Ready?</h2>
+
+        <p>
+          This challenge contains 10 multiple-choice questions
+          about CSS fundamentals.
+        </p>
+
+        <p>
+          Choose one answer for each question. Your answer will
+          be marked immediately before the quiz moves on.
+        </p>
+
+        <button class="primary-btn" id="startBtn" type="button">
+          Start Quiz <span aria-hidden="true">→</span>
+        </button>
+
+      </div>
+
+
+      <!-- GAME SCREEN -->
+
+      <div id="gameScreen" hidden>
+
+        <div class="quiz-top">
+
+          <span class="question-count" id="questionNumber">
+            Question 1 of 10
+          </span>
+
+          <span class="score-pill" id="scoreText">
+            Score: 0
+          </span>
+
+        </div>
+
+        <div
+          class="progress-track"
+          role="progressbar"
+          aria-label="Quiz progress"
+          aria-valuemin="0"
+          aria-valuemax="10"
+          aria-valuenow="0"
+          id="progressTrack"
+        >
+
+          <div class="progress-fill" id="progressFill"></div>
+
+        </div>
+
+        <h2 class="question" id="questionText"></h2>
+
+        <div class="answers" id="answerOptions"></div>
+
+        <p class="feedback" id="feedback" aria-live="polite" hidden></p>
+
+      </div>
+
+    </section>
+
+    <p class="footer-note">
+      TriWeb · Learn. Practise. Create.
+    </p>
+
+  </div>
+
+</main>
+
+
+<!-- =====================================
+     RESULT POPUP
+====================================== -->
+
+<div
+  class="modal-backdrop"
+  id="resultModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+  hidden
+>
+
+  <div class="modal-wrap">
+
+    <div class="modal result-modal">
+
+      <button
+        class="modal-close"
+        id="closeModal"
+        type="button"
+        aria-label="Close result popup"
+      >
+        &times;
+      </button>
+
+      <div class="result-icon" aria-hidden="true">✓</div>
+
+      <h2 id="modalTitle">
+        Quiz Completed!
+      </h2>
+
+      <div class="result-score" id="finalScore">
+        0 / 10
+      </div>
+
+      <p class="result-description" id="resultMessage"></p>
+
+      <div class="result-actions">
+
+        <a class="primary-btn" href="cssstyle.html">
+          ← Back to CSS Tutor
+        </a>
+
+        <button class="secondary-btn" id="tryAgainBtn" type="button">
+          ↻ Try Again
+        </button>
+
+        <a class="yellow-btn" href="javascript.html">
+          To JavaScript →
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =====================================
+     JAVASCRIPT QUIZ LOGIC
+====================================== -->
+
+<script>
+
+(() => {
+
+  "use strict";
+
+
+  /* =====================================
+     1. QUIZ QUESTIONS
+  ====================================== */
+
+  const questions = [
+
+    {
+      question: "What does CSS stand for?",
+      options: [
+        "Creative Style System",
+        "Cascading Style Sheets",
+        "Computer Styling Syntax",
+        "Color Style Sheets"
+      ],
+      answer: 1
+    },
+
+    {
+      question: "Which property changes text color?",
+      options: [
+        "font-style",
+        "background",
+        "color",
+        "text-size"
+      ],
+      answer: 2
+    },
+
+    {
+      question: "Which symbol selects a class in CSS?",
+      options: [
+        "#",
+        ".",
+        "*",
+        "@"
+      ],
+      answer: 1
+    },
+
+    {
+      question: "Which property changes the background color?",
+      options: [
+        "text-color",
+        "background-color",
+        "font-color",
+        "color-background"
+      ],
+      answer: 1
+    },
+
+    {
+      question: "Which CSS property changes text size?",
+      options: [
+        "font-size",
+        "text-style",
+        "size",
+        "font-color"
+      ],
+      answer: 0
+    },
+
+    {
+      question: "Where is external CSS written?",
+      options: [
+        "Inside an image",
+        "Inside a JavaScript file",
+        "In a separate .css file",
+        "Inside a video"
+      ],
+      answer: 2
+    },
+
+    {
+      question: "Which property makes corners rounded?",
+      options: [
+        "corner-style",
+        "border-radius",
+        "round-corner",
+        "border-color"
+      ],
+      answer: 1
+    },
+
+    {
+      question: "Which property adds space inside an element's border?",
+      options: [
+        "margin",
+        "spacing",
+        "padding",
+        "border"
+      ],
+      answer: 2
+    },
+
+    {
+      question: "Which CSS property makes text bold?",
+      options: [
+        "text-bold",
+        "font-weight",
+        "font-style",
+        "text-weight"
+      ],
+      answer: 1
+    },
+
+    {
+      question: "Which CSS property creates a shadow around a box?",
+      options: [
+        "box-shadow",
+        "text-shadow",
+        "shadow-box",
+        "border-shadow"
+      ],
+      answer: 0
+    }
+
+  ];
+
+
+  /* =====================================
+     2. DOM ELEMENTS
+  ====================================== */
+
+  const startScreen = document.getElementById("startScreen");
+  const gameScreen = document.getElementById("gameScreen");
+
+  const startBtn = document.getElementById("startBtn");
+
+  const questionNumber = document.getElementById("questionNumber");
+  const scoreText = document.getElementById("scoreText");
+
+  const progressTrack = document.getElementById("progressTrack");
+  const progressFill = document.getElementById("progressFill");
+
+  const questionText = document.getElementById("questionText");
+  const answerOptions = document.getElementById("answerOptions");
+
+  const feedback = document.getElementById("feedback");
+
+  const resultModal = document.getElementById("resultModal");
+
+  const finalScore = document.getElementById("finalScore");
+  const resultMessage = document.getElementById("resultMessage");
+
+  const tryAgainBtn = document.getElementById("tryAgainBtn");
+  const closeModalBtn = document.getElementById("closeModal");
+
+
+  /* =====================================
+     3. QUIZ VARIABLES
+  ====================================== */
+
+  let currentQuestion = 0;
+  let score = 0;
+  let answered = false;
+  let advanceTimer = null;
+  let quizResultSaved = false;
+
+
+  // Save quiz history separately for each logged-in TriWeb account.
+  function saveTriWebQuizResult(category, score, total) {
+    let currentUser = null;
+    try {
+    currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+    } catch (error) {
+    currentUser = null;
+    }
+
+    const email = currentUser && typeof currentUser.email === "string"
+    ? currentUser.email.trim().toLowerCase()
+    : "";
+
+    // Guests can still complete the quiz, but their result is not attached to an account.
+    if (!email) return;
+
+    const storageKey = "triweb_quiz_results_by_user";
+    let allResults = {};
+
+    try {
+    allResults = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (!allResults || typeof allResults !== "object" || Array.isArray(allResults)) {
+      allResults = {};
+    }
+    } catch (error) {
+    allResults = {};
+    }
+
+    if (!allResults[email] || typeof allResults[email] !== "object") {
+    allResults[email] = {};
+    }
+
+    const previous = allResults[email][category] || {};
+    const answered = Number(previous.answered) || 0;
+    const correct = Number(previous.correct) || 0;
+    const attempts = Number(previous.attempts) || 0;
+    const history = Array.isArray(previous.history) ? previous.history : [];
+    const percentage = Math.round((score / total) * 100);
+
+    history.push({
+    score: score,
+    total: total,
+    percentage: percentage,
+    completedAt: new Date().toISOString()
+    });
+
+    allResults[email][category] = {
+    answered: answered + total,
+    correct: correct + score,
+    attempts: attempts + 1,
+    latestScore: score,
+    latestTotal: total,
+    latestPercentage: percentage,
+    lastCompletedAt: new Date().toISOString(),
+    history: history
+    };
+
+    localStorage.setItem(storageKey, JSON.stringify(allResults));
+  }
+
+
+  /* =====================================
+     4. START QUIZ
+  ====================================== */
+
+  function startQuiz() {
+
+    window.clearTimeout(advanceTimer);
+
+    currentQuestion = 0;
+    score = 0;
+    answered = false;
+    quizResultSaved = false;
+
+    resultModal.hidden = true;
+
+    startScreen.hidden = true;
+    gameScreen.hidden = false;
+
+    renderQuestion();
+
+  }
+
+
+  /* =====================================
+     5. DISPLAY QUESTION
+  ====================================== */
+
+  function renderQuestion() {
+
+    answered = false;
+
+    const item = questions[currentQuestion];
+
+    questionNumber.textContent =
+      `Question ${currentQuestion + 1} of ${questions.length}`;
+
+    scoreText.textContent = `Score: ${score}`;
+
+    questionText.textContent = item.question;
+
+    answerOptions.innerHTML = "";
+
+    feedback.hidden = true;
+    feedback.textContent = "";
+    feedback.className = "feedback";
+
+
+    /* Update Progress Bar */
+
+    const progress =
+      (currentQuestion / questions.length) * 100;
+
+    progressFill.style.width = `${progress}%`;
+
+    progressTrack.setAttribute(
+      "aria-valuenow",
+      String(currentQuestion)
+    );
+
+
+    /* Generate Answer Buttons */
+
+    const letters = ["A", "B", "C", "D"];
+
+    item.options.forEach((option, index) => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "answer-btn";
+
+      button.innerHTML = `
+        <span class="answer-letter">${letters[index]}</span>
+        <span></span>
+      `;
+
+      button.querySelector("span:last-child").textContent = option;
+
+      button.addEventListener("click", () => {
+        chooseAnswer(index);
+      });
+
+      answerOptions.appendChild(button);
+
+    });
+
+  }
+
+
+  /* =====================================
+     6. CHECK ANSWER
+  ====================================== */
+
+  function chooseAnswer(selectedIndex) {
+
+    if (answered) return;
+
+    answered = true;
+
+    const correctIndex = questions[currentQuestion].answer;
+
+    const buttons = [
+      ...answerOptions.querySelectorAll("button")
+    ];
+
+
+    /* Highlight Correct and Incorrect Answers */
+
+    buttons.forEach((button, index) => {
+
+      button.disabled = true;
+
+      if (index === correctIndex) {
+        button.classList.add("correct");
+      }
+
+      if (
+        index === selectedIndex &&
+        selectedIndex !== correctIndex
+      ) {
+        button.classList.add("incorrect");
+      }
+
+    });
+
+
+    /* Display Answer Feedback */
+
+    feedback.hidden = false;
+
+    if (selectedIndex === correctIndex) {
+
+      score++;
+
+      feedback.textContent = "Correct! Great job!";
+
+      feedback.classList.add("correct");
+
+    } else {
+
+      feedback.textContent =
+        `Not quite! The correct answer is: ${questions[currentQuestion].options[correctIndex]}`;
+
+      feedback.classList.add("incorrect");
+
+    }
+
+
+    scoreText.textContent = `Score: ${score}`;
+
+
+    /* Automatically Move to Next Question */
+
+    advanceTimer = window.setTimeout(() => {
+
+      currentQuestion++;
+
+      if (currentQuestion < questions.length) {
+
+        renderQuestion();
+
+      } else {
+
+        showResults();
+
+      }
+
+    }, 1050);
+
+  }
+
+
+  /* =====================================
+     7. DISPLAY QUIZ RESULTS
+  ====================================== */
+
+  function showResults() {
+
+    if (!quizResultSaved) {
+      saveTriWebQuizResult("css", score, questions.length);
+      quizResultSaved = true;
+    }
+
+    gameScreen.hidden = true;
+
+    progressFill.style.width = "100%";
+
+    progressTrack.setAttribute(
+      "aria-valuenow",
+      String(questions.length)
+    );
+
+    finalScore.textContent =
+      `${score} / ${questions.length}`;
+
+
+    /* Result Messages */
+
+    if (score === 10) {
+
+      resultMessage.textContent =
+        "Perfect score! You're a CSS superstar!";
+
+    } else if (score >= 7) {
+
+      resultMessage.textContent =
+        "Amazing work! You know CSS really well!";
+
+    } else if (score >= 4) {
+
+      resultMessage.textContent =
+        "Good effort! Keep practising and you'll get even better.";
+
+    } else {
+
+      resultMessage.textContent =
+        "Keep learning! Review the CSS Tutor and give the challenge another try.";
+
+    }
+
+
+    /* Open Result Popup */
+
+    resultModal.hidden = false;
+
+    tryAgainBtn.focus();
+
+  }
+
+
+  /* =====================================
+     8. RESET AND TRY AGAIN
+  ====================================== */
+
+  startBtn.addEventListener("click", startQuiz);
+
+  tryAgainBtn.addEventListener("click", startQuiz);
+
+
+  /* =====================================
+     9. CLOSE RESULT POPUP
+  ====================================== */
+
+  closeModalBtn.addEventListener("click", () => {
+
+    resultModal.hidden = true;
+
+  });
+
+
+  /* Close Popup When Clicking Outside */
+
+  resultModal.addEventListener("click", event => {
+
+    if (event.target === resultModal) {
+
+      resultModal.hidden = true;
+
+    }
+
+  });
+
+
+  /* Close Popup Using Escape Key */
+
+  document.addEventListener("keydown", event => {
+
+    if (
+      event.key === "Escape" &&
+      !resultModal.hidden
+    ) {
+
+      resultModal.hidden = true;
+
+    }
+
+  });
+
+
+})();
+
+</script>
+
+</body>
+</html>

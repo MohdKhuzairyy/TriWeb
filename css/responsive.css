@@ -1,0 +1,69 @@
+
+/* 1. Tablet Responsiveness */
+
+@media (max-width: 768px) {
+    .html-lesson > header {
+        min-height: 280px;
+        padding: 65px 20px;
+    }
+
+    .html-lesson > section {
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 25px;
+    }
+
+    .html-lesson section h2 {
+        font-size: 1.5rem;
+    }
+
+    .html-lesson section h3 {
+        font-size: 1.25rem;
+    }
+
+    .html-lesson pre {
+        padding: 18px;
+    }
+
+    .html-lesson pre code {
+        font-size: 0.82rem;
+    }
+
+    .html-lesson footer {
+        width: calc(100% - 30px);
+    }
+}
+
+/* 2. Mobile Responsiveness */
+
+@media (max-width: 480px) {
+    .html-lesson > header {
+        padding: 55px 18px;
+    }
+
+    .html-lesson > section {
+        width: calc(100% - 24px);
+        padding: 20px;
+        border-radius: 14px;
+    }
+
+    .html-lesson section h2 {
+        font-size: 1.35rem;
+    }
+
+    .html-lesson dl {
+        padding: 10px 16px;
+    }
+
+    .html-lesson dd {
+        margin-left: 10px;
+    }
+
+    .html-lesson footer {
+        flex-direction: column;
+    }
+
+    .html-lesson footer a {
+        width: 100%;
+    }
+}

@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triweb — JavaScript Beginner Quiz</title>
+  <style>
+    :root {
+      --bg: #fffbeb;
+      --surface: #ffffff;
+      --surface-alt: #fef3c7;
+      --primary: #ca8a04;
+      --primary-hover: #a16207;
+      --primary-light: #fef3c7;
+      --accent: #eab308;
+      --text: #1f2937;
+      --muted: #57534e;
+      --border: #fde68a;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(161, 98, 7, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 64px;
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      width: 100%;
+      padding: 54px 32px;
+      margin: 0 0 32px;
+      overflow: hidden;
+      color: #292524;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(250, 204, 21, 0.32), transparent 27%),
+        radial-gradient(circle at 12% 100%, rgba(234, 179, 8, 0.15), transparent 34%),
+        linear-gradient(125deg, #fffdf5 0%, #fff7d6 52%, #ffefad 100%);
+      border-bottom: 1px solid rgba(202, 138, 4, 0.18);
+      box-shadow: 0 12px 32px rgba(161, 98, 7, 0.10);
+    }
+
+    .hero::before, .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero::before {
+      width: 340px; height: 340px; right: -95px; top: -155px;
+      border: 1px solid rgba(202, 138, 4, 0.18);
+      box-shadow: 0 0 0 28px rgba(234, 179, 8, 0.045), 0 0 0 58px rgba(234, 179, 8, 0.035);
+    }
+    .hero::after {
+      width: 190px; height: 190px; left: -90px; bottom: -125px;
+      background: rgba(250, 204, 21, 0.13);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .hero-copy { max-width: 720px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      margin-bottom: 14px;
+      border: 1px solid rgba(202, 138, 4, 0.22);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.62);
+      color: #92400e;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #eab308; }
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: #292524;
+    }
+    .hero p { color: #57534e; font-size: 1rem; max-width: 650px; }
+    .hero-side {
+      min-width: 145px;
+      padding: 18px 22px;
+      border: 1px solid rgba(202, 138, 4, 0.2);
+      border-radius: 18px;
+      background: rgba(255,255,255,0.58);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .hero-side strong { display: block; color: #a16207; font-size: 2rem; line-height: 1.1; }
+    .hero-side span { color: #78716c; font-size: 0.82rem; font-weight: 700; }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-family: inherit;
+      font-size: 0.95rem; font-weight: 700; text-decoration: none;
+      cursor: pointer; border: none; transition: 0.2s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-white { background: #fff; color: #a16207; border: 1px solid rgba(202,138,4,.2); }
+    .btn-white:hover { background: #fffbeb; transform: translateY(-2px); }
+    .btn-primary { background: #ca8a04; color: #fff; box-shadow: 0 5px 14px rgba(161,98,7,.18); }
+    .btn-primary:hover { background: #a16207; transform: translateY(-2px); }
+    .btn-soft {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #d97706;
+      transition: all 0.25s ease;
+    }
+    .btn-soft:hover {
+      background: #fde68a;
+      border-color: #a16207;
+      transform: translateY(-2px);
+    }
+
+    .progress-bar-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 20px; margin-bottom: 24px; box-shadow: var(--shadow);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .progress-track { flex: 1 1 260px; height: 10px; background: var(--primary-light); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #eab308, #ca8a04); border-radius: inherit; transition: width .25s ease; }
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; box-shadow: var(--shadow); }
+    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .q-badge { background: var(--primary-light); color: #92400e; font-size: .78rem; font-weight: 800; padding: 5px 11px; border-radius: 999px; }
+    .question-card h2 { font-size: 1.12rem; margin-bottom: 14px; color: var(--text); }
+    .code-inline { background: #292524; color: #fef3c7; padding: 13px 15px; border-radius: 10px; font-family: 'Cascadia Code', Consolas, monospace; font-size: .88rem; margin-bottom: 14px; overflow-x: auto; white-space: pre; }
+    .options-list { display: grid; gap: 10px; }
+    .option-label { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--border); border-radius: 10px; cursor: pointer; transition: background .15s ease, border-color .15s ease; font-size: .96rem; }
+    .option-label:hover { background: var(--surface-alt); border-color: var(--primary); }
+    .option-label input[type="radio"] { accent-color: var(--primary); width: 17px; height: 17px; flex: 0 0 auto; }
+    .option-label.is-correct { background: var(--correct-bg); border-color: var(--correct-border); font-weight: 600; }
+    .option-label.is-wrong { background: var(--wrong-bg); border-color: var(--wrong-border); }
+    .feedback { margin-top: 12px; font-size: .9rem; font-weight: 600; display: none; }
+    .quiz-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+    /* Result popup */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 2000; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(28, 25, 23, .62); backdrop-filter: blur(7px);
+    }
+    .modal-overlay.show { display: flex; animation: fadeIn .22s ease; }
+    .result-modal {
+      width: min(100%, 490px); position: relative; overflow: hidden;
+      padding: 34px; border-radius: 24px; background: #fff;
+      border: 1px solid #fde68a; box-shadow: 0 24px 80px rgba(0,0,0,.25);
+      text-align: center; animation: popIn .28s ease;
+    }
+    .result-modal::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: linear-gradient(90deg, #facc15, #ca8a04); }
+    .result-icon {
+      width: 76px; height: 76px; display: grid; place-items: center; margin: 4px auto 18px;
+      border-radius: 50%; background: #fef3c7; color: #a16207; font-size: 2rem; font-weight: 900;
+    }
+    .result-modal h2 { font-family: 'Plus Jakarta Sans', sans-serif; color: #292524; font-size: 1.55rem; margin-bottom: 8px; }
+    .result-score { color: #a16207; font-size: 2.5rem; font-weight: 900; line-height: 1.2; margin: 14px 0 8px; }
+    .result-description { color: #78716c; font-size: .95rem; margin-bottom: 24px; }
+    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .result-actions .btn { width: 100%; padding: 12px 10px; font-size: .9rem; }
+    .modal-close { position: absolute; top: 15px; right: 17px; border: 0; background: transparent; color: #a8a29e; font-size: 1.5rem; cursor: pointer; line-height: 1; }
+    .modal-close:hover { color: #57534e; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    @media (max-width: 650px) {
+      .hero { padding: 38px 22px; }
+      .container { padding: 0 18px; }
+      .hero-side { display: none; }
+      .question-card { padding: 19px; }
+      .q-header { align-items: flex-start; flex-direction: column; }
+      .result-modal { padding: 30px 22px 24px; }
+      .result-actions { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> JavaScript · Beginner Level</span>
+        <h1>Test Your JavaScript Knowledge</h1>
+        <p>Put your beginner skills to the test with 8 multiple-choice questions covering Variables, Functions, Conditionals, Loops, DOM Manipulation, Arrays, Objects, and Template Literals.</p>
+        <a href="javascript.html" class="btn btn-soft" style="margin-top: 18px;">
+          ← Back to JavaScript Tutor
+        </a>
+      </div>
+      <div class="hero-side"><strong>08</strong><span>QUESTIONS</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="progress-bar-wrap">
+      <strong id="progress-text">Answered: 0 / 8</strong>
+      <div class="progress-track" aria-label="Quiz completion"><div class="progress-fill" id="progress-fill"></div></div>
+    </div>
+
+    <form id="quiz-form"></form>
+
+    <div class="quiz-actions">
+      <button type="button" class="btn btn-primary" id="submit-quiz">Submit &amp; Check Answers</button>
+      <button type="button" class="btn btn-soft" id="reset-quiz">Reset Quiz</button>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="result-modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
+    <div class="result-modal">
+      <button class="modal-close" id="close-modal" aria-label="Close result popup">&times;</button>
+      <div class="result-icon" id="result-icon">✓</div>
+      <h2 id="result-title">Quiz Completed!</h2>
+      <div class="result-score" id="result-score">0 / 8</div>
+      <p class="result-description" id="result-description"></p>
+      <div class="result-actions">
+        <a href="javascript.html" class="btn btn-soft">← Back to JS Tutor</a>
+        <a href="mixandmatch.html" class="btn btn-primary">Next Challenge →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        topic: "Lesson 01 · Variables",
+        question: "Which keyword should you use to declare a variable whose value should NOT be reassigned?",
+        options: ["let", "const", "var", "change"],
+        answer: 1,
+        explanation: "const creates a constant binding that cannot be reassigned after initialization."
+      },
+      {
+        topic: "Lesson 02 · Functions",
+        question: "What does a function return if there is no return statement inside it?",
+        options: ["0", "null", "undefined", "false"],
+        answer: 2,
+        explanation: "In JavaScript, functions without an explicit return statement automatically return undefined."
+      },
+      {
+        topic: "Lesson 03 · Conditionals",
+        question: "What does the strict equality operator === check?",
+        options: ["Only whether two values look similar", "Both the value and the data type", "Whether a variable is greater than zero", "Only string length"],
+        answer: 1,
+        explanation: "=== checks both value and data type without performing automatic type coercion."
+      },
+      {
+        topic: "Lesson 04 · Loops",
+        question: "How many times will this loop run?",
+        code: "for (let i = 0; i < 4; i++) {\n  console.log(i);\n}",
+        options: ["3 times", "4 times", "5 times", "Infinite times"],
+        answer: 1,
+        explanation: "i starts at 0 and runs for 0, 1, 2, and 3—a total of 4 iterations."
+      },
+      {
+        topic: "Lesson 05 · DOM Manipulation",
+        question: "Which method selects the first HTML element matching a CSS selector?",
+        options: ["document.querySelector()", "document.getAllElements()", "window.selectCSS()", "document.createHTML()"],
+        answer: 0,
+        explanation: "document.querySelector() returns the first element that matches a given CSS selector."
+      },
+      {
+        topic: "Lesson 06 · Arrays",
+        question: "Which array method adds a new item to the END of an array?",
+        options: [".pop()", ".shift()", ".push()", ".join()"],
+        answer: 2,
+        explanation: ".push() appends one or more elements to the end of an array and returns the new length."
+      },
+      {
+        topic: "Lesson 07 · Objects",
+        question: "Given const car = { brand: 'Proton', year: 2026 }; how do you access the brand?",
+        options: ["car(brand)", "car.brand", "car->brand", "brand.car"],
+        answer: 1,
+        explanation: "Dot notation (car.brand) accesses the value stored under the brand key."
+      },
+      {
+        topic: "Lesson 08 · Template Literals",
+        question: "Which characters wrap a template literal so you can embed variables using ${...}?",
+        options: ["Single quotes (' ')", 'Double quotes (" ")', "Backticks (` `)", "Square brackets ([ ])"],
+        answer: 2,
+        explanation: "Template literals use backticks (` `) and support string interpolation via ${expression}."
+      }
+    ];
+
+    const formEl = document.getElementById("quiz-form");
+    const modal = document.getElementById("result-modal");
+
+    let quizResultSaved = false;
+
+    // Save quiz history separately for each logged-in TriWeb account.
+    function saveTriWebQuizResult(category, score, total) {
+      let currentUser = null;
+      try {
+        currentUser = JSON.parse(localStorage.getItem("triweb_current_user") || "null");
+      } catch (error) {
+        currentUser = null;
+      }
+
+      const email = currentUser && typeof currentUser.email === "string"
+        ? currentUser.email.trim().toLowerCase()
+        : "";
+
+      // Guests can complete the quiz, but their result is not attached to an account.
+      if (!email) return;
+
+      const storageKey = "triweb_quiz_results_by_user";
+      let allResults = {};
+      try {
+        allResults = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        if (!allResults || typeof allResults !== "object" || Array.isArray(allResults)) {
+          allResults = {};
+        }
+      } catch (error) {
+        allResults = {};
+      }
+
+      if (!allResults[email] || typeof allResults[email] !== "object") {
+        allResults[email] = {};
+      }
+
+      const previous = allResults[email][category] || {};
+      const answered = Number(previous.answered) || 0;
+      const correct = Number(previous.correct) || 0;
+      const attempts = Number(previous.attempts) || 0;
+      const history = Array.isArray(previous.history) ? previous.history : [];
+      const percentage = Math.round((score / total) * 100);
+      const completedAt = new Date().toISOString();
+
+      history.push({
+        score: score,
+        total: total,
+        percentage: percentage,
+        completedAt: completedAt
+      });
+
+      allResults[email][category] = {
+        answered: answered + total,
+        correct: correct + score,
+        attempts: attempts + 1,
+        latestScore: score,
+        latestTotal: total,
+        latestPercentage: percentage,
+        lastCompletedAt: completedAt,
+        history: history
+      };
+
+      localStorage.setItem(storageKey, JSON.stringify(allResults));
+    }
+
+    function renderQuiz() {
+      formEl.innerHTML = questions.map((q, qIdx) => `
+        <section class="question-card" id="q-card-${qIdx}">
+          <div class="q-header">
+            <span class="q-badge">${q.topic}</span>
+            <span style="font-size:.85rem;color:var(--muted);">Question ${qIdx + 1} of ${questions.length}</span>
+          </div>
+          <h2>${q.question}</h2>
+          ${q.code ? `<pre class="code-inline">${q.code}</pre>` : ""}
+          <div class="options-list">
+            ${q.options.map((opt, oIdx) => `
+              <label class="option-label" id="q-${qIdx}-opt-${oIdx}">
+                <input type="radio" name="q${qIdx}" value="${oIdx}" />
+                <span>${opt}</span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="feedback" id="q-feedback-${qIdx}"></div>
+        </section>
+      `).join("");
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      questions.forEach((_, idx) => {
+        if (document.querySelector(`input[name="q${idx}"]:checked`)) answered++;
+      });
+      document.getElementById("progress-text").textContent = `Answered: ${answered} / ${questions.length}`;
+      document.getElementById("progress-fill").style.width = `${(answered / questions.length) * 100}%`;
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      questions.forEach((q, qIdx) => {
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const feedbackEl = document.getElementById(`q-feedback-${qIdx}`);
+
+        q.options.forEach((_, oIdx) => {
+          const label = document.getElementById(`q-${qIdx}-opt-${oIdx}`);
+          label.classList.remove("is-correct", "is-wrong");
+          if (oIdx === q.answer) label.classList.add("is-correct");
+        });
+
+        feedbackEl.style.display = "block";
+        if (selected && Number(selected.value) === q.answer) {
+          score++;
+          feedbackEl.style.color = "#15803d";
+          feedbackEl.textContent = `✓ Correct! ${q.explanation}`;
+        } else {
+          if (selected) document.getElementById(`q-${qIdx}-opt-${selected.value}`).classList.add("is-wrong");
+          feedbackEl.style.color = "#b91c1c";
+          feedbackEl.textContent = `✕ Not quite. ${q.explanation}`;
+        }
+      });
+
+      const percentage = Math.round((score / questions.length) * 100);
+      if (!quizResultSaved) {
+        saveTriWebQuizResult("javascript", score, questions.length);
+        quizResultSaved = true;
+      }
+      document.getElementById("result-score").textContent = `${score} / ${questions.length}`;
+      document.getElementById("result-title").textContent = score === questions.length ? "Perfect Score!" : score >= 5 ? "Great Effort!" : "Keep Practising!";
+      document.getElementById("result-icon").textContent = score === questions.length ? "★" : score >= 5 ? "✓" : "↻";
+      document.getElementById("result-description").textContent = score === questions.length
+        ? `Outstanding! You scored ${percentage}% and mastered all 8 beginner JavaScript topics.`
+        : score >= 5
+          ? `Well done! You scored ${percentage}%. Review the explanations and keep strengthening your JavaScript skills.`
+          : `You scored ${percentage}%. Don't give up—review the highlighted explanations and revisit the lessons before trying again.`;
+
+      modal.classList.add("show");
+      document.getElementById("close-modal").focus();
+    }
+
+    function closeModal() { modal.classList.remove("show"); }
+
+    function resetQuiz() {
+      quizResultSaved = false;
+      closeModal();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    formEl.addEventListener("change", updateProgress);
+    document.getElementById("submit-quiz").addEventListener("click", gradeQuiz);
+    document.getElementById("reset-quiz").addEventListener("click", resetQuiz);
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => { if (event.target === modal) closeModal(); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape" && modal.classList.contains("show")) closeModal(); });
+
+    renderQuiz();
+  </script>
+</body>
+</html>
