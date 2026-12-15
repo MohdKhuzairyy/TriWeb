@@ -10,7 +10,7 @@
   </script>
   <link href="https://fonts.googleapis.com" rel="preconnect"/>
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
   <script>
    tailwind.config = {
@@ -51,7 +51,7 @@
 }
 
         /* =====================================================
-           NAVIGATION BAR — DASHBOARD THEME
+           NAVIGATION BAR — MATCHED TO JAVASCRIPT.HTML
         ===================================================== */
 
         .topbar {
@@ -65,6 +65,7 @@
             z-index: 1000;
             border-bottom: 1px solid rgba(147, 101, 245, 0.18);
             box-shadow: 0 8px 30px rgba(11, 16, 38, 0.15);
+            margin: 0;
         }
 
         .nav-container {
@@ -74,9 +75,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            position: relative;
         }
-
-        /* Keep the original TriWeb logo position and styling */
 
         .logo {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -84,6 +84,8 @@
             font-weight: 800;
             color: #527cff;
             letter-spacing: -1px;
+            text-decoration: none;
+            white-space: nowrap;
         }
 
         .logo span {
@@ -95,15 +97,20 @@
             align-items: center;
             gap: 28px;
             list-style: none;
+            margin: 0;
+            padding: 0;
         }
 
         .nav-links a {
+            font-family: 'DM Sans', sans-serif;
             color: var(--nav-text);
             font-size: 14px;
             font-weight: 600;
             transition: all 0.3s ease;
             position: relative;
             padding: 10px 0;
+            text-decoration: none;
+            white-space: nowrap;
         }
 
         .nav-links a:hover,
@@ -134,7 +141,10 @@
             background: transparent;
             color: #ffffff;
             font-size: 28px;
+            line-height: 1;
             transition: 0.3s ease;
+            padding: 5px;
+            cursor: pointer;
         }
 
         .menu-toggle:hover {
@@ -143,7 +153,7 @@
 
         /* LOGIN NAVIGATION BUTTON */
         .login-nav-btn {
-            display: inline-flex;
+            display: inline-flex !important;
             align-items: center;
             justify-content: center;
             padding: 10px 19px !important;
@@ -164,34 +174,99 @@
             display: none;
         }
 
+        @media (max-width: 1050px) {
+            .nav-links {
+                gap: 18px;
+            }
+        }
+
         @media (max-width: 768px) {
+            .topbar {
+                height: 70px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0;
+                padding: 15px 5% 25px;
+                background: linear-gradient(135deg, #0b1026, #111936);
+                border-bottom: 1px solid rgba(147, 101, 245, 0.2);
+                box-shadow: 0 15px 30px rgba(11, 16, 38, 0.25);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links li {
+                width: 100%;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 13px 0;
+                width: 100%;
+                color: #cbd5e1;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #ffffff;
+            }
+
+            .nav-links a::after {
+                display: none;
+            }
+
+            .nav-links a:hover {
+                padding-left: 8px;
+            }
+
             .nav-links .login-nav-btn {
-                display: inline-flex;
+                display: inline-flex !important;
                 width: fit-content;
                 padding: 11px 20px !important;
                 margin-top: 8px;
             }
         }
 
+        @media (max-width: 520px) {
+            .logo {
+                font-size: 24px;
+            }
+        }
 
-
-
-/* CSS page */
+/* =====================================================
+   CSS PAGE CONTENT STYLES
+===================================================== */
 
 /* Main Content */
 .css-tutorial {
     max-width: 1100px;
+    width: 100%;
     margin: 0 auto;
-    padding: 40px 25px 80px;
-    font-family: Arial, sans-serif;
+    padding: 0 24px 64px;
+    font-family: 'Inter', Arial, sans-serif;
     color: #384563;
+    position: relative;
+    z-index: 1;
 }
 
 /* Introduction */
 .css-intro {
     text-align: center;
     padding: 55px 25px;
-    margin-bottom: 35px;
+    margin-bottom: 28px;
     border-radius: 25px;
     position: relative;
     overflow: hidden;
@@ -253,6 +328,7 @@
     padding: 35px;
     margin-bottom: 30px;
     box-shadow: 0 5px 18px rgba(90, 110, 180, 0.08);
+    min-width: 0;
 }
 
 .css-section h2 {
@@ -308,6 +384,7 @@
     border: 1px solid #D6E5FF;
     border-radius: 16px;
     padding: 25px 20px;
+    min-width: 0;
     transition: transform 0.3s ease,
                 box-shadow 0.3s ease;
 }
@@ -341,10 +418,11 @@
     padding: 20px;
     overflow-x: auto;
     margin: 20px 0;
+    max-width: 100%;
 }
 
 .css-section pre code {
-    font-family: Consolas, monospace;
+    font-family: 'JetBrains Mono', Consolas, monospace;
     font-size: 15px;
     line-height: 1.7;
 }
@@ -456,7 +534,7 @@
 }
 
 
-/* CSS page */
+/* Lightbox */
 
 .css-lightbox[hidden] {
     display: none;
@@ -505,201 +583,6 @@
 }
 
 
-/* Quiz */
-
-.css-quiz-page {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 25px 80px;
-    font-family: Arial, sans-serif;
-    color: #384563;
-}
-
-.css-quiz-intro {
-    text-align: center;
-    padding: 55px 25px;
-    margin-bottom: 35px;
-    background: linear-gradient(120deg, #78A9F5, #A9C9FF, #A6A8F7, #D6C5FF, #7DAAFF, #78A9F5);
-    background-size: 400% 400%;
-    animation: galaxyMove 12s ease-in-out infinite;
-    border: 1px solid #DDE8FF;
-    border-radius: 25px;
-}
-
-.css-quiz-intro h1 {
-    font-size: 40px;
-    color: #ffffff;
-    margin-bottom: 15px;
-}
-
-.css-quiz-intro p {
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.css-quiz-container,
-.css-quiz-extra {
-    background: #FFFFFF;
-    border: 1px solid #E1E8FF;
-    border-radius: 20px;
-    padding: 35px;
-    margin-bottom: 30px;
-    box-shadow: 0 5px 18px rgba(90, 110, 180, 0.08);
-}
-
-.css-quiz-container {
-    text-align: center;
-}
-
-.css-quiz-page h2 {
-    color: #7897F5;
-    margin-bottom: 20px;
-}
-
-.css-quiz-page p {
-    line-height: 1.8;
-    margin-bottom: 15px;
-}
-
-/* Keep hidden screens hidden */
-.css-quiz-page [hidden] {
-    display: none !important;
-}
-
-/* Start, Next and Restart Buttons */
-#css-start-btn,
-#css-next-btn,
-#css-restart-btn {
-    background: #7897F5;
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 14px 30px;
-    margin-top: 20px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background 0.3s, transform 0.3s;
-}
-
-#css-start-btn:hover,
-#css-next-btn:hover,
-#css-restart-btn:hover {
-    background: #6E88D6;
-    transform: translateY(-3px);
-}
-
-/* Question Information */
-.css-quiz-info {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    font-weight: bold;
-    color: #627FC9;
-    margin-bottom: 15px;
-}
-
-/* Progress Bar */
-.css-progress-bar {
-    width: 100%;
-    height: 12px;
-    background: #E8ECFF;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 30px;
-}
-
-#css-progress-fill {
-    width: 0%;
-    height: 100%;
-    background: linear-gradient(
-        to right, #7897F5, #C9D4FA
-    );
-    transition: width 0.4s ease;
-}
-
-/* Answer Buttons */
-#css-answer-options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.css-answer-btn {
-    padding: 18px;
-    border: 2px solid #E1E8FF;
-    border-radius: 14px;
-    background: #F2F7FF;
-    color: #384563;
-    font-size: 15px;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
-
-.css-answer-btn:hover:not(:disabled) {
-    background: #E0EAFF;
-    transform: translateY(-2px);
-}
-
-.css-answer-btn.css-correct {
-    background: #D8F5E3;
-    border-color: #56B87D;
-    color: #22623D;
-}
-
-.css-answer-btn.css-incorrect {
-    background: #FFE0E4;
-    border-color: #E77B8B;
-    color: #9B3345;
-}
-
-.css-answer-btn:disabled {
-    cursor: default;
-}
-
-/* Feedback */
-#css-answer-feedback {
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-.css-feedback-correct {
-    color: #28834A;
-}
-
-.css-feedback-incorrect {
-    color: #B54759;
-}
-
-/* Final Score */
-.css-final-score {
-    width: 160px;
-    height: 160px;
-    margin: 25px auto;
-    border-radius: 50%;
-    background: linear-gradient(
-        135deg, #A9C4FF, #C9D4FA
-    );
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-#css-final-score-text {
-    color: #FFFFFF;
-    font-size: 32px;
-    font-weight: bold;
-}
-
-/* Keyboard Accessibility */
-.css-quiz-page button:focus-visible,
-.css-quiz-page a:focus-visible {
-    outline: 3px solid #627FC9;
-    outline-offset: 3px;
-}
-
-
 /* Video Slider */
 .css-video-slider {
     display: flex;
@@ -740,7 +623,6 @@
     display: flex;
     justify-content: center;
     gap: 12px;
-    margin-top: 20px;
 }
 
 .css-video-dot {
@@ -762,30 +644,12 @@
     text-align: center;
     color: #627FC9;
     font-size: 14px;
-    margin-top: 12px;
-}
-
-/* Mobile */
-@media (max-width: 600px) {
-    .css-video-slider {
-        gap: 8px;
-    }
-
-    .css-video-prev,
-    .css-video-next {
-        width: 32px;
-        height: 32px;
-        font-size: 17px;
-    }
 }
 
 
-/* Interactive CSS tutorial and quiz */
-
-        /* ==========================================================================
-           SOFT PERIWINKLE-BLUE, CRISP WHITE & SUBTLE LAVENDER DESIGN SYSTEM
-           Matches reference screenshot: #7aa7ff / #8fb8ff / #638ef7 + #ffffff + #dbe6ff
-           ========================================================================== */
+/* ==========================================================================
+   SOFT PERIWINKLE-BLUE, CRISP WHITE & SUBTLE LAVENDER DESIGN SYSTEM
+   ========================================================================== */
         body {
             background-color: #f9faff;
             color: #2d3748;
@@ -835,7 +699,7 @@
             -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(0,0,0,0.2));
         }
 
-        /* Signature Periwinkle-Sky Hero Banner (Matches screenshot banner) */
+        /* Signature Periwinkle-Sky Hero Banner */
         .hero-periwinkle-banner {
             background: linear-gradient(135deg, #7aa7ff 0%, #8fb8ff 50%, #9ab4ff 100%);
             background-size: 160% 160%;
@@ -849,7 +713,7 @@
             100% { background-position: 30% 100%; }
         }
 
-        /* Confetti Canvas (for Quiz Celebration Only) */
+        /* Confetti Canvas */
         #confettiCanvas {
             position: fixed;
             top: 0;
@@ -862,9 +726,7 @@
 
         /* Crisp Pure White Card with Soft Periwinkle Border & Diffused Blue Shadow */
         .slick-card,
-        .css-section,
-        .css-quiz-container,
-        .css-quiz-extra {
+        .css-section {
             position: relative;
             background: #ffffff;
             border-radius: 26px;
@@ -874,9 +736,7 @@
         }
 
         .slick-card:hover,
-        .css-section:hover,
-        .css-quiz-container:hover,
-        .css-quiz-extra:hover {
+        .css-section:hover {
             border-color: #bdd6ff;
             box-shadow:
                 0 18px 38px -6px rgba(99, 142, 247, 0.15),
@@ -901,16 +761,6 @@
             transform: translateY(-4px);
             border-color: #8fb8ff;
             box-shadow: 0 14px 30px rgba(99, 142, 247, 0.14);
-        }
-
-        /* Segmented Navigation Pill Transitions */
-        .nav-tab {
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .nav-tab.active-nav {
-            background: #ffffff;
-            color: #4f76e6;
-            box-shadow: 0 3px 12px rgba(99, 142, 247, 0.16), 0 1px 2px rgba(38, 50, 72, 0.05);
         }
 
         /* Interactive Demo Box & Studio Animations */
@@ -1005,7 +855,7 @@
             animation-play-state: paused;
         }
 
-        /* Custom Range Sliders (Periwinkle Blue & Lavender Accent) */
+        /* Custom Range Sliders */
         input[type="range"] {
             background: #dbe6ff;
             height: 6px;
@@ -1026,10 +876,6 @@
             transform: scale(1.18);
         }
 
-        /* Smooth View Fade-In */
-        .page-view {
-            animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
         @keyframes fadeSlideUp {
             from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
@@ -1045,20 +891,8 @@
         ::-webkit-scrollbar-thumb:hover {
             background: linear-gradient(180deg, #7aa7ff, #7c69ef);
         }
-    
-/* Separate page adjustments */
-.css-tutorial,.css-quiz-page{max-width:1100px;margin:auto;width:100%;padding:0 0 50px;}
-.css-quiz-page [hidden]{display:none!important;}
-.css-intro,.css-quiz-intro{margin-bottom:28px;}
+
 @media(prefers-reduced-motion:reduce){.ambient-mesh-bg,.hero-periwinkle-banner,.anim-swirl,.anim-pulse,.anim-float,.anim-shimmer{animation:none!important;}}
-
-  
-/* Navigation integration spacing */
-.topbar { margin: 0; }
-.css-tutorial { position: relative; z-index: 1; }
-@media (max-width: 768px) { .nav-container { position: relative; } }
-
-
 
 /* CSS lesson page hero: same dimensions and layout as javascript.html */
 .hero.css-hero {
@@ -1208,24 +1042,153 @@
 }
 .css-tutorial .quiz-cta .btn-white:hover { background: #eff6ff; transform: translateY(-2px); }
 
+/* =====================================================
+   ENHANCED MOBILE & HANDPHONE RESPONSIVENESS
+===================================================== */
 @media (max-width: 900px) {
-    .hero.css-hero { padding: 32px 20px; }
+    .hero.css-hero { padding: 36px 20px; }
     .css-hero .hero-inner { gap: 24px; }
     .css-hero .hero-content { flex-basis: 100%; }
     .css-hero .hero-stats { flex: 1 1 100%; }
+    .css-tutorial { padding: 0 18px 56px; }
+    .css-example { flex-direction: column; }
+    .css-types { grid-template-columns: 1fr; }
 }
-@media (max-width: 600px) {
-    .css-hero .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .css-hero .hero-actions { flex-direction: column; align-items: stretch; }
-    .css-hero .hero-actions .btn { width: 100%; }
-    .css-tutorial .intro-card { padding: 24px 20px; }
-    .css-tutorial .quiz-cta { padding: 25px 20px; }
-    .css-tutorial .quiz-cta .btn-white { width: 100%; }
+
+@media (max-width: 640px) {
+    .hero.css-hero {
+        padding: 30px 16px;
+        margin-bottom: 22px;
+    }
+    .css-hero h1 {
+        font-size: 1.75rem;
+        line-height: 1.24;
+    }
+    .css-hero p {
+        font-size: 0.96rem;
+        margin-bottom: 20px;
+    }
+    .css-hero .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .css-hero .stat-box {
+        padding: 14px 10px;
+    }
+    .css-hero .stat-box strong {
+        font-size: 1.4rem;
+    }
+    .css-hero .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .css-hero .hero-actions .btn {
+        width: 100%;
+    }
+
+    /* Main container & card padding for small screens */
+    .css-tutorial {
+        padding: 0 14px 48px;
+    }
+    .css-tutorial .intro-card,
+    .css-section {
+        padding: 20px 16px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+    .css-section h2,
+    .css-tutorial .intro-card h2 {
+        font-size: 1.32rem;
+    }
+
+    /* Before & After cards */
+    .css-example {
+        flex-direction: column;
+        gap: 14px;
+    }
+    .css-example .example-card {
+        padding: 18px 16px;
+    }
+
+    /* Box Model Lab mobile scaling so nested boxes never overflow */
+    #boxModelMarginLayer {
+        max-width: 100%;
+        padding: 10px !important;
+    }
+    #boxModelBorderLayer {
+        padding: 8px !important;
+    }
+    #boxModelPaddingLayer {
+        padding: 14px !important;
+    }
+
+    /* Code blocks & Copy buttons on phones */
+    .css-section pre {
+        padding: 14px 12px;
+        font-size: 12px;
+        margin: 14px 0;
+    }
+    .css-section pre code {
+        font-size: 12px;
+    }
+    #motionCodeText {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    /* Try CSS Yourself mobile stack */
+    #css-demo-box {
+        width: 100%;
+        min-width: 0;
+        padding: 16px;
+        margin: 8px 0;
+    }
+    #css-demo-box.css-demo-active {
+        font-size: 19px;
+        transform: scale(1.01);
+    }
+    #css-demo-button {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Video slider compact mobile buttons */
+    .css-video-slider {
+        gap: 8px;
+        margin-top: 16px;
+    }
+    .css-video-prev,
+    .css-video-next {
+        width: 34px;
+        height: 34px;
+        font-size: 16px;
+    }
+
+    /* Images grid */
+    .css-images {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+    .css-clickable-image {
+        height: 180px;
+    }
+
+    /* Quiz CTA */
+    .css-tutorial .quiz-cta {
+        padding: 24px 18px;
+        margin-top: 22px;
+    }
+    .css-tutorial .quiz-cta h2 {
+        font-size: 1.35rem;
+    }
+    .css-tutorial .quiz-cta .btn-white {
+        width: 100%;
+    }
 }
   </style>
  </head>
  <body class="min-h-screen font-sans antialiased text-slate-700">
-  <!-- TriWeb shared navigation (same design and authentication behavior as dashboard.html) -->
+  <!-- TriWeb shared navigation — matched to javascript.html -->
   <header class="topbar">
    <nav class="nav-container" aria-label="Main navigation">
     <a href="index.html" class="logo">TriWeb<span>.</span></a>
@@ -1250,7 +1213,7 @@
   </div>
   <canvas id="confettiCanvas">
   </canvas>
-  <!-- Full-width CSS Learning Hero (matched to JavaScript lesson page) -->
+  <!-- Full-width CSS Learning Hero -->
   <header class="hero css-hero" id="css-hero">
    <div class="hero-inner">
     <div class="hero-content">
@@ -1270,11 +1233,11 @@
    </div>
   </header>
 
-  <main class="css-tutorial space-y-7">
+  <main class="css-tutorial space-y-6 sm:space-y-7">
    <!-- Introduction: What is CSS? -->
-   <section class="css-section intro-card p-6 sm:p-9 space-y-4" id="intro">
+   <section class="css-section intro-card p-5 sm:p-9 space-y-4" id="intro">
     <div class="flex flex-wrap items-center justify-between gap-2">
-     <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
       What is CSS?
      </h2>
      <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold">
@@ -1288,10 +1251,11 @@
      With CSS, we can change colors, fonts, backgrounds, spacing and many other visual properties.
     </p>
    </section>
+
    <!-- Why Do We Use CSS? -->
-   <section class="css-section p-6 sm:p-9 space-y-5">
+   <section class="css-section p-5 sm:p-9 space-y-5">
     <div class="flex flex-wrap items-center justify-between gap-2">
-     <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
       Why Do We Use CSS?
      </h2>
      <span class="px-3 py-1 rounded-full bg-periwinkle-lavender text-periwinkle-purple text-xs font-semibold">
@@ -1302,12 +1266,12 @@
      HTML creates the structure of a webpage, while CSS makes it visually attractive.
     </p>
     <div class="css-example grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch pt-1">
-     <div class="example-card p-6 rounded-[24px] bg-white border border-slate-300 flex flex-col justify-between space-y-4">
+     <div class="example-card p-5 sm:p-6 rounded-[24px] bg-white border border-slate-300 flex flex-col justify-between space-y-4">
       <div class="space-y-2.5">
        <p class="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500">
         1. HTML STRUCTURE ONLY
        </p>
-       <h3 class="font-serif text-2xl font-bold text-black">
+       <h3 class="font-serif text-xl sm:text-2xl font-bold text-black">
         Welcome to My Webpage
        </h3>
        <p class="font-serif text-sm text-black leading-relaxed">
@@ -1320,8 +1284,8 @@
        </button>
       </div>
      </div>
-     <div class="example-card styled-card p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-100 via-periwinkle-50 to-periwinkle-lavender/80 border border-periwinkle-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300" id="enhancedCssCard">
-      <div class="flex items-center justify-between gap-2">
+     <div class="example-card styled-card p-5 sm:p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-100 via-periwinkle-50 to-periwinkle-lavender/80 border border-periwinkle-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300" id="enhancedCssCard">
+      <div class="flex flex-wrap items-center justify-between gap-2">
        <span class="px-3 py-1 rounded-full bg-white text-periwinkle-600 font-semibold text-xs shadow-2xs" id="enhancedBadge">
         2. Enhanced with CSS
        </span>
@@ -1334,7 +1298,7 @@
        </button>
       </div>
       <div class="space-y-2">
-       <h3 class="font-display text-2xl font-bold text-periwinkle-navy">
+       <h3 class="font-display text-xl sm:text-2xl font-bold text-periwinkle-navy">
         Welcome to My Webpage
        </h3>
        <p class="text-sm text-slate-600 leading-relaxed">
@@ -1353,16 +1317,17 @@
      </div>
     </div>
    </section>
+
    <!-- 2. Live CSS Box Model -->
-   <section class="css-section p-6 sm:p-9 space-y-6" id="lab-box-model">
+   <section class="css-section p-5 sm:p-9 space-y-6" id="lab-box-model">
     <div class="flex flex-wrap items-center justify-between gap-3">
-     <div class="flex items-center gap-3.5">
-      <div class="w-11 h-11 rounded-2xl bg-periwinkle-lavender text-periwinkle-purple flex items-center justify-center text-lg shrink-0">
+     <div class="flex items-center gap-3">
+      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-periwinkle-lavender text-periwinkle-purple flex items-center justify-center text-base sm:text-lg shrink-0">
        <i class="fa-solid fa-vector-square">
        </i>
       </div>
       <div>
-       <h2 class="font-display text-xl sm:text-2xl font-extrabold text-periwinkle-600">
+       <h2 class="font-display text-lg sm:text-2xl font-extrabold text-periwinkle-600">
         2. Live CSS Box Model
        </h2>
        <p class="text-xs sm:text-sm text-slate-500">
@@ -1370,7 +1335,7 @@
        </p>
       </div>
      </div>
-     <button class="px-4 py-2 rounded-xl bg-periwinkle-50 hover:bg-periwinkle-100 border border-periwinkle-200 text-periwinkle-600 text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer" onclick="openLabDiagram('boxmodel')" type="button">
+     <button class="px-3.5 py-2 rounded-xl bg-periwinkle-50 hover:bg-periwinkle-100 border border-periwinkle-200 text-periwinkle-600 text-xs font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer" onclick="openLabDiagram('boxmodel')" type="button">
       <i class="fa-solid fa-expand text-[11px]">
       </i>
       <span>
@@ -1378,9 +1343,9 @@
       </span>
      </button>
     </div>
-    <div class="rounded-3xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+    <div class="rounded-3xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
      <!-- Sliders Column -->
-     <div class="lg:col-span-6 space-y-5">
+     <div class="lg:col-span-6 space-y-4 sm:space-y-5">
       <div class="space-y-2">
        <div class="flex items-center justify-between text-sm font-bold">
         <label class="text-periwinkle-purple" for="sliderMargin">
@@ -1416,8 +1381,8 @@
       </div>
      </div>
      <!-- Live Layered Preview Box -->
-     <div class="lg:col-span-6">
-      <div class="rounded-2xl bg-white border border-periwinkle-200/90 p-4 min-h-[210px] flex items-center justify-center overflow-hidden">
+     <div class="lg:col-span-6 min-w-0">
+      <div class="rounded-2xl bg-white border border-periwinkle-200/90 p-3 sm:p-4 min-h-[190px] sm:min-h-[210px] flex items-center justify-center overflow-x-auto">
        <div class="rounded-2xl bg-periwinkle-lavender/90 border border-dashed border-periwinkle-purple/60 transition-all duration-150" id="boxModelMarginLayer" style="padding: 14px;">
         <div class="text-[11px] font-mono font-semibold text-periwinkle-purple mb-1 leading-none">
          margin
@@ -1427,7 +1392,7 @@
           <div class="text-[11px] font-mono font-semibold text-periwinkle-600 mb-1.5 leading-none">
            padding
           </div>
-          <div class="px-4 py-2.5 rounded-xl bg-white border border-periwinkle-200 shadow-2xs text-center">
+          <div class="px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-white border border-periwinkle-200 shadow-2xs text-center">
            <span class="font-mono text-xs sm:text-sm font-semibold text-periwinkle-navy whitespace-nowrap">
             Content Core
            </span>
@@ -1439,15 +1404,15 @@
      </div>
     </div>
     <!-- Live CSS Code Snippet Card -->
-    <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 sm:p-5 relative">
-     <button class="absolute top-3.5 right-3.5 px-3 py-1.5 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer" onclick="copySnippet('boxModelCodeText', 'Copied .panel-box CSS!')" type="button">
+    <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-3.5 sm:p-5 relative">
+     <button class="absolute top-3 right-3 px-2.5 sm:px-3 py-1.5 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 shadow-2xs transition-colors cursor-pointer" onclick="copySnippet('boxModelCodeText', 'Copied .panel-box CSS!')" type="button">
       <i class="fa-regular fa-copy text-periwinkle-600">
       </i>
       <span>
        Copy
       </span>
      </button>
-     <pre class="font-mono text-xs sm:text-sm text-periwinkle-navy leading-relaxed pr-20 overflow-x-auto" id="boxModelCodeText"><span class="text-periwinkle-600 font-semibold">.panel-box</span> {
+     <pre class="font-mono text-xs sm:text-sm text-periwinkle-navy leading-relaxed pr-16 sm:pr-20 overflow-x-auto" id="boxModelCodeText"><span class="text-periwinkle-600 font-semibold">.panel-box</span> {
   <span class="text-slate-600">box-sizing</span>: <span class="text-periwinkle-purple font-semibold">border-box</span>;
   <span class="text-slate-600">margin</span>: <span class="text-periwinkle-purple font-semibold" id="codeMarginVal">14px</span>;
   <span class="text-slate-600">border</span>: <span class="text-periwinkle-600 font-semibold" id="codeBorderVal">11px</span> <span class="text-periwinkle-600">solid #7aa7ff</span>;
@@ -1455,10 +1420,11 @@
 }</pre>
     </div>
    </section>
-   <!-- 3. Flexbox Playground & 4. Keyframes & Transi -->
-   <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+
+   <!-- 3. Flexbox Playground & 4. Keyframes & Transitions -->
+   <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-7 items-stretch">
     <!-- 3. Flexbox Playground -->
-    <section class="css-section p-6 sm:p-7 flex flex-col justify-between space-y-5" id="lab-flexbox">
+    <section class="css-section p-5 sm:p-7 flex flex-col justify-between space-y-5 mb-0" id="lab-flexbox">
      <div class="space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
        <div class="flex items-center gap-3">
@@ -1489,56 +1455,56 @@
         <div class="font-mono text-xs font-semibold text-periwinkle-navy">
          justify-content:
         </div>
-        <div class="flex flex-wrap gap-2" id="flexJustifyGroup">
-         <button class="flex-justify-btn px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-xs font-semibold transition-all cursor-pointer" data-justify="flex-start" onclick="setFlexJustify('flex-start')" type="button">
+        <div class="flex flex-wrap gap-1.5 sm:gap-2" id="flexJustifyGroup">
+         <button class="flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-[11px] sm:text-xs font-semibold transition-all cursor-pointer" data-justify="flex-start" onclick="setFlexJustify('flex-start')" type="button">
           flex-start
          </button>
-         <button class="flex-justify-btn px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-xs font-semibold transition-all cursor-pointer" data-justify="center" onclick="setFlexJustify('center')" type="button">
+         <button class="flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-[11px] sm:text-xs font-semibold transition-all cursor-pointer" data-justify="center" onclick="setFlexJustify('center')" type="button">
           center
          </button>
-         <button class="flex-justify-btn px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-xs font-semibold transition-all cursor-pointer" data-justify="space-between" onclick="setFlexJustify('space-between')" type="button">
+         <button class="flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-[11px] sm:text-xs font-semibold transition-all cursor-pointer" data-justify="space-between" onclick="setFlexJustify('space-between')" type="button">
           space-between
          </button>
-         <button class="flex-justify-btn px-3 py-1.5 rounded-xl bg-periwinkle-600 text-white font-mono text-xs font-semibold shadow-xs transition-all cursor-pointer" data-justify="space-around" onclick="setFlexJustify('space-around')" type="button">
+         <button class="flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-periwinkle-600 text-white font-mono text-[11px] sm:text-xs font-semibold shadow-xs transition-all cursor-pointer" data-justify="space-around" onclick="setFlexJustify('space-around')" type="button">
           space-around
          </button>
         </div>
        </div>
        <!-- align-items & gap controls -->
-       <div class="flex flex-wrap items-center justify-between gap-3">
+       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <div class="font-mono text-xs font-semibold text-periwinkle-navy">
          align-items &amp; gap:
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-         <button class="px-3 py-1 rounded-xl bg-periwinkle-lavender text-periwinkle-purple font-mono text-xs font-bold cursor-pointer" id="alignBtn-flex-start" onclick="setFlexAlign('flex-start')" type="button">
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+         <button class="px-2.5 sm:px-3 py-1 rounded-xl bg-periwinkle-lavender text-periwinkle-purple font-mono text-[11px] sm:text-xs font-bold cursor-pointer" id="alignBtn-flex-start" onclick="setFlexAlign('flex-start')" type="button">
           start
          </button>
-         <button class="px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-xs font-semibold cursor-pointer" id="alignBtn-center" onclick="setFlexAlign('center')" type="button">
+         <button class="px-2.5 sm:px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-[11px] sm:text-xs font-semibold cursor-pointer" id="alignBtn-center" onclick="setFlexAlign('center')" type="button">
           center
          </button>
-         <button class="px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-xs font-semibold cursor-pointer" id="alignBtn-flex-end" onclick="setFlexAlign('flex-end')" type="button">
+         <button class="px-2.5 sm:px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-[11px] sm:text-xs font-semibold cursor-pointer" id="alignBtn-flex-end" onclick="setFlexAlign('flex-end')" type="button">
           end
          </button>
-         <input aria-label="Flex gap" class="w-16 cursor-pointer" id="sliderFlexGap" max="32" min="4" oninput="setFlexGap(this.value)" type="range" value="12"/>
+         <input aria-label="Flex gap" class="w-16 cursor-pointer" id="sliderFlexGap" max="28" min="4" oninput="setFlexGap(this.value)" type="range" value="12"/>
         </div>
        </div>
        <!-- Live Flex Container -->
-       <div class="min-h-[124px] rounded-2xl bg-white border border-dashed border-periwinkle-300 p-4 flex transition-all duration-200" id="flexStage" style="justify-content: space-around; align-items: flex-start; gap: 12px;">
-        <div class="w-12 h-11 rounded-xl bg-periwinkle-400 text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
+       <div class="min-h-[118px] sm:min-h-[124px] rounded-2xl bg-white border border-dashed border-periwinkle-300 p-3 sm:p-4 flex overflow-x-auto transition-all duration-200" id="flexStage" style="justify-content: space-around; align-items: flex-start; gap: 12px;">
+        <div class="w-11 h-10 sm:w-12 sm:h-11 rounded-xl bg-periwinkle-400 text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
          01
         </div>
-        <div class="w-12 h-11 rounded-xl bg-periwinkle-purple text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
+        <div class="w-11 h-10 sm:w-12 sm:h-11 rounded-xl bg-periwinkle-purple text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
          02
         </div>
-        <div class="w-12 h-11 rounded-xl bg-sky-400 text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
+        <div class="w-11 h-10 sm:w-12 sm:h-11 rounded-xl bg-sky-400 text-white font-mono text-xs font-bold flex items-center justify-center shadow-xs shrink-0">
          03
         </div>
        </div>
       </div>
      </div>
      <!-- Live Flexbox CSS Code -->
-     <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 relative">
-      <button class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer" onclick="copySnippet('flexCodeText', 'Copied .flex-toolbar CSS!')" type="button">
+     <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-3.5 sm:p-4 relative">
+      <button class="absolute top-3 right-3 px-2.5 sm:px-3 py-1 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer" onclick="copySnippet('flexCodeText', 'Copied .flex-toolbar CSS!')" type="button">
        <i class="fa-regular fa-copy text-periwinkle-600">
        </i>
        <span>
@@ -1553,294 +1519,302 @@
 }</pre>
      </div>
     </section>
-   </div>
-   <!-- 4. Keyframes & Transitions -->
-   <section class="css-section p-6 sm:p-7 flex flex-col justify-between space-y-5" id="lab-keyframes">
-    <div class="space-y-5">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-       <div class="w-10 h-10 rounded-2xl bg-periwinkle-lavender text-periwinkle-purple flex items-center justify-center text-base shrink-0">
-        <i class="fa-solid fa-wand-magic-sparkles">
-        </i>
+
+    <!-- 4. Keyframes & Transitions -->
+    <section class="css-section p-5 sm:p-7 flex flex-col justify-between space-y-5 mb-0" id="lab-keyframes">
+     <div class="space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-periwinkle-lavender text-periwinkle-purple flex items-center justify-center text-base shrink-0">
+         <i class="fa-solid fa-wand-magic-sparkles">
+         </i>
+        </div>
+        <div>
+         <h2 class="font-display text-lg sm:text-xl font-extrabold text-periwinkle-600">
+          4. Keyframes &amp; Transitions
+         </h2>
+         <p class="text-xs text-slate-500">
+          Pulse, Float &amp; Swirl Glow motion studio
+         </p>
+        </div>
        </div>
-       <div>
-        <h2 class="font-display text-lg sm:text-xl font-extrabold text-periwinkle-600">
-         4. Keyframes &amp; Transitions
-        </h2>
-        <p class="text-xs text-slate-500">
-         Pulse, Float &amp; Swirl Glow motion studio
-        </p>
+       <button class="px-3.5 py-1.5 rounded-xl bg-periwinkle-50 hover:bg-periwinkle-100 border border-periwinkle-200 text-periwinkle-600 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer" onclick="openLabDiagram('keyframes')" type="button">
+        <i class="fa-solid fa-expand text-[11px]">
+        </i>
+        <span>
+         Diagram
+        </span>
+       </button>
+      </div>
+      <div class="rounded-3xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+       <div class="space-y-3 flex-grow w-full">
+        <div class="flex flex-wrap gap-2">
+         <button class="px-3.5 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy hover:border-periwinkle-400 text-xs font-semibold transition-all cursor-pointer" id="presetBtn-pulse" onclick="setMotionPreset('pulse')" type="button">
+          Pulse
+         </button>
+         <button class="px-3.5 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy hover:border-periwinkle-400 text-xs font-semibold transition-all cursor-pointer" id="presetBtn-float" onclick="setMotionPreset('float')" type="button">
+          Float
+         </button>
+         <button class="px-3.5 py-1.5 rounded-xl bg-periwinkle-600 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer" id="presetBtn-swirl" onclick="setMotionPreset('swirl')" type="button">
+          Swirl Glow
+         </button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+         <select aria-label="Easing curve" class="px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy font-mono text-xs font-medium focus:outline-none focus:border-periwinkle-500 cursor-pointer max-w-full" id="motionEasingSelect" onchange="updateMotionLab()">
+          <option selected="" value="cubic-bezier(0.34, 1.56, 0.64, 1)">
+           spring-bounce
+          </option>
+          <option value="ease-in-out">
+           ease-in-out
+          </option>
+          <option value="cubic-bezier(0.22, 1, 0.36, 1)">
+           smooth-out
+          </option>
+         </select>
+         <select aria-label="Animation duration" class="px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy font-mono text-xs font-medium focus:outline-none focus:border-periwinkle-500 cursor-pointer" id="motionDurationSelect" onchange="updateMotionLab()">
+          <option selected="" value="4s">
+           4.0s (Smooth)
+          </option>
+          <option value="2.2s">
+           2.2s (Brisk)
+          </option>
+          <option value="6s">
+           6.0s (Gentle)
+          </option>
+         </select>
+        </div>
+       </div>
+       <!-- Animated Box Preview -->
+       <div class="w-full sm:w-28 h-24 sm:h-28 rounded-2xl bg-white border border-periwinkle-200/90 flex items-center justify-center shrink-0">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-periwinkle-400 to-periwinkle-600 anim-swirl" id="motionPreviewBox" style="animation-duration: 4s; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
+        </div>
        </div>
       </div>
-      <button class="px-3.5 py-1.5 rounded-xl bg-periwinkle-50 hover:bg-periwinkle-100 border border-periwinkle-200 text-periwinkle-600 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer" onclick="openLabDiagram('keyframes')" type="button">
-       <i class="fa-solid fa-expand text-[11px]">
+     </div>
+     <!-- Live Keyframes CSS & Progress Track -->
+     <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-3.5 sm:p-4 space-y-3 relative">
+      <button class="absolute top-3 right-3 px-2.5 sm:px-3 py-1 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer" onclick="copySnippet('motionCodeText', 'Copied .badge-motion CSS!')" type="button">
+       <i class="fa-regular fa-copy text-periwinkle-600">
        </i>
        <span>
-        Diagram
+        Copy
        </span>
       </button>
-     </div>
-     <div class="rounded-3xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="space-y-3 flex-grow w-full">
-       <div class="flex flex-wrap gap-2">
-        <button class="px-3.5 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy hover:border-periwinkle-400 text-xs font-semibold transition-all cursor-pointer" id="presetBtn-pulse" onclick="setMotionPreset('pulse')" type="button">
-         Pulse
-        </button>
-        <button class="px-3.5 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy hover:border-periwinkle-400 text-xs font-semibold transition-all cursor-pointer" id="presetBtn-float" onclick="setMotionPreset('float')" type="button">
-         Float
-        </button>
-        <button class="px-3.5 py-1.5 rounded-xl bg-periwinkle-600 text-white text-xs font-semibold shadow-xs transition-all cursor-pointer" id="presetBtn-swirl" onclick="setMotionPreset('swirl')" type="button">
-         Swirl Glow
-        </button>
-       </div>
-       <div class="flex flex-wrap gap-2">
-        <select aria-label="Easing curve" class="px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy font-mono text-xs font-medium focus:outline-none focus:border-periwinkle-500 cursor-pointer" id="motionEasingSelect" onchange="updateMotionLab()">
-         <option selected="" value="cubic-bezier(0.34, 1.56, 0.64, 1)">
-          spring-bounce
-         </option>
-         <option value="ease-in-out">
-          ease-in-out
-         </option>
-         <option value="cubic-bezier(0.22, 1, 0.36, 1)">
-          smooth-out
-         </option>
-        </select>
-        <select aria-label="Animation duration" class="px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-periwinkle-navy font-mono text-xs font-medium focus:outline-none focus:border-periwinkle-500 cursor-pointer" id="motionDurationSelect" onchange="updateMotionLab()">
-         <option selected="" value="4s">
-          4.0s (Smooth)
-         </option>
-         <option value="2.2s">
-          2.2s (Brisk)
-         </option>
-         <option value="6s">
-          6.0s (Gentle)
-         </option>
-        </select>
-       </div>
-      </div>
-      <!-- Animated Box Preview -->
-      <div class="w-28 h-28 rounded-2xl bg-white border border-periwinkle-200/90 flex items-center justify-center shrink-0">
-       <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-periwinkle-400 to-periwinkle-600 anim-swirl" id="motionPreviewBox" style="animation-duration: 4s; animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);">
-       </div>
-      </div>
-     </div>
-    </div>
-    <!-- Live Keyframes CSS & Progress Track -->
-    <div class="rounded-2xl bg-periwinkle-50/75 border border-periwinkle-200/90 p-4 space-y-3 relative">
-     <button class="absolute top-3 right-3 px-3 py-1 rounded-xl bg-white hover:bg-periwinkle-50 border border-periwinkle-200 text-periwinkle-navy text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer" onclick="copySnippet('motionCodeText', 'Copied .badge-motion CSS!')" type="button">
-      <i class="fa-regular fa-copy text-periwinkle-600">
-      </i>
-      <span>
-       Copy
-      </span>
-     </button>
-     <pre class="font-mono text-xs text-periwinkle-navy leading-relaxed pr-16 overflow-x-auto whitespace-nowrap" id="motionCodeText"><span class="text-periwinkle-600 font-semibold">.badge-motion</span> {
+      <pre class="font-mono text-xs text-periwinkle-navy leading-relaxed pr-16 overflow-x-auto" id="motionCodeText"><span class="text-periwinkle-600 font-semibold">.badge-motion</span> {
   <span class="text-slate-600">animation</span>: <span class="text-periwinkle-purple font-semibold" id="codeMotionName">swirlGlow</span> <span class="text-periwinkle-600 font-semibold" id="codeMotionDur">4s</span> <span class="text-sky-600 font-semibold" id="codeMotionEase">cubic-bezier(0.34, 1.56, 0.64, 1)</span> infinite;
 }</pre>
-     <div class="w-full h-2.5 rounded-full bg-periwinkle-200/70 overflow-hidden">
-      <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-periwinkle-400 to-periwinkle-purple">
-      </div>
-     </div>
-    </div>
-    <!-- Three Types of CSS -->
-    <section class="css-section p-6 sm:p-9 space-y-5">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
-       Three Types of CSS
-      </h2>
-      <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold">
-       Implementation Methods
-      </span>
-     </div>
-     <div class="css-types grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="css-card">
-       <div class="space-y-2">
-        <h3 class="font-display text-lg font-bold text-periwinkle-navy">
-         1. Inline CSS
-        </h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-         CSS written directly inside an HTML element.
-        </p>
+      <div class="w-full h-2.5 rounded-full bg-periwinkle-200/70 overflow-hidden">
+       <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-periwinkle-400 to-periwinkle-purple">
        </div>
-       <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-purple overflow-x-auto">
-        &lt;p style="color: blue;"&gt; Hello! &lt;/p&gt;
-       </code>
-      </div>
-      <div class="css-card">
-       <div class="space-y-2">
-        <h3 class="font-display text-lg font-bold text-periwinkle-navy">
-         2. Internal CSS
-        </h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-         CSS written inside a style element in the HTML file.
-        </p>
-       </div>
-       <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-600 overflow-x-auto">
-        p { color: blue; }
-       </code>
-      </div>
-      <div class="css-card">
-       <div class="space-y-2">
-        <h3 class="font-display text-lg font-bold text-periwinkle-navy">
-         3. External CSS
-        </h3>
-        <p class="text-sm text-slate-600 leading-relaxed">
-         CSS written in a separate .css file.
-        </p>
-       </div>
-       <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-purple overflow-x-auto">
-        p { color: blue; }
-       </code>
       </div>
      </div>
     </section>
-    <!-- Understanding CSS Syntax -->
-    <section class="css-section p-6 sm:p-9 space-y-4">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
-       Understanding CSS Syntax
-      </h2>
-      <span class="px-3 py-1 rounded-full bg-periwinkle-lavender text-periwinkle-purple text-xs font-semibold">
-       Rule Anatomy
-      </span>
+   </div>
+
+   <!-- Three Types of CSS -->
+   <section class="css-section p-5 sm:p-9 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
+      Three Types of CSS
+     </h2>
+     <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold">
+      Implementation Methods
+     </span>
+    </div>
+    <div class="css-types grid grid-cols-1 md:grid-cols-3 gap-5">
+     <div class="css-card">
+      <div class="space-y-2">
+       <h3 class="font-display text-lg font-bold text-periwinkle-navy">
+        1. Inline CSS
+       </h3>
+       <p class="text-sm text-slate-600 leading-relaxed">
+        CSS written directly inside an HTML element.
+       </p>
+      </div>
+      <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-purple overflow-x-auto">
+       &lt;p style="color: blue;"&gt; Hello! &lt;/p&gt;
+      </code>
      </div>
-     <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-      CSS uses selectors, properties and values to style HTML elements.
-     </p>
-     <pre class="rounded-2xl bg-periwinkle-50/90 border border-periwinkle-200 p-4 font-mono text-xs sm:text-sm text-periwinkle-navy overflow-x-auto"><code><span class="text-periwinkle-600 font-semibold">h1</span> {
+     <div class="css-card">
+      <div class="space-y-2">
+       <h3 class="font-display text-lg font-bold text-periwinkle-navy">
+        2. Internal CSS
+       </h3>
+       <p class="text-sm text-slate-600 leading-relaxed">
+        CSS written inside a style element in the HTML file.
+       </p>
+      </div>
+      <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-600 overflow-x-auto">
+       p { color: blue; }
+      </code>
+     </div>
+     <div class="css-card">
+      <div class="space-y-2">
+       <h3 class="font-display text-lg font-bold text-periwinkle-navy">
+        3. External CSS
+       </h3>
+       <p class="text-sm text-slate-600 leading-relaxed">
+        CSS written in a separate .css file.
+       </p>
+      </div>
+      <code class="block rounded-xl bg-white border border-periwinkle-200 p-3 font-mono text-xs text-periwinkle-purple overflow-x-auto">
+       p { color: blue; }
+      </code>
+     </div>
+    </div>
+   </section>
+
+   <!-- Understanding CSS Syntax -->
+   <section class="css-section p-5 sm:p-9 space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
+      Understanding CSS Syntax
+     </h2>
+     <span class="px-3 py-1 rounded-full bg-periwinkle-lavender text-periwinkle-purple text-xs font-semibold">
+      Rule Anatomy
+     </span>
+    </div>
+    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+     CSS uses selectors, properties and values to style HTML elements.
+    </p>
+    <pre class="rounded-2xl bg-periwinkle-50/90 border border-periwinkle-200 p-4 font-mono text-xs sm:text-sm text-periwinkle-navy overflow-x-auto"><code><span class="text-periwinkle-600 font-semibold">h1</span> {
     <span class="text-slate-600">color</span>: <span class="text-periwinkle-purple font-semibold">purple</span>;
     <span class="text-slate-600">font-size</span>: <span class="text-periwinkle-600 font-semibold">30px</span>;
 }</code></pre>
-     <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-      <strong>
-       h1
-      </strong>
-      is the selector.
-      <strong>
-       color
-      </strong>
-      is a property.
-      <strong>
-       purple
-      </strong>
-      is a value.
-     </p>
-    </section>
-    <!-- Try CSS Yourself! -->
-    <section class="css-section p-6 sm:p-9 space-y-5" id="try-css-section">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
-       Try CSS Yourself!
-      </h2>
-      <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold" id="css-demo-status">
-       Default State
-      </span>
-     </div>
-     <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-      Click the button to see how CSS changes an element's appearance.
-     </p>
-     <div class="flex flex-wrap items-center gap-5 pt-1">
-      <div id="css-demo-box">
-       Hello, CSS!
-      </div>
-      <button class="px-6 py-3 rounded-full bg-gradient-to-r from-periwinkle-600 to-periwinkle-purple hover:from-periwinkle-700 hover:to-purple-700 text-white font-semibold text-sm shadow-md shadow-periwinkle-500/25 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer" id="css-demo-button" onclick="toggleCssDemoBox()" type="button">
-       Apply CSS
-      </button>
-     </div>
-    </section>
-    <!-- Watch and Learn -->
-    <section class="css-section p-6 sm:p-9 space-y-5" id="watch">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
-       Watch and Learn
-      </h2>
-      <span class="px-3 py-1 rounded-full bg-periwinkle-lavender text-periwinkle-purple text-xs font-semibold" id="video-topic-badge">
-       CSS Crash Course
-      </span>
-     </div>
-     <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-      Watch these CSS tutorials to learn more. Use the arrows to switch between videos.
-     </p>
-     <div class="css-video-slider flex items-center gap-3 sm:gap-4">
-      <button aria-label="Previous video" class="css-video-prev w-11 h-11 shrink-0 rounded-full bg-periwinkle-50 hover:bg-periwinkle-600 border border-periwinkle-200 text-periwinkle-600 hover:text-white flex items-center justify-center font-bold shadow-xs transition-all cursor-pointer" onclick="changeVideoSlide(-1)" type="button">
-       ❮
-      </button>
-      <div class="css-video flex-grow rounded-2xl overflow-hidden border border-periwinkle-200 bg-periwinkle-50 shadow-inner aspect-video">
-       <iframe allowfullscreen="" class="w-full h-full" id="css-video-player" loading="lazy" src="https://www.youtube.com/embed/1PnVor36_40" title="CSS Tutorial Video 1">
-       </iframe>
-      </div>
-      <button aria-label="Next video" class="css-video-next w-11 h-11 shrink-0 rounded-full bg-periwinkle-50 hover:bg-periwinkle-600 border border-periwinkle-200 text-periwinkle-600 hover:text-white flex items-center justify-center font-bold shadow-xs transition-all cursor-pointer" onclick="changeVideoSlide(1)" type="button">
-       ❯
-      </button>
-     </div>
-     <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-      <div class="css-video-dots flex items-center gap-2.5">
-       <button aria-label="Video 1" class="css-video-dot active w-3.5 h-3.5 rounded-full bg-periwinkle-600 ring-4 ring-periwinkle-200 transition-all cursor-pointer" onclick="setVideoSlide(0)" type="button">
-       </button>
-       <button aria-label="Video 2" class="css-video-dot w-3.5 h-3.5 rounded-full bg-periwinkle-200 hover:bg-periwinkle-400 transition-all cursor-pointer" onclick="setVideoSlide(1)" type="button">
-       </button>
-       <button aria-label="Video 3" class="css-video-dot w-3.5 h-3.5 rounded-full bg-periwinkle-200 hover:bg-periwinkle-400 transition-all cursor-pointer" onclick="setVideoSlide(2)" type="button">
-       </button>
-      </div>
-      <p aria-live="polite" class="text-xs sm:text-sm font-mono font-semibold text-periwinkle-navy" id="css-video-count">
-       Video 1 of 3
-      </p>
-     </div>
-    </section>
-    <!-- CSS Visual Examples -->
-    <section class="css-section p-6 sm:p-9 space-y-5">
-     <div class="flex flex-wrap items-center justify-between gap-2">
-      <h2 class="font-display text-2xl sm:text-[26px] font-bold text-periwinkle-600">
-       CSS Visual Examples
-      </h2>
-      <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold">
-       Click to Enlarge
-      </span>
-     </div>
-     <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
-      Click the images to view them in a larger size.
-     </p>
-     <div class="css-images grid grid-cols-1 md:grid-cols-2 gap-5">
-      <div class="group rounded-2xl border border-periwinkle-200 bg-periwinkle-50/70 p-3 hover:border-periwinkle-500 hover:shadow-md transition-all cursor-pointer" onclick="openVisualExample('example1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualExample('example1');}" role="button" tabindex="0">
-       <img alt="CSS syntax example" class="css-clickable-image w-full h-48 object-cover rounded-xl" onerror="this.replaceWith(createVisualSvgNode('example1'))" src="assets/images/css/css-example1.png"/>
-       <div class="mt-2.5 flex items-center justify-between px-1 text-xs">
-        <span class="font-semibold text-periwinkle-navy">
-         CSS Syntax &amp; Selectors
-        </span>
-        <span class="text-periwinkle-purple font-medium group-hover:underline">
-         Inspect
-         <i class="fa-solid fa-up-right-from-square ml-0.5">
-         </i>
-        </span>
-       </div>
-      </div>
-      <div class="group rounded-2xl border border-periwinkle-200 bg-periwinkle-50/70 p-3 hover:border-periwinkle-500 hover:shadow-md transition-all cursor-pointer" onclick="openVisualExample('example2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualExample('example2');}" role="button" tabindex="0">
-       <img alt="CSS styling example" class="css-clickable-image w-full h-48 object-cover rounded-xl" onerror="this.replaceWith(createVisualSvgNode('example2'))" src="assets/images/css/css-example2.png"/>
-       <div class="mt-2.5 flex items-center justify-between px-1 text-xs">
-        <span class="font-semibold text-periwinkle-navy">
-         Box Model &amp; Periwinkle Styling
-        </span>
-        <span class="text-periwinkle-purple font-medium group-hover:underline">
-         Inspect
-         <i class="fa-solid fa-up-right-from-square ml-0.5">
-         </i>
-        </span>
-       </div>
-      </div>
-     </div>
-    </section>
+    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+     <strong>
+      h1
+     </strong>
+     is the selector.
+     <strong>
+      color
+     </strong>
+     is a property.
+     <strong>
+      purple
+     </strong>
+     is a value.
+    </p>
    </section>
-   <!-- CSS Quiz Call to Action (separate section below the course box) -->
-   <div class="quiz-cta" id="css-quiz-cta">
-     <div>
-      <h2>Ready to Test Your CSS Skills?</h2>
-      <p>Take the 10-question TriWeb CSS Quiz to check your understanding of CSS fundamentals, selectors, colours, typography, the box model, layouts and styling techniques.</p>
-     </div>
-     <a href="cssquiz.html" class="btn btn-white">Start the CSS Quiz →</a>
+
+   <!-- Try CSS Yourself! -->
+   <section class="css-section p-5 sm:p-9 space-y-5" id="try-css-section">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
+      Try CSS Yourself!
+     </h2>
+     <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold" id="css-demo-status">
+      Default State
+     </span>
     </div>
+    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+     Click the button to see how CSS changes an element's appearance.
+    </p>
+    <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 sm:gap-5 pt-1">
+     <div id="css-demo-box">
+      Hello, CSS!
+     </div>
+     <button class="px-6 py-3 rounded-full bg-gradient-to-r from-periwinkle-600 to-periwinkle-purple hover:from-periwinkle-700 hover:to-purple-700 text-white font-semibold text-sm shadow-md shadow-periwinkle-500/25 hover:scale-[1.03] active:scale-95 transition-all cursor-pointer" id="css-demo-button" onclick="toggleCssDemoBox()" type="button">
+      Apply CSS
+     </button>
+    </div>
+   </section>
+
+   <!-- Watch and Learn -->
+   <section class="css-section p-5 sm:p-9 space-y-5" id="watch">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
+      Watch and Learn
+     </h2>
+     <span class="px-3 py-1 rounded-full bg-periwinkle-lavender text-periwinkle-purple text-xs font-semibold" id="video-topic-badge">
+      CSS Crash Course
+     </span>
+    </div>
+    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+     Watch these CSS tutorials to learn more. Use the arrows to switch between videos.
+    </p>
+    <div class="css-video-slider flex items-center gap-2 sm:gap-4">
+     <button aria-label="Previous video" class="css-video-prev w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full bg-periwinkle-50 hover:bg-periwinkle-600 border border-periwinkle-200 text-periwinkle-600 hover:text-white flex items-center justify-center font-bold shadow-xs transition-all cursor-pointer" onclick="changeVideoSlide(-1)" type="button">
+      ❮
+     </button>
+     <div class="css-video flex-grow rounded-2xl overflow-hidden border border-periwinkle-200 bg-periwinkle-50 shadow-inner aspect-video">
+      <iframe allowfullscreen="" class="w-full h-full" id="css-video-player" loading="lazy" src="https://www.youtube.com/embed/1PnVor36_40" title="CSS Tutorial Video 1">
+      </iframe>
+     </div>
+     <button aria-label="Next video" class="css-video-next w-9 h-9 sm:w-11 sm:h-11 shrink-0 rounded-full bg-periwinkle-50 hover:bg-periwinkle-600 border border-periwinkle-200 text-periwinkle-600 hover:text-white flex items-center justify-center font-bold shadow-xs transition-all cursor-pointer" onclick="changeVideoSlide(1)" type="button">
+      ❯
+     </button>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+     <div class="css-video-dots flex items-center gap-2.5">
+      <button aria-label="Video 1" class="css-video-dot active w-3.5 h-3.5 rounded-full bg-periwinkle-600 ring-4 ring-periwinkle-200 transition-all cursor-pointer" onclick="setVideoSlide(0)" type="button">
+      </button>
+      <button aria-label="Video 2" class="css-video-dot w-3.5 h-3.5 rounded-full bg-periwinkle-200 hover:bg-periwinkle-400 transition-all cursor-pointer" onclick="setVideoSlide(1)" type="button">
+      </button>
+      <button aria-label="Video 3" class="css-video-dot w-3.5 h-3.5 rounded-full bg-periwinkle-200 hover:bg-periwinkle-400 transition-all cursor-pointer" onclick="setVideoSlide(2)" type="button">
+      </button>
+     </div>
+     <p aria-live="polite" class="text-xs sm:text-sm font-mono font-semibold text-periwinkle-navy m-0" id="css-video-count">
+      Video 1 of 3
+     </p>
+    </div>
+   </section>
+
+   <!-- CSS Visual Examples -->
+   <section class="css-section p-5 sm:p-9 space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+     <h2 class="font-display text-xl sm:text-[26px] font-bold text-periwinkle-600">
+      CSS Visual Examples
+     </h2>
+     <span class="px-3 py-1 rounded-full bg-periwinkle-100 text-periwinkle-600 text-xs font-semibold">
+      Click to Enlarge
+     </span>
+    </div>
+    <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+     Click the images to view them in a larger size.
+    </p>
+    <div class="css-images grid grid-cols-1 md:grid-cols-2 gap-5">
+     <div class="group rounded-2xl border border-periwinkle-200 bg-periwinkle-50/70 p-3 hover:border-periwinkle-500 hover:shadow-md transition-all cursor-pointer" onclick="openVisualExample('example1')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualExample('example1');}" role="button" tabindex="0">
+      <img alt="CSS syntax example" class="css-clickable-image w-full h-48 object-cover rounded-xl" onerror="this.replaceWith(createVisualSvgNode('example1'))" src="assets/images/css/css-example1.png"/>
+      <div class="mt-2.5 flex items-center justify-between px-1 text-xs">
+       <span class="font-semibold text-periwinkle-navy">
+        CSS Syntax &amp; Selectors
+       </span>
+       <span class="text-periwinkle-purple font-medium group-hover:underline">
+        Inspect
+        <i class="fa-solid fa-up-right-from-square ml-0.5">
+        </i>
+       </span>
+      </div>
+     </div>
+     <div class="group rounded-2xl border border-periwinkle-200 bg-periwinkle-50/70 p-3 hover:border-periwinkle-500 hover:shadow-md transition-all cursor-pointer" onclick="openVisualExample('example2')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openVisualExample('example2');}" role="button" tabindex="0">
+      <img alt="CSS styling example" class="css-clickable-image w-full h-48 object-cover rounded-xl" onerror="this.replaceWith(createVisualSvgNode('example2'))" src="assets/images/css/css-example2.png"/>
+      <div class="mt-2.5 flex items-center justify-between px-1 text-xs">
+       <span class="font-semibold text-periwinkle-navy">
+        Box Model &amp; Periwinkle Styling
+       </span>
+       <span class="text-periwinkle-purple font-medium group-hover:underline">
+        Inspect
+        <i class="fa-solid fa-up-right-from-square ml-0.5">
+        </i>
+       </span>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- CSS Quiz Call to Action -->
+   <div class="quiz-cta" id="css-quiz-cta">
+    <div>
+     <h2>Ready to Test Your CSS Skills?</h2>
+     <p>Take the 10-question TriWeb CSS Quiz to check your understanding of CSS fundamentals, selectors, colours, typography, the box model, layouts and styling techniques.</p>
+    </div>
+    <a href="cssquiz.html" class="btn btn-white">Start the CSS Quiz →</a>
+   </div>
   </main>
+
   <div aria-labelledby="lightbox-title" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-periwinkle-navy/35 backdrop-blur-sm transition-opacity duration-300" id="diagramLightbox" onclick="closeLightboxOnBackdrop(event)" role="dialog">
-   <div class="bg-white max-w-2xl w-full rounded-[28px] p-6 sm:p-8 relative border-2 border-periwinkle-200 shadow-2xl animate-[fadeSlideUp_0.25s_ease]">
+   <div class="bg-white max-w-2xl w-full rounded-[28px] p-5 sm:p-8 relative border-2 border-periwinkle-200 shadow-2xl animate-[fadeSlideUp_0.25s_ease] max-h-[90vh] overflow-y-auto">
     <button aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-periwinkle-100 hover:bg-periwinkle-600 text-periwinkle-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer" onclick="closeLightbox()" type="button">
      <i class="fa-solid fa-xmark">
      </i>
@@ -1851,17 +1825,17 @@
       </i>
       CSS Visual Inspector
      </div>
-     <h3 class="font-display text-2xl font-bold text-periwinkle-600" id="lightbox-title">
+     <h3 class="font-display text-xl sm:text-2xl font-bold text-periwinkle-600" id="lightbox-title">
       Visual Example
      </h3>
-     <div class="rounded-2xl bg-periwinkle-50/70 border border-periwinkle-200 p-5 flex items-center justify-center min-h-[220px]" id="lightbox-diagram">
+     <div class="rounded-2xl bg-periwinkle-50/70 border border-periwinkle-200 p-4 sm:p-5 flex items-center justify-center min-h-[180px] sm:min-h-[220px]" id="lightbox-diagram">
      </div>
      <p class="text-sm text-slate-600 leading-relaxed" id="lightbox-caption">
      </p>
     </div>
    </div>
   </div>
-  <div class="fixed bottom-5 right-5 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-full bg-periwinkle-navy text-white text-xs font-semibold shadow-xl flex items-center gap-2" id="appToast">
+  <div class="fixed bottom-5 right-5 left-5 sm:left-auto z-50 translate-y-24 opacity-0 pointer-events-none transition-all duration-300 px-4 py-2.5 rounded-full bg-periwinkle-navy text-white text-xs font-semibold shadow-xl flex items-center justify-center sm:justify-start gap-2" id="appToast">
    <i class="fa-solid fa-check-circle text-periwinkle-400">
    </i>
    <span id="appToastMsg">
@@ -1952,9 +1926,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
 /* CSS tutorial and quiz interactions */
 
-        /* --------------------------------------------------------------------------
-           1. AURA MESH TOGGLE & MULTI-VIEW SWITCHER
-           -------------------------------------------------------------------------- */
         let isMeshAnimated = true;
 
         function toggleAmbientMesh() {
@@ -1981,9 +1952,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Let the browser follow the link to the other TriWeb page.
         }
 
-        /* --------------------------------------------------------------------------
-           2. "TRY CSS YOURSELF!" INTERACTIVE BOX (#css-demo-box & #css-demo-button)
-           -------------------------------------------------------------------------- */
+        /* "TRY CSS YOURSELF!" INTERACTIVE BOX */
         function toggleCssDemoBox() {
             const box = document.getElementById('css-demo-box');
             const btn = document.getElementById('css-demo-button');
@@ -2003,9 +1972,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         }
 
-        /* --------------------------------------------------------------------------
-           3. VIDEO SLIDER (#css-video-player, .css-video-dot, #css-video-count)
-           -------------------------------------------------------------------------- */
+        /* VIDEO SLIDER */
         const cssVideoSlides = [
             {
                 src: 'https://www.youtube.com/embed/1PnVor36_40',
@@ -2051,9 +2018,7 @@ document.addEventListener('DOMContentLoaded', function () {
             setVideoSlide(currentVideoIndex + delta);
         }
 
-        /* --------------------------------------------------------------------------
-           4. VISUAL EXAMPLES & LIGHTBOX INSPECTOR (lightbox.js)
-           -------------------------------------------------------------------------- */
+        /* VISUAL EXAMPLES & LIGHTBOX INSPECTOR */
         const visualExamples = {
             example1: {
                 title: 'CSS Syntax & Selectors Example',
@@ -2131,9 +2096,7 @@ document.addEventListener('DOMContentLoaded', function () {
             openVisualExample(labKey);
         }
 
-        /* --------------------------------------------------------------------------
-           4B. INTERACTIVE LABS (Enhanced Card Accent, Box Model, Flexbox & Motion)
-           -------------------------------------------------------------------------- */
+        /* INTERACTIVE LABS */
         let enhancedAccentAlt = false;
 
         function toggleEnhancedAccent() {
@@ -2143,12 +2106,12 @@ document.addEventListener('DOMContentLoaded', function () {
             const btn = document.getElementById('styledPillBtn');
 
             if (enhancedAccentAlt) {
-                card.className = 'example-card styled-card p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-lavender via-purple-50 to-periwinkle-100 border border-purple-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300';
+                card.className = 'example-card styled-card p-5 sm:p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-lavender via-purple-50 to-periwinkle-100 border border-purple-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300';
                 badge.className = 'px-3 py-1 rounded-full bg-white text-periwinkle-purple font-semibold text-xs shadow-2xs';
                 btn.className = 'px-5 py-2.5 rounded-full bg-periwinkle-purple hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-purple-500/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer';
                 showToast('Switched accent to soft lavender!');
             } else {
-                card.className = 'example-card styled-card p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-100 via-periwinkle-50 to-periwinkle-lavender/80 border border-periwinkle-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300';
+                card.className = 'example-card styled-card p-5 sm:p-6 rounded-[24px] bg-gradient-to-br from-periwinkle-100 via-periwinkle-50 to-periwinkle-lavender/80 border border-periwinkle-200 shadow-sm flex flex-col justify-between space-y-4 transition-all duration-300';
                 badge.className = 'px-3 py-1 rounded-full bg-white text-periwinkle-600 font-semibold text-xs shadow-2xs';
                 btn.className = 'px-5 py-2.5 rounded-full bg-periwinkle-600 hover:bg-periwinkle-700 text-white font-semibold text-xs sm:text-sm shadow-md shadow-periwinkle-600/25 transition-all hover:scale-[1.02] active:scale-95 cursor-pointer';
                 showToast('Switched accent to periwinkle blue!');
@@ -2182,8 +2145,8 @@ document.addEventListener('DOMContentLoaded', function () {
             document.querySelectorAll('.flex-justify-btn').forEach(btn => {
                 const active = btn.getAttribute('data-justify') === val;
                 btn.className = active
-                    ? 'flex-justify-btn px-3 py-1.5 rounded-xl bg-periwinkle-600 text-white font-mono text-xs font-semibold shadow-xs transition-all cursor-pointer'
-                    : 'flex-justify-btn px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-xs font-semibold transition-all cursor-pointer';
+                    ? 'flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-periwinkle-600 text-white font-mono text-[11px] sm:text-xs font-semibold shadow-xs transition-all cursor-pointer'
+                    : 'flex-justify-btn px-2.5 sm:px-3 py-1.5 rounded-xl bg-white border border-periwinkle-200 text-slate-600 hover:border-periwinkle-400 font-mono text-[11px] sm:text-xs font-semibold transition-all cursor-pointer';
             });
             applyFlexState();
         }
@@ -2198,8 +2161,8 @@ document.addEventListener('DOMContentLoaded', function () {
             Object.entries(map).forEach(([alignKey, id]) => {
                 const btn = document.getElementById(id);
                 btn.className = alignKey === val
-                    ? 'px-3 py-1 rounded-xl bg-periwinkle-lavender text-periwinkle-purple font-mono text-xs font-bold cursor-pointer'
-                    : 'px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-xs font-semibold cursor-pointer';
+                    ? 'px-2.5 sm:px-3 py-1 rounded-xl bg-periwinkle-lavender text-periwinkle-purple font-mono text-[11px] sm:text-xs font-bold cursor-pointer'
+                    : 'px-2.5 sm:px-3 py-1 rounded-xl bg-white border border-periwinkle-200 text-slate-600 font-mono text-[11px] sm:text-xs font-semibold cursor-pointer';
             });
             applyFlexState();
         }
@@ -2277,19 +2240,16 @@ document.addEventListener('DOMContentLoaded', function () {
             document.body.removeChild(temp);
         }
 
-        /* --------------------------------------------------------------------------
-           5. TOAST & CELEBRATION CONFETTI
-           -------------------------------------------------------------------------- */
+        /* TOAST */
         function showToast(msg) {
             const toast = document.getElementById('appToast');
             document.getElementById('appToastMsg').textContent = msg;
-            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.remove('translate-y-24', 'opacity-0');
             setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
+                toast.classList.add('translate-y-24', 'opacity-0');
             }, 2200);
         }
 
-    
 /* Visual examples */
 function createVisualSvgNode(key) {
     const wrapper = document.createElement('div');
