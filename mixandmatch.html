@@ -2225,9 +2225,24 @@ let progress = loadProgress();
 
 function saveProgress() {
 
+    // Keep the full arcade progress for MixNMatch itself.
     localStorage.setItem(
         STORAGE_KEY,
         JSON.stringify(progress)
+    );
+
+    // Sync the cumulative MixNMatch results with the Dashboard.
+    localStorage.setItem(
+        "triweb_mixandmatch",
+        JSON.stringify({
+            answered: progress.answered || 0,
+            correct: progress.correct || 0
+        })
+    );
+
+    localStorage.setItem(
+        "triweb_mix_completed",
+        String(progress.completed || 0)
     );
 
     renderStats();

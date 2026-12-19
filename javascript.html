@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Triweb — Beginner JavaScript Interactive Tutor</title>
+  <title>JavaScript Tutorial | TriWeb</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -906,6 +906,280 @@
         .stat-box strong { font-size: 1.35rem; }
         .stat-box span { font-size: 0.72rem; }
     }
+
+
+/* =====================================================
+   RESPONSIVE LAYOUT SAFEGUARDS — LESSONS, VIDEO & SANDBOX
+===================================================== */
+
+/* Prevent grid/flex children from forcing their parent wider than the viewport. */
+.container,
+.container *,
+.hero-inner,
+.hero-inner *,
+.lessons-grid,
+.lessons-grid *,
+.video-grid,
+.video-grid *,
+.sandbox-grid,
+.sandbox-grid * {
+    min-width: 0;
+}
+
+.container {
+    width: 100%;
+}
+
+.lessons-grid,
+.video-grid,
+.sandbox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lesson-card,
+.video-section,
+.sandbox-section,
+.intro-card,
+.quiz-cta,
+.video-notes,
+.sandbox-editor,
+.sandbox-console {
+    max-width: 100%;
+}
+
+.code-snippet,
+.sandbox-console,
+.demo-output {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+.code-snippet {
+    max-width: 100%;
+    white-space: pre;
+}
+
+.demo-row {
+    min-width: 0;
+}
+
+.demo-input {
+    max-width: 100%;
+}
+
+.chapter-list li {
+    min-width: 0;
+    gap: 10px;
+}
+
+.chapter-list li > span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.chapter-time {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.sandbox-toolbar > div:first-child {
+    flex: 1 1 280px;
+    min-width: 0;
+}
+
+.preset-group {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .container {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .lessons-grid,
+    .video-grid,
+    .sandbox-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .lesson-card {
+        width: 100%;
+    }
+
+    .video-grid {
+        align-items: stretch;
+    }
+
+    .sandbox-toolbar {
+        align-items: flex-start;
+    }
+
+    .preset-group {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding-bottom: 36px;
+    }
+
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .hero {
+        padding: 30px 16px;
+        margin-bottom: 22px;
+    }
+
+    .hero-inner {
+        gap: 22px;
+    }
+
+    .hero-content {
+        flex-basis: 100%;
+    }
+
+    .hero-stats {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .stat-box {
+        padding: 13px 7px;
+    }
+
+    .stat-box strong {
+        font-size: clamp(1.1rem, 5vw, 1.4rem);
+    }
+
+    .stat-box span {
+        font-size: 0.7rem;
+        line-height: 1.3;
+    }
+
+    .intro-card,
+    .video-section,
+    .sandbox-section,
+    .lesson-card {
+        padding: 20px 16px;
+    }
+
+    .lesson-nav {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .lesson-nav-label {
+        flex: 0 0 100%;
+    }
+
+    .lesson-pill {
+        font-size: 0.8rem;
+        padding: 6px 11px;
+    }
+
+    .lesson-header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .lesson-card h2 {
+        font-size: 1.12rem;
+        overflow-wrap: anywhere;
+    }
+
+    .demo-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .demo-row .demo-input,
+    .demo-row .btn {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .card-footer {
+        flex-wrap: wrap;
+    }
+
+    .card-footer .btn {
+        max-width: 100%;
+    }
+
+    .chapter-list li {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .chapter-list li > span:first-child {
+        flex: 1 1 100%;
+    }
+
+    .chapter-time {
+        margin-left: auto;
+    }
+
+    .sandbox-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .preset-group {
+        display: flex;
+        width: 100%;
+    }
+
+    .preset-group .btn {
+        flex: 1 1 auto;
+    }
+
+    .sandbox-editor,
+    .sandbox-console {
+        min-height: 220px;
+        font-size: 0.82rem;
+    }
+
+    .sandbox-grid > div:first-child > div[style] {
+        flex-wrap: wrap;
+    }
+
+    .sandbox-grid > div:first-child > div[style] .btn {
+        flex: 1 1 130px;
+    }
+
+    .quiz-cta {
+        padding: 24px 18px;
+        align-items: stretch;
+    }
+
+    .quiz-cta .btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .hero-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hero-stats .stat-box:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .lesson-card,
+    .intro-card,
+    .video-section,
+    .sandbox-section {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+}
 
 </style>
   <link rel="preconnect" href="https://fonts.googleapis.com">
