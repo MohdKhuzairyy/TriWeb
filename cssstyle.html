@@ -892,7 +892,25 @@
             background: linear-gradient(180deg, #7aa7ff, #7c69ef);
         }
 
-@media(prefers-reduced-motion:reduce){.ambient-mesh-bg,.hero-periwinkle-banner,.anim-swirl,.anim-pulse,.anim-float,.anim-shimmer{animation:none!important;}}
+/* Keep the interactive Keyframes & Transitions lesson animated.
+   Reduced-motion preference still disables decorative page backgrounds. */
+@media (prefers-reduced-motion: reduce) {
+    .ambient-mesh-bg,
+    .hero-periwinkle-banner {
+        animation: none !important;
+    }
+}
+
+/* Reliable default timing for every motion preset, including laptop browsers. */
+.anim-pulse,
+.anim-float,
+.anim-shimmer,
+.anim-swirl {
+    animation-duration: 4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+}
 
 /* CSS lesson page hero: same dimensions and layout as javascript.html */
 .hero.css-hero {
@@ -1185,7 +1203,87 @@
         width: 100%;
     }
 }
-  </style>
+  
+/* Additional responsive safeguards for the CSS lesson labs */
+.css-tutorial,
+.css-tutorial * {
+    min-width: 0;
+}
+
+.css-tutorial img,
+.css-tutorial video,
+.css-tutorial iframe,
+.css-tutorial canvas,
+.css-tutorial svg {
+    max-width: 100%;
+}
+
+.css-tutorial pre,
+.css-tutorial code {
+    overflow-wrap: anywhere;
+}
+
+#lab-keyframes .flex,
+#lab-keyframes .rounded-3xl,
+#lab-keyframes .rounded-2xl {
+    min-width: 0;
+}
+
+#motionPreviewBox {
+    flex: 0 0 auto;
+    transform-origin: center;
+}
+
+@media (min-width: 769px) {
+    /* Keep the two lab panels balanced without allowing either to force overflow. */
+    #lab-flex,
+    #lab-keyframes {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+@media (max-width: 900px) {
+    .css-tutorial {
+        width: 100%;
+    }
+
+    .css-types,
+    .css-images {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .css-example,
+    .css-video-slider {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .css-types,
+    .css-images {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #lab-keyframes .rounded-3xl {
+        align-items: stretch;
+    }
+
+    #lab-keyframes .rounded-3xl > .w-full.sm\\:w-28 {
+        width: 100%;
+        min-height: 96px;
+    }
+
+    #motionPreviewBox {
+        margin: 12px auto;
+    }
+
+    .css-video-slider .css-video {
+        min-width: 0;
+    }
+}
+
+</style>
  </head>
  <body class="min-h-screen font-sans antialiased text-slate-700">
   <!-- TriWeb shared navigation — matched to javascript.html -->
@@ -2215,8 +2313,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 keyframeName = 'swirlGlow';
             }
 
-            box.style.animationDuration = duration;
-            box.style.animationTimingFunction = easing;
+            // Apply the complete animation directly to the preview element.
+            // This avoids desktop stylesheet/cascade differences preventing
+            // the selected keyframe preset from starting.
+            box.style.animation = `${keyframeName} ${duration} ${easing} infinite`;
+            box.style.animationPlayState = 'running';
 
             document.getElementById('codeMotionName').textContent = keyframeName;
             document.getElementById('codeMotionDur').textContent = duration;
