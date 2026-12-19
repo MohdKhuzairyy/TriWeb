@@ -1128,16 +1128,10 @@
         padding: 18px 16px;
     }
 
-    /* Box Model Lab mobile scaling so nested boxes never overflow */
+    /* Box Model Lab: keep the preview responsive without overriding slider values.
+       The sliders update these layers' inline padding, so avoid !important here. */
     #boxModelMarginLayer {
         max-width: 100%;
-        padding: 10px !important;
-    }
-    #boxModelBorderLayer {
-        padding: 8px !important;
-    }
-    #boxModelPaddingLayer {
-        padding: 14px !important;
     }
 
     /* Code blocks & Copy buttons on phones */
