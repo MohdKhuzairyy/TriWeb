@@ -1282,10 +1282,9 @@
           <p>
             Store data using <code>const</code> (for values that stay constant) and <code>let</code> (for values that change). Common types include strings, numbers, and booleans.
           </p>
-          <pre class="code-snippet">const course = "Triweb JS";
-let score = 10;
-score += 5;
-console.log(course, score); // "Triweb JS", 15</pre>
+          <pre class="code-snippet">const userName = "Aiman";
+const greeting = `Welcome, ${userName}!`;
+console.log(greeting); // Welcome, Aiman!</pre>
           <div class="demo-box">
             <div class="demo-row">
               <input type="text" id="l1-name" class="demo-input" value="Aiman" placeholder="Enter a name" />
@@ -1309,10 +1308,16 @@ console.log(course, score); // "Triweb JS", 15</pre>
           <p>
             Functions group reusable logic that runs whenever called—such as when a user clicks a button or submits a form.
           </p>
-          <pre class="code-snippet">function calculateTotal(price, qty) {
-  return price * qty;
+          <pre class="code-snippet">let clickCount = 0;
+
+function updateClicks(step) {
+  clickCount = step === 0 ? 0 : clickCount + step;
+  console.log("Button clicks:", clickCount);
 }
-console.log(calculateTotal(12, 3)); // 36</pre>
+
+updateClicks(1); // Button clicks: 1
+updateClicks(5); // Button clicks: 6
+updateClicks(0); // Button clicks: 0</pre>
           <div class="demo-box">
             <div class="demo-row">
               <button type="button" class="btn btn-primary" onclick="runLesson2(1)">+1 Click</button>
@@ -1337,11 +1342,12 @@ console.log(calculateTotal(12, 3)); // 36</pre>
           <p>
             Make decisions in your code by comparing values with <code>===</code>, <code>&gt;=</code>, and logical operators like <code>&amp;&amp;</code> and <code>||</code>.
           </p>
-          <pre class="code-snippet">const mark = 78;
-if (mark >= 80) {
-  console.log("Grade A");
-} else if (mark >= 50) {
-  console.log("Pass");
+          <pre class="code-snippet">const score = 75;
+
+if (score >= 80) {
+  console.log("Grade A (Excellent!)");
+} else if (score >= 50) {
+  console.log("Pass (Good job!)");
 } else {
   console.log("Try Again");
 }</pre>
@@ -1368,11 +1374,14 @@ if (mark >= 80) {
           <p>
             Repeat an action a specific number of times without copying and pasting code using a <code>for</code> loop.
           </p>
-          <pre class="code-snippet">let sum = 0;
-for (let i = 1; i <= 5; i++) {
-  sum += i;
+          <pre class="code-snippet">const count = 5;
+const multiples = [];
+
+for (let i = 1; i <= count; i++) {
+  multiples.push(i * 2);
 }
-console.log("Total:", sum); // 15</pre>
+
+console.log("Loop output:", multiples); // [2, 4, 6, 8, 10]</pre>
           <div class="demo-box">
             <div class="demo-row">
               <input type="number" id="l4-count" class="demo-input" value="5" min="1" max="12" />
@@ -1394,11 +1403,11 @@ console.log("Total:", sum); // 15</pre>
           </div>
           <h2>DOM Manipulation</h2>
           <p>
-            The Document Object Model (DOM) lets JavaScript read and update HTML elements, text, and CSS styles live on the page.
+            The Document Object Model (DOM) lets JavaScript select an HTML element and update its text or style. The example below uses the same output box as the live demo.
           </p>
-          <pre class="code-snippet">const box = document.querySelector("#banner");
-box.textContent = "Updated by JavaScript!";
-box.style.backgroundColor = "#dbeafe";</pre>
+          <pre class="code-snippet">const output = document.querySelector("#l5-out");
+output.textContent = "Theme: Sky Blue — Updated via DOM!";
+output.style.backgroundColor = "#dbeafe";</pre>
           <div class="demo-box">
             <div class="demo-row">
               <button type="button" class="btn btn-primary" onclick="runLesson5('#dbeafe', 'Theme: Sky Blue')">Sky Blue</button>
@@ -1423,10 +1432,13 @@ box.style.backgroundColor = "#dbeafe";</pre>
           <p>
             Arrays hold ordered lists of items. Use <code>.push()</code> to add items, <code>.length</code> to count them, and <code>.filter()</code> or <code>.map()</code> to transform lists.
           </p>
-          <pre class="code-snippet">const topics = ["HTML", "CSS"];
-topics.push("JavaScript");
-console.log(topics.length); // 3
-console.log(topics.join(" → "));</pre>
+          <pre class="code-snippet">const demoSkills = ["HTML", "CSS", "JavaScript"];
+
+demoSkills.push("React");
+console.log("After push:", demoSkills);
+
+demoSkills.pop();
+console.log("After pop:", demoSkills);</pre>
           <div class="demo-box">
             <div class="demo-row">
               <input type="text" id="l6-item" class="demo-input" placeholder="Add a skill (e.g. React)" />
@@ -1451,12 +1463,16 @@ console.log(topics.join(" → "));</pre>
           <p>
             Objects group related properties together using <code>key: value</code> pairs. Access or update values cleanly with dot notation (<code>student.name</code>).
           </p>
-          <pre class="code-snippet">const student = {
-  name: "Sarah",
-  module: "Web Programming",
-  completed: true
+          <pre class="code-snippet">const demoUser = {
+  user: "Sarah",
+  level: 1,
+  active: true
 };
-console.log(student.name); // "Sarah"</pre>
+
+demoUser.active = !demoUser.active; // Toggle Status
+demoUser.level += 1;                // Level Up
+
+console.log(demoUser);</pre>
           <div class="demo-box">
             <div class="demo-row">
               <button type="button" class="btn btn-primary" onclick="runLesson7Toggle()">Toggle Status</button>
@@ -1480,9 +1496,10 @@ console.log(student.name); // "Sarah"</pre>
           <p>
             Use backticks (<code>` `</code>) with <code>${expression}</code> to embed variables directly inside strings, and format text using <code>.trim()</code>, <code>.toUpperCase()</code>, and <code>.includes()</code>.
           </p>
-          <pre class="code-snippet">const lang = "javascript";
-const msg = `Welcome to ${lang.toUpperCase()}!`;
-console.log(msg); // "Welcome to JAVASCRIPT!"</pre>
+          <pre class="code-snippet">const raw = "  triweb studio  ";
+const clean = raw.trim().toUpperCase();
+
+console.log(`Formatted: "${clean}" (Length: ${clean.length})`);</pre>
           <div class="demo-box">
             <div class="demo-row">
               <input type="text" id="l8-text" class="demo-input" value="  triweb studio  " />
@@ -1561,15 +1578,11 @@ console.log(msg); // "Welcome to JAVASCRIPT!"</pre>
 
       <div class="sandbox-grid">
         <div>
-          <textarea id="sandbox-code" class="sandbox-editor" spellcheck="false">// Try editing this code and click "Run Code"!
-const student = {
-  name: "Datu",
-  skills: ["HTML", "CSS", "JavaScript"]
-};
+          <textarea id="sandbox-code" class="sandbox-editor" spellcheck="false">// Lesson 1: Variables & Data Types
+const userName = "Aiman";
+const greeting = `Welcome, ${userName}!`;
 
-student.skills.push("DOM");
-console.log(`Student: ${student.name}`);
-console.log("Skills learned:", student.skills.join(", "));</textarea>
+console.log(greeting);</textarea>
           <div style="display: flex; gap: 10px; margin-top: 12px;">
             <button type="button" class="btn btn-primary" onclick="runSandbox()">▶ Run Code</button>
             <button type="button" class="btn btn-soft" onclick="clearConsole()">Clear Console</button>
@@ -1732,41 +1745,63 @@ console.log("Skills learned:", student.skills.join(", "));</textarea>
         `Formatted: "${clean}" (Length: ${clean.length})`;
     }
 
-    // Sandbox Presets
+    // Sandbox Presets — examples follow the matching lesson demonstrations.
     const presets = {
-      variables: `const site = "Triweb";
-let lessonsCompleted = 5;
-lessonsCompleted += 3;
-console.log(site + " lessons completed:", lessonsCompleted);`,
-      functions: `function greetStudent(name, topic) {
-  return "Hi " + name + ", ready to learn " + topic + "?";
+      variables: `const userName = "Aiman";
+const greeting = \`Welcome, \${userName}!\`;
+console.log(greeting);`,
+      functions: `let clickCount = 0;
+
+function updateClicks(step) {
+  clickCount = step === 0 ? 0 : clickCount + step;
+  console.log("Button clicks:", clickCount);
 }
-console.log(greetStudent("Lea", "JavaScript"));`,
-      conditionals: `const temperature = 31;
-if (temperature > 30) {
-  console.log("It is a warm day in Labuan!");
+
+updateClicks(1);
+updateClicks(5);
+updateClicks(0);`,
+      conditionals: `const score = 75;
+
+if (score >= 80) {
+  console.log("Grade A (Excellent!)");
+} else if (score >= 50) {
+  console.log("Pass (Good job!)");
 } else {
-  console.log("Nice and cool weather.");
+  console.log("Try Again");
 }`,
-      loops: `for (let i = 1; i <= 5; i++) {
-  console.log("Step #" + i);
-}`,
-      dom: `// Inspect page title using document
-console.log("Page Title:", document.title);
-console.log("Total Lesson Cards:", document.querySelectorAll(".lesson-card").length);`,
-      arrays: `const scores = [65, 82, 90, 48, 77];
-const passed = scores.filter(score => score >= 50);
-console.log("All scores:", scores);
-console.log("Passing scores:", passed);`,
-      objects: `const laptop = {
-  brand: "ASUS",
-  ramGB: 16,
-  readyForCoding: true
+      loops: `const count = 5;
+const multiples = [];
+
+for (let i = 1; i <= count; i++) {
+  multiples.push(i * 2);
+}
+
+console.log("Loop output:", multiples);`,
+      dom: `const output = document.querySelector("#l5-out");
+output.textContent = "Theme: Sky Blue — Updated via DOM!";
+output.style.backgroundColor = "#dbeafe";
+console.log("Updated the Lesson 5 demo output.");`,
+      arrays: `const demoSkills = ["HTML", "CSS", "JavaScript"];
+
+demoSkills.push("React");
+console.log("After push:", demoSkills);
+
+demoSkills.pop();
+console.log("After pop:", demoSkills);`,
+      objects: `const demoUser = {
+  user: "Sarah",
+  level: 1,
+  active: true
 };
-console.log(\`\${laptop.brand} with \${laptop.ramGB}GB RAM\`);`,
-      strings: `const rawCourse = "  javascript fundamentals  ";
-const formatted = rawCourse.trim().toUpperCase();
-console.log(\`Course: \${formatted} (\${formatted.length} chars)\`);`
+
+demoUser.active = !demoUser.active;
+demoUser.level += 1;
+
+console.log(demoUser);`,
+      strings: `const raw = "  triweb studio  ";
+const clean = raw.trim().toUpperCase();
+
+console.log(\`Formatted: "\${clean}" (Length: \${clean.length})\`);`
     };
 
     function loadPreset(key) {
